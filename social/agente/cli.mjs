@@ -55,12 +55,13 @@ async function lerPlano(id, mes) {
 
 async function coletar() {
   const pesquisa = await lerJson(join(DADOS, 'tendencias-pesquisa.json'));
+  const referencias = await lerJson(join(DADOS, 'referencias.json'));
   const contas = [];
   for (const conta of config.contas) {
     const usarGraph = !('simulado' in opcoes) && graph.disponivel(conta);
     const dados = usarGraph
       ? await graph.coletarConta(conta, { diasHistorico: config.limiares.diasHistorico })
-      : gerarConta(conta, { diasHistorico: config.limiares.diasHistorico, hoje });
+      : gerarConta(conta, { diasHistorico: config.limiares.diasHistorico, hoje, referencias: referencias?.[conta.id] });
     const kpis = calcularKpis(dados, conta, { hoje, limiares: config.limiares });
     const concorrentes = analisarConcorrentes(dados, conta, config.limiares, { diasHistorico: config.limiares.diasHistorico });
     const tendencias = radarTendencias(conta, { hoje, pesquisa });
@@ -71,7 +72,7 @@ async function coletar() {
   }
   const painel = {
     geradoEm: hoje.toISOString(), fonte: contas.every((c) => c.fonte === 'instagram-graph') ? 'instagram-graph' : contas.some((c) => c.fonte === 'instagram-graph') ? 'misto' : 'simulado',
-    urlPainel: URL_PAINEL, emailRelatorios: config.emailRelatorios, grupo: config.grupo, fluxo: config.publicacao.fluxo, agenda: config.agenda,
+    urlPainel: URL_PAINEL, emailRelatorios: config.emailRelatorios, grupo: config.grupo, fluxo: config.publicacao.fluxo, agenda: config.agenda, referenciasObs: referencias?.observacao ?? null,
     contas,
   };
   await mkdir(DADOS, { recursive: true });

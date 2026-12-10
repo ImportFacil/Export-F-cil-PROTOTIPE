@@ -62,7 +62,11 @@ que não exista lá não terá efeito: nesses casos o painel usa estilo inline (
 6. **Galeria** — os posts com mais e menos engajamento (feed, Reels e o que mais a conta publicar), em formato de vitrine:
    o campeão e o lanterna em cartão grande, os demais com miniatura, posição, data, taxa (a dos piores riscada contra a média
    da conta), estrelas pela posição no ranking e o motivo. O coração guarda o post como referência para os próximos.
-   Com a Graph API a miniatura passa a ser a imagem real do post (`thumbnail_url`/`media_url`); até lá o painel desenha uma.
+   Até a Graph API trazer a imagem real de cada post (`thumbnail_url`/`media_url`), a galeria usa referências reais e públicas do
+   site da Modesto, gravadas em `dados/referencias.json`: 130 produtos do catálogo (CFTV, alarmes, controle de acesso,
+   automatizadores, concertinas, cercas elétricas) e os banners de campanha (JFL, automatizador DR Pulse, Perimetral, Natal 2026),
+   ligados a cada tema de post. As imagens carregam do CDN do site (`cdnmda.modestodistribuidora.com.br`); se uma falhar, o
+   painel desenha uma miniatura própria.
 7. **Aprovação, agenda e publicação** — no painel a equipe aprova o post, escolhe a arte, ajusta legenda e horário e marca
    como agendado. O botão **Exportar aprovações** gera `aprovacoes-<conta>-AAAA-MM.json`; salvo em `social/dados/` e
    commitado, o agente aplica as decisões, atualiza o Google Agenda e, no horário, publica pela Graph API.
