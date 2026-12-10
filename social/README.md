@@ -15,7 +15,7 @@ levanta tendências, planeja o mês e escreve os relatórios. Tudo em rotinas au
 | `agente/relatorios.mjs` | Resumo semanal (3 vitórias, 3 alertas, 3 ações) e relatório mensal (KPIs × meta, formatos, top 5, concorrência) |
 | `dados/` | Saída do agente: `painel.json` (o que o painel lê) e `planejamento-<conta>-AAAA-MM.json` |
 | `relatorios/` | Relatórios em Markdown, um por data, e `ultimo-semanal.md` / `ultimo-mensal.md` |
-| `painel/` | Painel estático (um `index.html`), publicado no GitHub Pages junto com o resto do repositório |
+| `painel/` | Painel estático (`index.html` + `assets/`), publicado no GitHub Pages junto com o resto do repositório. Visual do template **Finance Tracker** (Preline Pro, Tailwind CSS) com o mês do **Calendar App** no cronograma |
 | `../.github/workflows/social.yml` | As rotinas agendadas |
 
 ## Rodar
@@ -26,6 +26,10 @@ node social/agente/cli.mjs tudo --simulado
 
 Depois abra `social/painel/index.html` servido por qualquer servidor estático a partir de `social/`
 (por exemplo `npx http-server social`), ou veja no GitHub Pages depois do push.
+
+O painel usa o Tailwind já compilado do Preline Pro (`painel/assets/css/main.min.css`), o JS do Preline e o ApexCharts, copiados do
+pacote de templates; não há etapa de build. Como o CSS compilado só traz as classes que os templates usam, uma classe nova do Tailwind
+que não exista lá não terá efeito: nesses casos o painel usa estilo inline (por exemplo `grid-template-columns`).
 
 Comandos: `coletar`, `planejar [mes ano]`, `relatorio semanal`, `relatorio mensal`, `tudo`.
 Opções: `--simulado` (ignora o token), `--hoje=AAAA-MM-DD` (fixa a data; útil em testes). Testes: `node --test social/agente/test/*.test.mjs`.
