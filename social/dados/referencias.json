@@ -1,566 +1,437 @@
 {
  "geradoEm": "2026-12-10",
- "observacao": "Referências reais e públicas do site da Modesto (catálogo e banners de campanha), usadas para ilustrar a galeria enquanto a Graph API não traz as imagens dos posts. Cópias redimensionadas em social/referencias/; o endereço original fica em imagemOriginal.",
+ "observacao": "Referências reais e públicas do site da Modesto (catálogo e banners de campanha), compostas como peças de feed na identidade de cada marca, para ilustrar a galeria enquanto a Graph API não traz as imagens dos posts. Endereço original em imagemOriginal; cópias em social/referencias/.",
  "modesto": [
   {
    "nome": "Campanha: Ao seu lado por um Natal mais seguro",
    "url": "https://modestodistribuidora.com.br/",
-   "imagem": "referencias/modesto-campanha-ao-seu-lado-por-um-natal-mais-seguro.jpg",
+   "imagem": "referencias/modesto-01-campanha-ao-seu-lado-por-um-natal-mais-seguro.jpg",
    "categoria": "institucional",
    "tipo": "banner",
    "fonte": "site da Modesto, dezembro de 2026",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/.renditions/wysiwyg/banners-home/2026/DEZEMBRO/Desktop/Banner_comemora_o_DESKTOP.png"
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/.renditions/wysiwyg/banners-home/2026/DEZEMBRO/Desktop/Banner_comemora_o_DESKTOP.png",
+   "titulo": "Feliz Natal: ao seu lado por um Natal mais seguro",
+   "imagemLimpa": "referencias/modesto-01-campanha-ao-seu-lado-por-um-natal-mais-seguro-limpa.jpg"
   },
   {
    "nome": "Campanha JFL (alarmes e câmeras)",
    "url": "https://modestodistribuidora.com.br/seguranca-residencial-e-empresarial/alarmes",
-   "imagem": "referencias/modesto-campanha-jfl-alarmes-e-cmeras.jpg",
+   "imagem": "referencias/modesto-02-campanha-jfl-alarmes-e-cmeras.jpg",
    "categoria": "alarme",
    "tipo": "banner",
    "fonte": "site da Modesto",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/.renditions/wysiwyg/banners-home/2025/Fevereiro/body/Mobile___Desktop_-_JFL.png"
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/.renditions/wysiwyg/banners-home/2025/Fevereiro/body/Mobile___Desktop_-_JFL.png",
+   "titulo": "Campanha JFL: alarmes e câmeras",
+   "imagemLimpa": "referencias/modesto-02-campanha-jfl-alarmes-e-cmeras-limpa.jpg"
   },
   {
    "nome": "Campanha: automatizador DR Pulse 250",
    "url": "https://modestodistribuidora.com.br/seguranca-residencial-e-empresarial/automatizadores",
-   "imagem": "referencias/modesto-campanha-automatizador-dr-pulse-250.jpg",
+   "imagem": "referencias/modesto-03-campanha-automatizador-dr-pulse-250.jpg",
    "categoria": "automatizador",
    "tipo": "banner",
    "fonte": "site da Modesto",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/.renditions/wysiwyg/banners-home/2025/Fevereiro/changes/mobile/1_-_022755_-_Mobile_-_Automatizadora_DR_Pulse_250.webp"
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/.renditions/wysiwyg/banners-home/2025/Fevereiro/changes/mobile/1_-_022755_-_Mobile_-_Automatizadora_DR_Pulse_250.webp",
+   "titulo": "Automatizador DR Pulse 250",
+   "imagemLimpa": "referencias/modesto-03-campanha-automatizador-dr-pulse-250-limpa.jpg"
   },
   {
-   "nome": "Campanha: roteadores (rede e informática)",
-   "url": "https://modestodistribuidora.com.br/",
-   "imagem": "referencias/modesto-campanha-roteadores-rede-e-informtica.jpg",
-   "categoria": "rede",
-   "tipo": "banner",
-   "fonte": "site da Modesto",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/.renditions/wysiwyg/banners-home/2025/Fevereiro/body/Mobile_-_Roteadores.png"
-  },
-  {
-   "nome": "Campanha: switches (rede e informática)",
-   "url": "https://modestodistribuidora.com.br/",
-   "imagem": "referencias/modesto-campanha-switches-rede-e-informtica.jpg",
-   "categoria": "rede",
-   "tipo": "banner",
-   "fonte": "site da Modesto",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/.renditions/wysiwyg/banners-home/2025/Fevereiro/body/Mobile_-_Switch.png"
-  },
-  {
-   "nome": "Conector Balun Passivo Conversor de Vídeo 4K 8.3Mp, Coaxial para UTP, AHD/TVI/CVI/CVBS, FC",
-   "url": "https://modestodistribuidora.com.br/conector-balun-passivo-conversor-de-video-4k-8-3mp-coaxial-para-utp-ahd-tvi-cvi-cvbs-fcbal03-fc-fontes",
-   "imagem": "referencias/modesto-conector-balun-passivo-conversor-de-vdeo-4k-8-3mp-coaxial-pa.jpg",
-   "categoria": "cftv",
-   "tipo": "produto",
+   "nome": "Kit Hikvision NVS WiFi e 2 Câmeras Bullet 2MP 2,8mm 512GB com Microfone e Alto-falante, NKS422W0H",
+   "url": "https://modestodistribuidora.com.br/kit-hikvision-nvs-wifi-e-2-cameras-bullet-2mp-2-8mm-512gb-com-microfone-e-alto-falante-nks422w0h",
+   "imagem": "referencias/modesto-04-kit-hikvision-nvs-wifi-e-2-cmeras-bullet-2mp-2.jpg",
+   "tipo": "peca",
    "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/c/o/conector-balun-passivo-conversor-de-video-4k-8-3mp-coaxial-para-utp-ahd-tvi-cvi-cvbs-fcbal03-fc-fontes-2.jpg"
+   "categoria": "cftv",
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/1a4a2600ea10a3f89257e67d78389a05/0/2/022419_-_kit_nvs_2_c_meras_-_nks422w0h_hikvision_-_4.jpg",
+   "titulo": "Kit Hikvision NVS Wi-Fi com 2 câmeras bullet 2MP",
+   "imagemLimpa": "referencias/modesto-04-kit-hikvision-nvs-wifi-e-2-cmeras-bullet-2mp-2-limpa.jpg"
   },
   {
-   "nome": "Câmera Speed Dome IP 2Mp c/ suporte, lente de 4.8~120mm, alcance IR até 150m, zoom 25x, Vi",
-   "url": "https://modestodistribuidora.com.br/camera-speed-dome-ip-2mp-c-suporte-lente-de-4-8-120mm-alcance-ir-ate-150m-zoom-25x-vis-o-noturna-4-em-1-ip66-darkfighter-ds-2de5225iw-ae-hikvision",
-   "imagem": "referencias/modesto-cmera-speed-dome-ip-2mp-c-suporte-lente-de-4-8-120mm-alcance.jpg",
-   "categoria": "cftv",
-   "tipo": "produto",
+   "nome": "Câmera Hikvision Bullet 2MP Dual Light com Áudio 2.8mm 20M, DS-2CE16D0T-LPFS",
+   "url": "https://modestodistribuidora.com.br/camera-hikvision-bullet-2mp-2-8mm-20m-4x1-dual-light-com-audio-ds-2ce16d0t-lpfs-1",
+   "imagem": "referencias/modesto-05-cmera-hikvision-bullet-2mp-dual-light-com.jpg",
+   "tipo": "peca",
    "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/c/a/camera-speed-dome-ip-2mp-c-suporte-lente-de-4-8-120mm-alcance-ir-ate-150m-zoom-25x-vis-o-noturna-4-em-1-ip66-darkfighter-ds-2de5225iw-ae-hikvision-1.jpg"
+   "categoria": "cftv",
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/1a4a2600ea10a3f89257e67d78389a05/c/_/c_mera_hikvision_bullet_2mp_2.8mm_20m_4x1_dual_light_com_udio_ds-2ce16d0t-lpfs_1.jpg",
+   "titulo": "Câmera Hikvision Bullet 2MP Dual Light com áudio",
+   "imagemLimpa": "referencias/modesto-05-cmera-hikvision-bullet-2mp-dual-light-com-limpa.jpg"
   },
   {
-   "nome": "Câmera Speed Dome 2Mp c/ suporte, lente de 4.8~120mm, alcance IR até 100m, zoom 25x, Visão",
-   "url": "https://modestodistribuidora.com.br/camera-speed-dome-2mp-c-suporte-lente-de-4-8-120mm-alcance-ir-ate-100m-zoom-25x-vis-o-noturna-4-em-1-ip66-darkfighter-ds-2ae4225ti-d-hikvision",
-   "imagem": "referencias/modesto-cmera-speed-dome-2mp-c-suporte-lente-de-4-8-120mm-alcance-ir.jpg",
-   "categoria": "cftv",
-   "tipo": "produto",
+   "nome": "Câmera Hikvision Dome 2MP 2.8mm IR 20m 4X1 Exir 2.0 com Microfone, DS-2CE76D0T-ITPFS",
+   "url": "https://modestodistribuidora.com.br/camera-hikvision-dome-2mp-2-8mm-ir-20m-4x1-exir-2-0-com-microfone-ds-2ce76d0t-itpfs",
+   "imagem": "referencias/modesto-06-cmera-hikvision-dome-2mp-2-8mm-ir-20m-4x1-exir.jpg",
+   "tipo": "peca",
    "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/c/a/camera-speed-dome-2mp-c-suporte-lente-de-4-8-120mm-alcance-ir-ate-100m-zoom-25x-vis-o-noturna-4-em-1-ip66-darkfighter-ds-2ae4225ti-d-hikvision-1.jpg"
+   "categoria": "cftv",
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/1a4a2600ea10a3f89257e67d78389a05/c/_/c_mera_hikvision_dome_2mp_2.8mm_ir_20m_4x1_exir_2.0_com_microfone_ds-2ce76d0t-itpfs_3_.png",
+   "titulo": "Câmera Hikvision Dome 2MP Exir 2.0 com microfone",
+   "imagemLimpa": "referencias/modesto-06-cmera-hikvision-dome-2mp-2-8mm-ir-20m-4x1-exir-limpa.jpg"
+  },
+  {
+   "nome": "Câmera Hikvision Dome IP Colorvu 4MP 2.8mm 30m Black Interface para Áudio e Alarme, DS-2CD2347G3-LIS2UY/SRB",
+   "url": "https://modestodistribuidora.com.br/camera-hikvision-dome-ip-colorvu-4mp-2-8mm-30m-black-interface-para-audio-e-alarme-ds-2cd2347g3-lis2uy-srb",
+   "imagem": "referencias/modesto-07-cmera-hikvision-dome-ip-colorvu-4mp-2-8mm-30m.jpg",
+   "tipo": "peca",
+   "fonte": "modestodistribuidora.com.br",
+   "categoria": "cftv",
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/1a4a2600ea10a3f89257e67d78389a05/c/_/c_mera_hikvision_dome_ip_colorvu_4mp_2.8mm_30m_black_interface_para_udio_e_alarme_ds-2cd2347g3-lis2uysrb_2_.png",
+   "titulo": "Câmera Hikvision Dome IP ColorVu 4MP",
+   "imagemLimpa": "referencias/modesto-07-cmera-hikvision-dome-ip-colorvu-4mp-2-8mm-30m-limpa.jpg"
+  },
+  {
+   "nome": "Câmera Speed Dome Hikvision Darkfighter 4MP com 42x Zoom Óptico DS-2DF8A442IXG1-EL",
+   "url": "https://modestodistribuidora.com.br/camera-speed-dome-hikvision-darkfighter-4mp-com-42x-zoom-optico-ds-2df8a442ixg1-el",
+   "imagem": "referencias/modesto-08-cmera-speed-dome-hikvision-darkfighter-4mp-com.jpg",
+   "tipo": "peca",
+   "fonte": "modestodistribuidora.com.br",
+   "categoria": "cftv",
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/1a4a2600ea10a3f89257e67d78389a05/d/v/dvndknkdkaa_skd_kas.png",
+   "titulo": "Speed Dome Hikvision Darkfighter 4MP com zoom 42x",
+   "imagemLimpa": "referencias/modesto-08-cmera-speed-dome-hikvision-darkfighter-4mp-com-limpa.jpg"
+  },
+  {
+   "nome": "Câmera ANPR Hikvision 4MP para Controle de Acesso Veicular, DS-TCG406-E(S)",
+   "url": "https://modestodistribuidora.com.br/camera-anpr-hikvision-4mp-para-controle-de-acesso-veicular-ds-tcg406-e-s",
+   "imagem": "referencias/modesto-09-cmera-anpr-hikvision-4mp-para-controle-de.jpg",
+   "tipo": "peca",
+   "fonte": "modestodistribuidora.com.br",
+   "categoria": "acesso",
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/1a4a2600ea10a3f89257e67d78389a05/c/_/c_mera_anpr_hikvision_4mp_para_controle_de_acesso_veicular_ds-tcg406-e_s_1_.png",
+   "titulo": "Câmera ANPR Hikvision 4MP para acesso veicular",
+   "imagemLimpa": "referencias/modesto-09-cmera-anpr-hikvision-4mp-para-controle-de-limpa.jpg"
+  },
+  {
+   "nome": "Câmera Bullet JFL ALARMES 5MP 25M 2,8MM CHD-5225M ALWAYS COLOR",
+   "url": "https://modestodistribuidora.com.br/camera-bullet-jfl-alarmes-5mp-25m-2-8mm-chd-5225m-always-color",
+   "imagem": "referencias/modesto-10-cmera-bullet-jfl-alarmes-5mp-25m-2.jpg",
+   "tipo": "peca",
+   "fonte": "modestodistribuidora.com.br",
+   "categoria": "cftv",
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/1a4a2600ea10a3f89257e67d78389a05/d/f/dfvabddbhadsfasdfsdafadfadsasdbhdchdsdvsdj.png",
+   "titulo": "Campanha JFL: alarmes e câmeras",
+   "imagemLimpa": "referencias/modesto-10-cmera-bullet-jfl-alarmes-5mp-25m-2-limpa.jpg"
   },
   {
    "nome": "NVR Gravador Digital 4K H.265+, até 16 canais IP, 4 SATA até 10TB por disco, 2x RJ-45 10/1",
    "url": "https://modestodistribuidora.com.br/nvr-gravador-digital-4k-h-265-ate-16-canais-ip-4-sata-ate-10tb-por-disco-2x-rj-45-10-100-1000-adaptativo-detecc-o-de-pessoa-veiculo-placas-ds-7716ni-k4-hikvision",
-   "imagem": "referencias/modesto-nvr-gravador-digital-4k-h-265-at-16-canais-ip-4-sata-at-10tb.jpg",
+   "imagem": "referencias/modesto-11-nvr-gravador-digital-4k-h-265.jpg",
    "categoria": "cftv",
-   "tipo": "produto",
+   "tipo": "peca",
    "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/n/v/nvr-gravador-digital-4k-h265-ate-16-canais-ip-4-sata-ate-10tb-por-disco-2x-rj-45-10-100-1000-adaptativo-deteccao-de-pessoa-veiculo-placas-ds-7716ni-k4-hikvision-1.jpg"
-  },
-  {
-   "nome": "NVR Gravador Digital 4K H.265+, até 16 canais IP, 2 SATA até 6TB por disco, RJ-45 10/100/1",
-   "url": "https://modestodistribuidora.com.br/nvr-gravador-digital-4k-h-265-ate-16-canais-ip-2-sata-ate-6tb-por-disco-rj-45-10-100-1000-adaptativo-detecc-o-de-pessoa-veiculo-placas-em-4-canais-ds-7616ni-k2-sem-poe-hikvision",
-   "imagem": "referencias/modesto-nvr-gravador-digital-4k-h-265-at-16-canais-ip-2-sata-at-6tb-.jpg",
-   "categoria": "cftv",
-   "tipo": "produto",
-   "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/n/v/nvr-gravador-digital-4k-h-265-ate-16-canais-ip-2-sata-ate-6tb-por-disco-rj-45-10-100-1000-adaptativo-detecc-o-de-pessoa-veiculo-placas-em-4-canais-ds-7616ni-k2-sem-poe-hikvision-1.jpg"
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/n/v/nvr-gravador-digital-4k-h265-ate-16-canais-ip-4-sata-ate-10tb-por-disco-2x-rj-45-10-100-1000-adaptativo-deteccao-de-pessoa-veiculo-placas-ds-7716ni-k4-hikvision-1.jpg",
+   "titulo": "NVR 4K H.265+ até 16 canais IP, 4 SATA",
+   "imagemLimpa": "referencias/modesto-11-nvr-gravador-digital-4k-h-265-limpa.jpg"
   },
   {
    "nome": "NVR Mini Hikvison Gravador Digital 6MP 1U 8 Canais, DS-7108NI-Q1/M",
    "url": "https://modestodistribuidora.com.br/nvr-gravador-digital-full-hd-4mp-h-265-ate-8-canais-ip-1-sata-ate-6tb-por-disco-rj-45-10-100-adaptativo-detecc-o-movimento-e-intrus-o-ds-7108ni-q1-m-hikvision",
-   "imagem": "referencias/modesto-nvr-mini-hikvison-gravador-digital-6mp-1u-8-canais-ds-7108ni.jpg",
+   "imagem": "referencias/modesto-12-nvr-mini-hikvison-gravador-digital-6mp-1u-8.jpg",
    "categoria": "cftv",
-   "tipo": "produto",
+   "tipo": "peca",
    "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/n/v/nvr_mini_hikvison_gravador_digital_6mp_1u_8_canais_ds-7108ni-q1m_1_.jpg"
-  },
-  {
-   "nome": "NVR Gravador Digital Full HD 4Mp H.265+, até 4 canais IP, 1 SATA até 6TB por disco, RJ-45 ",
-   "url": "https://modestodistribuidora.com.br/nvr-gravador-digital-full-hd-4mp-h-265-ate-4-canais-ip-1-sata-ate-6tb-por-disco-rj-45-10-100-adaptativo-detecc-o-movimento-e-intrus-o-ds-7104ni-q1-m-hikvision",
-   "imagem": "referencias/modesto-nvr-gravador-digital-full-hd-4mp-h-265-at-4-canais-ip-1-sata.jpg",
-   "categoria": "cftv",
-   "tipo": "produto",
-   "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/n/v/nvr-gravador-digital-full-hd-4mp-h265-ate-4-canais-ip-1-sata-ate-6tb-por-disco-rj-45-10-100-adaptativo-deteccao-movimento-e-intrusao-ds-7104ni-q1-m-hikvision-1.jpg"
-  },
-  {
-   "nome": "NVR Gravador Digital Full HD 4Mp H.265+, até 4 canais IP, 1 SATA até 6TB por disco, RJ-45 ",
-   "url": "https://modestodistribuidora.com.br/nvr-gravador-digital-full-hd-4mp-h-265-ate-4-canais-ip-1-sata-ate-6tb-por-disco-rj-45-10-100-adaptativo-4-poe-detecc-o-movimento-e-intrus-o-ds-7104ni-q1-4p-m-hikvision",
-   "imagem": "referencias/modesto-nvr-gravador-digital-full-hd-4mp-h-265-at-4-canais-ip-1-sata.jpg",
-   "categoria": "cftv",
-   "tipo": "produto",
-   "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/n/v/nvr-gravador-digital-full-hd-4mp-h265-ate-4-canais-ip-1-sata-ate-6tb-por-disco-rj-45-10-100-adaptativo-4-poe-deteccao-movimento-e-intrusao-ds-7104ni-q1-4p-m-hikvision-1.jpg"
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/n/v/nvr_mini_hikvison_gravador_digital_6mp_1u_8_canais_ds-7108ni-q1m_1_.jpg",
+   "titulo": "NVR Mini Hikvision 6MP, 8 canais",
+   "imagemLimpa": "referencias/modesto-12-nvr-mini-hikvison-gravador-digital-6mp-1u-8-limpa.jpg"
   },
   {
    "nome": "NVR Hikvision AcuSense Gravador Digital 4K até 32 canais IP, DS-7732NXI-K4/16P",
    "url": "https://modestodistribuidora.com.br/nvr-gravador-digital-4k-h-265-ate-32-canais-ip-4-sata-ate-10tb-por-disco-rj-45-10-100-1000-adaptativo-16-poe-detecc-o-de-pessoa-veiculo-e-reconhecimento-facial-ds-7732nxi-k4-acusense-hikvision",
-   "imagem": "referencias/modesto-nvr-hikvision-acusense-gravador-digital-4k-at-32-canais-ip-d.jpg",
+   "imagem": "referencias/modesto-13-nvr-hikvision-acusense-gravador-digital-4k-at.jpg",
    "categoria": "cftv",
-   "tipo": "produto",
+   "tipo": "peca",
    "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/n/v/nvr_hikvision_gravador_digital_4k_at_32_canais_ip_ds-7732nxi-k416p_1_.jpg"
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/n/v/nvr_hikvision_gravador_digital_4k_at_32_canais_ip_ds-7732nxi-k416p_1_.jpg",
+   "titulo": "NVR Hikvision AcuSense 4K até 32 canais",
+   "imagemLimpa": "referencias/modesto-13-nvr-hikvision-acusense-gravador-digital-4k-at-limpa.jpg"
   },
   {
-   "nome": "NVR Gravador Digital 4K H.265+, até 16 canais IP, 1 SATA até 10TB por disco, RJ-45 10/100/",
-   "url": "https://modestodistribuidora.com.br/nvr-gravador-digital-4k-h-265-ate-16-canais-ip-1-sata-ate-10tb-por-disco-rj-45-10-100-1000-adaptativo-detecc-o-de-pessoa-veiculo-e-reconhecimento-facial-ds-7616nxi-k1-hikvision",
-   "imagem": "referencias/modesto-nvr-gravador-digital-4k-h-265-at-16-canais-ip-1-sata-at-10tb.jpg",
-   "categoria": "cftv",
-   "tipo": "produto",
+   "nome": "Central de Alarme Monitorável JFL Active-20 Bus até 32 Zonas",
+   "url": "https://modestodistribuidora.com.br/central-de-alarme-monitoravel-jfl-active-20-bus-ate-32-zonas",
+   "imagem": "referencias/modesto-14-central-de-alarme-monitorvel-jfl-active-20-bus.jpg",
+   "tipo": "peca",
    "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/n/v/nvr-gravador-digital-4k-h-265-ate-16-canais-ip-1-sata-ate-10tb-por-disco-rj-45-10-100-1000-adaptativo-detecc-o-de-pessoa-veiculo-e-reconhecimento-facial-ds-7616nxi-k1-hikvision-1.jpg"
+   "categoria": "alarme",
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/1a4a2600ea10a3f89257e67d78389a05/0/2/027327_central_monitor_vel_active_20_bus_jfl_1_.png",
+   "titulo": "Campanha JFL: alarmes e câmeras",
+   "imagemLimpa": "referencias/modesto-14-central-de-alarme-monitorvel-jfl-active-20-bus-limpa.jpg"
   },
   {
    "nome": "Sirene para Central de Alarme JFL Alarmes Piezoelétrica 120dB 1m Branca SIR-120",
    "url": "https://modestodistribuidora.com.br/sirene-para-central-de-alarme-alta-potencia-120db-a-1m-de-distancia-branco-sir-120-jfl",
-   "imagem": "referencias/modesto-sirene-para-central-de-alarme-jfl-alarmes-piezoeltrica-120db.jpg",
+   "imagem": "referencias/modesto-15-sirene-para-central-de-alarme-jfl-alarmes.jpg",
    "categoria": "alarme",
-   "tipo": "produto",
+   "tipo": "peca",
    "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/s/i/sirene_jfl_para_central_de_alarme_piezoel_trica_de_alta_pot_ncia_120db_a_1m_de_dist_ncia_branco_sir-120.jpg"
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/s/i/sirene_jfl_para_central_de_alarme_piezoel_trica_de_alta_pot_ncia_120db_a_1m_de_dist_ncia_branco_sir-120.jpg",
+   "titulo": "Campanha JFL: alarmes e câmeras",
+   "imagemLimpa": "referencias/modesto-15-sirene-para-central-de-alarme-jfl-alarmes-limpa.jpg"
   },
   {
    "nome": "Sensor de Presença Líder Infravermelho Passivo Sem Fio Pet 20Kg, SPI8000",
    "url": "https://modestodistribuidora.com.br/sensor-infravermelho-passivo-lider-sem-fio-funcao-pet-20kg-deteccao-ate-12m-e-angulo-de-110-3-niveis-de-sensibilidade-code-learning-spi8000",
-   "imagem": "referencias/modesto-sensor-de-presena-lder-infravermelho-passivo-sem-fio-pet-20k.jpg",
+   "imagem": "referencias/modesto-16-sensor-de-presena-lder-infravermelho-passivo.jpg",
    "categoria": "alarme",
-   "tipo": "produto",
+   "tipo": "peca",
    "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/z/z/zzz_2.jpg"
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/z/z/zzz_2.jpg",
+   "titulo": "Sensor de presença Líder sem fio, pet 20 kg",
+   "imagemLimpa": "referencias/modesto-16-sensor-de-presena-lder-infravermelho-passivo-limpa.jpg"
   },
   {
    "nome": "Sensor JFL Infravermelho Passivo com Fio, Função PET e PIR Digital, Branco, DS-410",
    "url": "https://modestodistribuidora.com.br/sensor-infravermelho-passivo-com-fio-func-o-pet-20kg-alcance-ate-14m-e-angulo-de-90-pir-digital-ambiente-externo-ds-410-jfl",
-   "imagem": "referencias/modesto-sensor-jfl-infravermelho-passivo-com-fio-funo-pet-e-pir-digi.jpg",
+   "imagem": "referencias/modesto-17-sensor-jfl-infravermelho-passivo-com-fio.jpg",
    "categoria": "alarme",
-   "tipo": "produto",
+   "tipo": "peca",
    "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/s/e/sensor_jfl_infravermelho_passivo_com_fio_fun_o_pet_e_pir_digital_branco_ds-410_1_.jpg"
-  },
-  {
-   "nome": "Receptor Programável JFL 2 canais até 100m Aprende 300 Controles e 40 Sensores 433,92 MHz,",
-   "url": "https://modestodistribuidora.com.br/receptor-programavel-com-2-canais-de-alcance-ate-100m-memoria-para-ate-300-controles-e-40-sensores-433-92mhz-rrc-200-v4-jfl",
-   "imagem": "referencias/modesto-receptor-programvel-jfl-2-canais-at-100m-aprende-300-control.jpg",
-   "categoria": "alarme",
-   "tipo": "produto",
-   "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/r/e/receptor_program_vel_com_2_canais_de_alcance_at_100m_mem_ria_para_at_300_controles_e_40_sensores_433_92mhz_rrc-200_v4_jfl_1_.jpg"
-  },
-  {
-   "nome": "Placa de Advertência JFL para Cerca Elétrica 16,5cm x 19cm, 10 Unidades Amarela",
-   "url": "https://modestodistribuidora.com.br/placa-de-advertencia-perigo-cerca-eletrica-material-de-alta-resistencia-16-5cm-x-19cm-amarela-jfl",
-   "imagem": "referencias/modesto-placa-de-advertncia-jfl-para-cerca-eltrica-16-5cm-x-19cm-10-.jpg",
-   "categoria": "alarme",
-   "tipo": "produto",
-   "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/p/l/placa_de_advertencia_cerca_eletrica_jfl.jpg"
-  },
-  {
-   "nome": "Módulo Receptor MRF-01 para Controle e Sensor sem Fio para teclado TEC-300, JFL",
-   "url": "https://modestodistribuidora.com.br/modulo-receptor-mrf-01-para-controle-e-sensor-sem-fio-para-teclado-tec-300-jfl",
-   "imagem": "referencias/modesto-mdulo-receptor-mrf-01-para-controle-e-sensor-sem-fio-para-te.jpg",
-   "categoria": "alarme",
-   "tipo": "produto",
-   "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/m/o/modulo-receptor-mrf-01-para-controle-e-sensor-sem-fio-para-teclado-tec-300-jfl-1.jpg"
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/s/e/sensor_jfl_infravermelho_passivo_com_fio_fun_o_pet_e_pir_digital_branco_ds-410_1_.jpg",
+   "titulo": "Campanha JFL: alarmes e câmeras",
+   "imagemLimpa": "referencias/modesto-17-sensor-jfl-infravermelho-passivo-com-fio-limpa.jpg"
   },
   {
    "nome": "Vídeo Porteiro IP Unidade Externa, câmera com 2Mp e infravermelho, supressão de ruídos e c",
    "url": "https://modestodistribuidora.com.br/video-porteiro-ip-unidade-externa-camera-com-2mp-e-infravermelho-supress-o-de-ruidos-e-cancelamento-de-eco-leitor-de-cart-o-mifare-ip65-ds-kv6113-wpe1-hikvision",
-   "imagem": "referencias/modesto-vdeo-porteiro-ip-unidade-externa-cmera-com-2mp-e-infravermel.jpg",
+   "imagem": "referencias/modesto-18-vdeo-porteiro-ip-unidade-externa.jpg",
    "categoria": "acesso",
-   "tipo": "produto",
+   "tipo": "peca",
    "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/d/s/ds-kv6113-wpe1_2_.png"
-  },
-  {
-   "nome": "Placa Amplificadora para Porteiro Eletrônico Coletivo modelos MP e MDP compatível com inte",
-   "url": "https://modestodistribuidora.com.br/placa-amplificadora-para-porteiro-eletronico-coletivo-modelos-mp-e-mdp-compativel-com-interfones-az01-e-ld01-hdl",
-   "imagem": "referencias/modesto-placa-amplificadora-para-porteiro-eletrnico-coletivo-modelos.jpg",
-   "categoria": "acesso",
-   "tipo": "produto",
-   "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/p/l/placa-amplificadora-para-porteiro-eletronico-coletivo-modelos-mp-e-mdp-compativel-com-interfones-az01-e-ld01-hdl-1.jpg"
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/d/s/ds-kv6113-wpe1_2_.png",
+   "titulo": "Vídeo porteiro IP com câmera 2MP e infravermelho",
+   "imagemLimpa": "referencias/modesto-18-vdeo-porteiro-ip-unidade-externa-limpa.jpg"
   },
   {
    "nome": "Porteiro Eletrônico AGL P-10S Branco com Alimentação Externa, 1101033",
    "url": "https://modestodistribuidora.com.br/porteiro-eletronico-com-fonte-para-alimentac-o-externa-fidelidade-de-voz-branco-p-10-agl",
-   "imagem": "referencias/modesto-porteiro-eletrnico-agl-p-10s-branco-com-alimentao-externa-11.jpg",
+   "imagem": "referencias/modesto-19-porteiro-eletrnico-agl-p-10s-branco-com.jpg",
    "categoria": "acesso",
-   "tipo": "produto",
+   "tipo": "peca",
    "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/d/4/d4.jpg"
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/d/4/d4.jpg",
+   "titulo": "Porteiro eletrônico AGL P-10S",
+   "imagemLimpa": "referencias/modesto-19-porteiro-eletrnico-agl-p-10s-branco-com-limpa.jpg"
   },
   {
    "nome": "Kit Interfone Porteiro Eletrônico Líder, Residencial com 1 monofone/ponto, LR521 Baby",
    "url": "https://modestodistribuidora.com.br/kit-interfone-porteiro-eletronico-residencial-com-1-monofone-ponto-lr521-baby-lider",
-   "imagem": "referencias/modesto-kit-interfone-porteiro-eletrnico-lder-residencial-com-1-mono.jpg",
+   "imagem": "referencias/modesto-20-kit-interfone-porteiro-eletrnico-lder.jpg",
    "categoria": "acesso",
-   "tipo": "produto",
+   "tipo": "peca",
    "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/1/_/1_11_1.jpg"
-  },
-  {
-   "nome": "Monofone HDL Para Interfone e Porteiro Eletrônico AZ-S01, com 1 Botão, Branco, 90.02.01.21",
-   "url": "https://modestodistribuidora.com.br/interfone-para-porteiro-eletronico-residencial-ou-coletivo-com-1-bot-o-branco-hdl",
-   "imagem": "referencias/modesto-monofone-hdl-para-interfone-e-porteiro-eletrnico-az-s01-com-.jpg",
-   "categoria": "acesso",
-   "tipo": "produto",
-   "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/s/e/sem_t_tulo-1_2.jpg"
-  },
-  {
-   "nome": "Gabinete Modular de Sobrepor e Embutir, para 1 para aplicação típica ou 2 com uso de RL 10",
-   "url": "https://modestodistribuidora.com.br/gabinete-modular-de-sobrepor-e-embutir-para-1-para-aplicac-o-tipica-ou-2-com-uso-de-rl-1000-90-02-01-562-hdl",
-   "imagem": "referencias/modesto-gabinete-modular-de-sobrepor-e-embutir-para-1-para-aplicao-t.jpg",
-   "categoria": "acesso",
-   "tipo": "produto",
-   "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/g/a/gabinete-modular-de-sobrepor-e-embutir-para-1-para-aplicac-o-tipica-ou-2-com-uso-de-rl-1000-90-02-01-562-hdl-1.jpg"
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/1/_/1_11_1.jpg",
+   "titulo": "Kit interfone Líder residencial",
+   "imagemLimpa": "referencias/modesto-20-kit-interfone-porteiro-eletrnico-lder-limpa.jpg"
   },
   {
    "nome": "Fechadura Elétrica para Portas de Vidro 1 Folha, Inox, Com Puxador, Abertura para fora, PV",
    "url": "https://modestodistribuidora.com.br/fechadura-eletrica-para-portas-de-vidro-1-folha-inox-com-puxador-abertura-para-fora-pv90-1r-b-hdl",
-   "imagem": "referencias/modesto-fechadura-eltrica-para-portas-de-vidro-1-folha-inox-com-puxa.jpg",
+   "imagem": "referencias/modesto-21-fechadura-eltrica-para-portas-de-vidro-1-folha.jpg",
    "categoria": "acesso",
-   "tipo": "produto",
+   "tipo": "peca",
    "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/f/e/fechadura-eletrica-para-porta-de-vidro-12v-pv90-1r-b-inox-hdl.jpg"
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/f/e/fechadura-eletrica-para-porta-de-vidro-12v-pv90-1r-b-inox-hdl.jpg",
+   "titulo": "Fechadura elétrica inox para porta de vidro",
+   "imagemLimpa": "referencias/modesto-21-fechadura-eltrica-para-portas-de-vidro-1-folha-limpa.jpg"
   },
   {
    "nome": "Fechadura Digital Biométrica com Bluetooth, 500 usuários, 11 digitais, 500 senhas, iDLock ",
    "url": "https://modestodistribuidora.com.br/fechadura-digital-biometrica-com-bluetooth-500-usuarios-11-digitais-500-senhas-idlock-bio-control-id",
-   "imagem": "referencias/modesto-fechadura-digital-biomtrica-com-bluetooth-500-usurios-11-dig.jpg",
+   "imagem": "referencias/modesto-22-fechadura-digital-biomtrica-com-bluetooth.jpg",
    "categoria": "acesso",
-   "tipo": "produto",
+   "tipo": "peca",
    "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/0/1/017264_ii.jpg"
-  },
-  {
-   "nome": "Tampa Protetora com Etiqueta para Motores da Linha DZ4, Rossi",
-   "url": "https://modestodistribuidora.com.br/tampa-protetora-com-etiqueta-para-motores-da-linha-dz4-rossi",
-   "imagem": "referencias/modesto-tampa-protetora-com-etiqueta-para-motores-da-linha-dz4-rossi.jpg",
-   "categoria": "automatizador",
-   "tipo": "produto",
-   "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/t/a/tampa-protetora-com-etiqueta-para-motores-da-linha-dz4-rossi-1.jpg"
-  },
-  {
-   "nome": "Tampa Protetora com Etiqueta para Motores da Linha DZ3, Rossi",
-   "url": "https://modestodistribuidora.com.br/tampa-protetora-com-etiqueta-para-motores-da-linha-dz3-rossi",
-   "imagem": "referencias/modesto-tampa-protetora-com-etiqueta-para-motores-da-linha-dz3-rossi.jpg",
-   "categoria": "automatizador",
-   "tipo": "produto",
-   "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/t/a/tampa-protetora-com-etiqueta-para-motores-da-linha-dz3-rossi-1.jpg"
-  },
-  {
-   "nome": "Tablete Cremalheira 250mm Módulo 4 em Alumínio com Parafusos de Fixação, R-4327, Rossi",
-   "url": "https://modestodistribuidora.com.br/tablete-cremalheira-250mm-modulo-4-em-aluminio-com-parafusos-de-fixac-o",
-   "imagem": "referencias/modesto-tablete-cremalheira-250mm-mdulo-4-em-alumnio-com-parafusos-d.jpg",
-   "categoria": "automatizador",
-   "tipo": "produto",
-   "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/t/a/tablete-cremalheira-250mm-modulo-4-em-aluminio-com-parafusos-de-fixacao-rossi-1.jpg"
-  },
-  {
-   "nome": "Receptor RX AC4 2 canais 433MHz V2, Acton",
-   "url": "https://modestodistribuidora.com.br/receptor-rx-ac4-2-canais-433mhz-v2-acton",
-   "imagem": "referencias/modesto-receptor-rx-ac4-2-canais-433mhz-v2-acton.jpg",
-   "categoria": "automatizador",
-   "tipo": "produto",
-   "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/r/e/receptor-rx-ac4-2-canais-433mhz-v2-acton-1.jpg"
-  },
-  {
-   "nome": "Porca Acionadora do Fuso 6 Entradas BV com imã, R-1890, Rossi",
-   "url": "https://modestodistribuidora.com.br/porca-acionadora-do-fuso-6-entradas-bv-com-im-r-1890-rossi",
-   "imagem": "referencias/modesto-porca-acionadora-do-fuso-6-entradas-bv-com-im-r-1890-rossi.jpg",
-   "categoria": "automatizador",
-   "tipo": "produto",
-   "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/p/o/porca-acionadora-do-fuso-6-entradas-bv-com-im-r-1890-rossi-1.jpg"
-  },
-  {
-   "nome": "Porca Acionadora do Fuso 6 Entradas BV NANO com imã, R-14091, Rossi",
-   "url": "https://modestodistribuidora.com.br/porca-acionadora-do-fuso-6-entradas-bv-nano-com-im-r-14091-rossi",
-   "imagem": "referencias/modesto-porca-acionadora-do-fuso-6-entradas-bv-nano-com-im-r-14091-r.jpg",
-   "categoria": "automatizador",
-   "tipo": "produto",
-   "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/p/o/porca-acionadora-do-fuso-6-entradas-bv-nano-com-im-r-14091-rossi-0.jpg"
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/0/1/017264_ii.jpg",
+   "titulo": "Fechadura digital biométrica com Bluetooth",
+   "imagemLimpa": "referencias/modesto-22-fechadura-digital-biomtrica-com-bluetooth-limpa.jpg"
   }
  ],
  "perimetral": [
   {
    "nome": "Campanha Perimetral no site da Modesto",
    "url": "https://modestodistribuidora.com.br/",
-   "imagem": "referencias/perimetral-campanha-perimetral-no-site-da-modesto.jpg",
+   "imagem": "referencias/perimetral-01-campanha-perimetral-no-site-da-modesto.jpg",
    "categoria": "perimetro",
    "tipo": "banner",
    "fonte": "site da Modesto, agosto de 2026",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/.renditions/wysiwyg/banners-home/2026/AGOSTO/Banner_Site_Perimetral_-_mobile.png"
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/.renditions/wysiwyg/banners-home/2026/AGOSTO/Banner_Site_Perimetral_-_mobile.png",
+   "titulo": "Catálogo completo da Perimetral",
+   "imagemLimpa": "referencias/perimetral-01-campanha-perimetral-no-site-da-modesto-limpa.jpg"
   },
   {
    "nome": "Natal Perimetral: concertina dupla 41 cm",
    "url": "https://modestodistribuidora.com.br/concertina-dupla-galvalume-41cm-rende-6m-l28-40-voltas-perimetral",
-   "imagem": "referencias/perimetral-natal-perimetral-concertina-dupla-41-cm.jpg",
+   "imagem": "referencias/perimetral-02-natal-perimetral-concertina-dupla-41-cm.jpg",
    "categoria": "perimetro",
    "tipo": "banner",
    "fonte": "site da Modesto, dezembro de 2026",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/.renditions/wysiwyg/banners-home/2026/DEZEMBRO/Desktop/Conc_Dupla_41cm_Banner_Natal_DESKTOP.png"
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/.renditions/wysiwyg/banners-home/2026/DEZEMBRO/Desktop/Conc_Dupla_41cm_Banner_Natal_DESKTOP.png",
+   "titulo": "Natal Perimetral: concertina dupla 41 cm",
+   "imagemLimpa": "referencias/perimetral-02-natal-perimetral-concertina-dupla-41-cm-limpa.jpg"
   },
   {
    "nome": "Natal Perimetral: concertina linear",
    "url": "https://modestodistribuidora.com.br/concertina-linear-reta-perimetral-galvalume-rolo-de-20-metros-lamina-de-28mm",
-   "imagem": "referencias/perimetral-natal-perimetral-concertina-linear.jpg",
+   "imagem": "referencias/perimetral-03-natal-perimetral-concertina-linear.jpg",
    "categoria": "perimetro",
    "tipo": "banner",
    "fonte": "site da Modesto, dezembro de 2026",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/.renditions/wysiwyg/banners-home/2026/DEZEMBRO/Desktop/Conc_Linear_Banner_Natal_DESKTOP.png"
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/.renditions/wysiwyg/banners-home/2026/DEZEMBRO/Desktop/Conc_Linear_Banner_Natal_DESKTOP.png",
+   "titulo": "Natal Perimetral: concertina linear",
+   "imagemLimpa": "referencias/perimetral-03-natal-perimetral-concertina-linear-limpa.jpg"
   },
   {
    "nome": "Natal Perimetral: lança protetora",
    "url": "https://modestodistribuidora.com.br/lanca-protetora-galvanizada-perimetral-lamina-11cm",
-   "imagem": "referencias/perimetral-natal-perimetral-lana-protetora.jpg",
+   "imagem": "referencias/perimetral-04-natal-perimetral-lana-protetora.jpg",
    "categoria": "perimetro",
    "tipo": "banner",
    "fonte": "site da Modesto, dezembro de 2026",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/.renditions/wysiwyg/banners-home/2026/DEZEMBRO/Desktop/Lan_a_Perimetral_Banner_Natal_DESKTOP.png"
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/.renditions/wysiwyg/banners-home/2026/DEZEMBRO/Desktop/Lan_a_Perimetral_Banner_Natal_DESKTOP.png",
+   "titulo": "Natal Perimetral: lança protetora",
+   "imagemLimpa": "referencias/perimetral-04-natal-perimetral-lana-protetora-limpa.jpg"
   },
   {
    "nome": "Concertina Perimetral Dupla Galvalume, diâmetro 41cm, Rende 6m, lâmina de 28mm, 40 Voltas ",
    "url": "https://modestodistribuidora.com.br/concertina-dupla-galvalume-41cm-rende-6m-l28-40-voltas-perimetral",
-   "imagem": "referencias/perimetral-concertina-perimetral-dupla-galvalume-dimetro-41cm-rende-6m-.jpg",
+   "imagem": "referencias/perimetral-05-concertina-perimetral-dupla-galvalume.jpg",
    "categoria": "perimetro",
-   "tipo": "produto",
+   "tipo": "peca",
    "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/1a4a2600ea10a3f89257e67d78389a05/c/o/consc_dupla_1.jpg"
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/1a4a2600ea10a3f89257e67d78389a05/c/o/consc_dupla_1.jpg",
+   "titulo": "Concertina dupla galvalume 41 cm, rende 6 m",
+   "imagemLimpa": "referencias/perimetral-05-concertina-perimetral-dupla-galvalume-limpa.jpg"
   },
   {
    "nome": "Concertina Linear Reta Perimetral Galvalume Rolo de 20 Metros, Lâmina de 28mm - Modesto Di",
    "url": "https://modestodistribuidora.com.br/concertina-linear-reta-perimetral-galvalume-rolo-de-20-metros-lamina-de-28mm",
-   "imagem": "referencias/perimetral-concertina-linear-reta-perimetral-galvalume-rolo-de-20-metro.jpg",
+   "imagem": "referencias/perimetral-06-concertina-linear-reta-perimetral-galvalume.jpg",
    "categoria": "perimetro",
-   "tipo": "produto",
+   "tipo": "peca",
    "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/1a4a2600ea10a3f89257e67d78389a05/c/o/concertina_linear.jpg"
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/1a4a2600ea10a3f89257e67d78389a05/c/o/concertina_linear.jpg",
+   "titulo": "Natal Perimetral: concertina linear",
+   "imagemLimpa": "referencias/perimetral-06-concertina-linear-reta-perimetral-galvalume-limpa.jpg"
   },
   {
    "nome": "Lança Protetora Galvanizada Perimetral Lâmina 11cm - Modesto Distribuidora",
    "url": "https://modestodistribuidora.com.br/lanca-protetora-galvanizada-perimetral-lamina-11cm",
-   "imagem": "referencias/perimetral-lana-protetora-galvanizada-perimetral-lmina-11cm-modesto-dis.jpg",
+   "imagem": "referencias/perimetral-07-lana-protetora-galvanizada-perimetral-lmina.jpg",
    "categoria": "perimetro",
-   "tipo": "produto",
+   "tipo": "peca",
    "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/1a4a2600ea10a3f89257e67d78389a05/l/a/lan_a_protetora_galvanizada_11cm_perimetral_3_.png"
-  },
-  {
-   "nome": "Suporte para Haste Quadrada Perfil de Alumínio SPT 25 x 25mm, Confiseg",
-   "url": "https://modestodistribuidora.com.br/suporte-para-haste-quadrada-perfil-de-aluminio-spt-25-x-25mm-confiseg",
-   "imagem": "referencias/perimetral-suporte-para-haste-quadrada-perfil-de-alumnio-spt-25-x-25mm-.jpg",
-   "categoria": "cerca",
-   "tipo": "produto",
-   "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/s/u/suporte-para-haste-quadrada-perfil-de-aluminio-spt-25-x-25mm-confiseg-1.webp"
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/1a4a2600ea10a3f89257e67d78389a05/l/a/lan_a_protetora_galvanizada_11cm_perimetral_3_.png",
+   "titulo": "Natal Perimetral: lança protetora",
+   "imagemLimpa": "referencias/perimetral-07-lana-protetora-galvanizada-perimetral-lmina-limpa.jpg"
   },
   {
    "nome": "Haste de Cerca Elétrica tipo Estrela com 6 Isoladores Preto, 90cm em Ferro Galvanizado",
    "url": "https://modestodistribuidora.com.br/haste-de-cerca-eletrica-em-ferro-galvanizado-tipo-estrela-com-4-isoladores-preto-90cm-modesto",
-   "imagem": "referencias/perimetral-haste-de-cerca-eltrica-tipo-estrela-com-6-isoladores-preto-9.jpg",
+   "imagem": "referencias/perimetral-08-haste-de-cerca-eltrica-tipo-estrela-com-6.jpg",
    "categoria": "cerca",
-   "tipo": "produto",
+   "tipo": "peca",
    "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/s/e/sem_t_tulo-1-2_1_1.webp"
-  },
-  {
-   "nome": "Haste de Cerca Elétrica tipo Estrela com 6 Isoladores Branco, 90cm em Aço Galvanizado",
-   "url": "https://modestodistribuidora.com.br/haste-de-cerca-eletrica-em-ferro-galvanizado-tipo-estrela-com-4-isoladores-branco-90cm-modesto",
-   "imagem": "referencias/perimetral-haste-de-cerca-eltrica-tipo-estrela-com-6-isoladores-branco-.jpg",
-   "categoria": "cerca",
-   "tipo": "produto",
-   "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/b/2/b2_1__1_3.webp"
-  },
-  {
-   "nome": "Haste de Cerca Elétrica com 6 Isoladores Pretos, 85cm, 10.5mm, Modesto",
-   "url": "https://modestodistribuidora.com.br/haste-de-cerca-eletrica-com-6-isoladores-pretos-85cm-10-5mm-modesto",
-   "imagem": "referencias/perimetral-haste-de-cerca-eltrica-com-6-isoladores-pretos-85cm-10-5mm-m.jpg",
-   "categoria": "cerca",
-   "tipo": "produto",
-   "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/h/a/haste-de-cerca-eletrica-com-6-isoladores-pretos-85cm-10-5mm-modesto-1.webp"
-  },
-  {
-   "nome": "Haste de Cerca Elétrica com 6 Isoladores Branco, 90cm 10.5mm em Aço Galvanizado",
-   "url": "https://modestodistribuidora.com.br/haste-de-cerca-eletrica-com-6-isoladores-brancos-85cm-10-5mm-modesto",
-   "imagem": "referencias/perimetral-haste-de-cerca-eltrica-com-6-isoladores-branco-90cm-10-5mm-e.jpg",
-   "categoria": "cerca",
-   "tipo": "produto",
-   "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/0/1/014149_-_haste_com_6_isoladores.webp"
-  },
-  {
-   "nome": "Fio Eletroplástico Cordoalha para Cerca Elétrica em Aço Tradicional, 15x6mm, rolo com 500m",
-   "url": "https://modestodistribuidora.com.br/fio-eletroplastico-cordoalha-para-cerca-eletrica-em-aco-tradicional-15x6mm-rolo-com-500m",
-   "imagem": "referencias/perimetral-fio-eletroplstico-cordoalha-para-cerca-eltrica-em-ao-tradici.jpg",
-   "categoria": "cerca",
-   "tipo": "produto",
-   "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/f/i/fio_para_cerca.webp"
-  },
-  {
-   "nome": "Haste de Cerca Elétrica com 70cm tipo 'Estrela' com 4 Isoladores Pretos de 10,5mm, Modesto",
-   "url": "https://modestodistribuidora.com.br/haste-de-cerca-eletrica-com-70cm-tipo-estrela-com-4-isoladores-pretos-de-10-5mm-modesto",
-   "imagem": "referencias/perimetral-haste-de-cerca-eltrica-com-70cm-tipo-estrela-com-4-isoladore.jpg",
-   "categoria": "cerca",
-   "tipo": "produto",
-   "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/h/a/haste-de-cerca-eletrica-com-70cm-tipo-estrela-com-4-isoladores-pretos-de-10-5mm-modesto-2.webp"
-  },
-  {
-   "nome": "Haste de Cerca Elétrica de 70cm tipo 'Estrela' com 4 Isoladores Brancos de 10,5mm, Modesto",
-   "url": "https://modestodistribuidora.com.br/haste-de-cerca-eletrica-de-70cm-tipo-estrela-com-4-isoladores-brancos-de-10-5mm-modesto",
-   "imagem": "referencias/perimetral-haste-de-cerca-eltrica-de-70cm-tipo-estrela-com-4-isoladores.jpg",
-   "categoria": "cerca",
-   "tipo": "produto",
-   "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/h/a/haste-de-cerca-eletrica-de-70cm-tipo-estrela-com-4-isoladores-brancos-de-10-5mm-modesto-new-1.webp"
-  },
-  {
-   "nome": "Fio de Aço Inox para Cercas Elétricas, Carretel 0,60mm 0,9Kg 380m, Modesto",
-   "url": "https://modestodistribuidora.com.br/fio-de-aco-inox-para-cercas-eletricas-carretel-0-60mm-0-9kg-380m",
-   "imagem": "referencias/perimetral-fio-de-ao-inox-para-cercas-eltricas-carretel-0-60mm-0-9kg-38.jpg",
-   "categoria": "cerca",
-   "tipo": "produto",
-   "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/r/o/rolo-de-fio-de-aco-inox-para-cercas-eletricas-carretel-0.60mm-0.9kg-380m-perimetral-1.webp"
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/s/e/sem_t_tulo-1-2_1_1.webp",
+   "titulo": "Haste estrela com 6 isoladores, 90 cm",
+   "imagemLimpa": "referencias/perimetral-08-haste-de-cerca-eltrica-tipo-estrela-com-6-limpa.jpg"
   },
   {
    "nome": "Eletrificador de Cerca Elétrica 0,5J Monitorável com Wi-Fi, SH1800, Lider",
    "url": "https://modestodistribuidora.com.br/central-de-choque-e-alarme-sh1800w-com-wi-fi",
-   "imagem": "referencias/perimetral-eletrificador-de-cerca-eltrica-0-5j-monitorvel-com-wi-fi-sh1.jpg",
+   "imagem": "referencias/perimetral-09-eletrificador-de-cerca-eltrica-0.jpg",
    "categoria": "cerca",
-   "tipo": "produto",
+   "tipo": "peca",
    "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/7/f/7f7164ac-3f35-4e17-a975-3d7447befef1.webp"
-  },
-  {
-   "nome": "Eletrificador de Cerca Elétrica 0,5J Monitorável, SH1800, Lider",
-   "url": "https://modestodistribuidora.com.br/central-de-choque-e-alarme-sh1800-lider",
-   "imagem": "referencias/perimetral-eletrificador-de-cerca-eltrica-0-5j-monitorvel-sh1800-lider.jpg",
-   "categoria": "cerca",
-   "tipo": "produto",
-   "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/9/c/9ca0de46-e86b-4dad-bd7d-1004f0acfce7.webp"
-  },
-  {
-   "nome": "Central JFL Eletrificador para Cerca Elétrica 0,5J 1600 Metros Lineares, ECR-18 PLUS",
-   "url": "https://modestodistribuidora.com.br/central-de-cerca-eletrica-jfl-ecr-18-plus",
-   "imagem": "referencias/perimetral-central-jfl-eletrificador-para-cerca-eltrica-0-5j-1600-metro.jpg",
-   "categoria": "cerca",
-   "tipo": "produto",
-   "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/c/e/central_jfl_eletrificador_para_cerca_el_trica_0_5j_1600_metros_lineares_ecr-18_plus.webp"
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/7/f/7f7164ac-3f35-4e17-a975-3d7447befef1.webp",
+   "titulo": "Eletrificador de cerca 0,5 J monitorável com Wi-Fi",
+   "imagemLimpa": "referencias/perimetral-09-eletrificador-de-cerca-eltrica-0-limpa.jpg"
   },
   {
    "nome": "Central Eletrificadora Garen G.Shocker Fit Plus 1.9 Joule 14.000 Vpp, para até 5.000 metro",
    "url": "https://modestodistribuidora.com.br/central-eletrificadora-garen-g-shocker-fit-plus-1-9-joule-14-000-vpp-para-ate-5-000-metros-de-fio-linear-f02661-gct",
-   "imagem": "referencias/perimetral-central-eletrificadora-garen-g-shocker-fit-plus-1-9-joule-14.jpg",
+   "imagem": "referencias/perimetral-10-central-eletrificadora-garen-g-shocker-fit-plus.jpg",
    "categoria": "cerca",
-   "tipo": "produto",
+   "tipo": "peca",
    "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/c/e/central_eletrificadora_garen_g.shocker_fit_plus_f02661-gct_1_.webp"
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/c/e/central_eletrificadora_garen_g.shocker_fit_plus_f02661-gct_1_.webp",
+   "titulo": "Central Garen G.Shocker Fit Plus 1,9 J",
+   "imagemLimpa": "referencias/perimetral-10-central-eletrificadora-garen-g-shocker-fit-plus-limpa.jpg"
   },
   {
    "nome": "Central JFL Eletrificador para Cerca Elétrica 4J 12.000 Metros Lineares, ECR-18i PLUS",
    "url": "https://modestodistribuidora.com.br/central-jfl-eletrificador-para-cerca-eletrica-4j-12-000-metros-lineares-ecr-18i-plus",
-   "imagem": "referencias/perimetral-central-jfl-eletrificador-para-cerca-eltrica-4j-12-000-metro.jpg",
+   "imagem": "referencias/perimetral-11-central-jfl-eletrificador-para-cerca-eltrica.jpg",
    "categoria": "cerca",
-   "tipo": "produto",
+   "tipo": "peca",
    "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/c/e/central_jfl_eletrificador_para_cerca_el_trica_4j_12.000_metros_lineares_ecr-18i_plus.webp"
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/c/e/central_jfl_eletrificador_para_cerca_el_trica_4j_12.000_metros_lineares_ecr-18i_plus.webp",
+   "titulo": "Campanha JFL: alarmes e câmeras",
+   "imagemLimpa": "referencias/perimetral-11-central-jfl-eletrificador-para-cerca-eltrica-limpa.jpg"
   },
   {
-   "nome": "Conector Balun Passivo Conversor de Vídeo 4K 8.3Mp, Coaxial para UTP, AHD/TVI/CVI/CVBS, FC",
-   "url": "https://modestodistribuidora.com.br/conector-balun-passivo-conversor-de-video-4k-8-3mp-coaxial-para-utp-ahd-tvi-cvi-cvbs-fcbal03-fc-fontes",
-   "imagem": "referencias/modesto-conector-balun-passivo-conversor-de-vdeo-4k-8-3mp-coaxial-pa.jpg",
-   "categoria": "cftv",
-   "tipo": "produto",
+   "nome": "Câmera Hikvision Bullet 2MP Dual Light com Áudio 2.8mm 20M, DS-2CE16D0T-LPFS",
+   "url": "https://modestodistribuidora.com.br/camera-hikvision-bullet-2mp-2-8mm-20m-4x1-dual-light-com-audio-ds-2ce16d0t-lpfs-1",
+   "imagem": "referencias/perimetral-12-cmera-hikvision-bullet-2mp-dual-light-com.jpg",
+   "tipo": "peca",
    "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/c/o/conector-balun-passivo-conversor-de-video-4k-8-3mp-coaxial-para-utp-ahd-tvi-cvi-cvbs-fcbal03-fc-fontes-2.jpg"
+   "categoria": "cftv",
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/1a4a2600ea10a3f89257e67d78389a05/c/_/c_mera_hikvision_bullet_2mp_2.8mm_20m_4x1_dual_light_com_udio_ds-2ce16d0t-lpfs_1.jpg",
+   "titulo": "Câmera Hikvision Bullet 2MP Dual Light com áudio",
+   "imagemLimpa": "referencias/perimetral-12-cmera-hikvision-bullet-2mp-dual-light-com-limpa.jpg"
   },
   {
-   "nome": "Câmera Speed Dome IP 2Mp c/ suporte, lente de 4.8~120mm, alcance IR até 150m, zoom 25x, Vi",
-   "url": "https://modestodistribuidora.com.br/camera-speed-dome-ip-2mp-c-suporte-lente-de-4-8-120mm-alcance-ir-ate-150m-zoom-25x-vis-o-noturna-4-em-1-ip66-darkfighter-ds-2de5225iw-ae-hikvision",
-   "imagem": "referencias/modesto-cmera-speed-dome-ip-2mp-c-suporte-lente-de-4-8-120mm-alcance.jpg",
-   "categoria": "cftv",
-   "tipo": "produto",
+   "nome": "Câmera Hikvision Dome IP Colorvu 4MP 2.8mm 30m Black Interface para Áudio e Alarme, DS-2CD2347G3-LIS2UY/SRB",
+   "url": "https://modestodistribuidora.com.br/camera-hikvision-dome-ip-colorvu-4mp-2-8mm-30m-black-interface-para-audio-e-alarme-ds-2cd2347g3-lis2uy-srb",
+   "imagem": "referencias/perimetral-13-cmera-hikvision-dome-ip-colorvu-4mp-2-8mm-30m.jpg",
+   "tipo": "peca",
    "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/c/a/camera-speed-dome-ip-2mp-c-suporte-lente-de-4-8-120mm-alcance-ir-ate-150m-zoom-25x-vis-o-noturna-4-em-1-ip66-darkfighter-ds-2de5225iw-ae-hikvision-1.jpg"
+   "categoria": "cftv",
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/1a4a2600ea10a3f89257e67d78389a05/c/_/c_mera_hikvision_dome_ip_colorvu_4mp_2.8mm_30m_black_interface_para_udio_e_alarme_ds-2cd2347g3-lis2uysrb_2_.png",
+   "titulo": "Câmera Hikvision Dome IP ColorVu 4MP",
+   "imagemLimpa": "referencias/perimetral-13-cmera-hikvision-dome-ip-colorvu-4mp-2-8mm-30m-limpa.jpg"
   },
   {
-   "nome": "Câmera Speed Dome 2Mp c/ suporte, lente de 4.8~120mm, alcance IR até 100m, zoom 25x, Visão",
-   "url": "https://modestodistribuidora.com.br/camera-speed-dome-2mp-c-suporte-lente-de-4-8-120mm-alcance-ir-ate-100m-zoom-25x-vis-o-noturna-4-em-1-ip66-darkfighter-ds-2ae4225ti-d-hikvision",
-   "imagem": "referencias/modesto-cmera-speed-dome-2mp-c-suporte-lente-de-4-8-120mm-alcance-ir.jpg",
-   "categoria": "cftv",
-   "tipo": "produto",
+   "nome": "Câmera IP Hikvision Speed Dome 4MP Smart Hybrid Light Visão Noturna 30m, DS-2DE2C400MWG-E",
+   "url": "https://modestodistribuidora.com.br/camera-ip-hikvision-speed-dome-4mp-smart-hybrid-light-vis-o-noturna-30m-ds-2de2c400mwg-e",
+   "imagem": "referencias/perimetral-14-cmera-ip-hikvision-speed-dome-4mp-smart-hybrid.jpg",
+   "tipo": "peca",
    "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/c/a/camera-speed-dome-2mp-c-suporte-lente-de-4-8-120mm-alcance-ir-ate-100m-zoom-25x-vis-o-noturna-4-em-1-ip66-darkfighter-ds-2ae4225ti-d-hikvision-1.jpg"
+   "categoria": "cftv",
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/1a4a2600ea10a3f89257e67d78389a05/c/_/c_mera_ip_hikvision_speed_dome_4mp_1_.jpg",
+   "titulo": "Speed Dome IP Hikvision 4MP Smart Hybrid Light",
+   "imagemLimpa": "referencias/perimetral-14-cmera-ip-hikvision-speed-dome-4mp-smart-hybrid-limpa.jpg"
+  },
+  {
+   "nome": "Central de Alarme Monitorável JFL Active-20 Bus até 32 Zonas",
+   "url": "https://modestodistribuidora.com.br/central-de-alarme-monitoravel-jfl-active-20-bus-ate-32-zonas",
+   "imagem": "referencias/perimetral-15-central-de-alarme-monitorvel-jfl-active-20-bus.jpg",
+   "tipo": "peca",
+   "fonte": "modestodistribuidora.com.br",
+   "categoria": "alarme",
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/1a4a2600ea10a3f89257e67d78389a05/0/2/027327_central_monitor_vel_active_20_bus_jfl_1_.png",
+   "titulo": "Campanha JFL: alarmes e câmeras",
+   "imagemLimpa": "referencias/perimetral-15-central-de-alarme-monitorvel-jfl-active-20-bus-limpa.jpg"
   },
   {
    "nome": "Vídeo Porteiro IP Unidade Externa, câmera com 2Mp e infravermelho, supressão de ruídos e c",
    "url": "https://modestodistribuidora.com.br/video-porteiro-ip-unidade-externa-camera-com-2mp-e-infravermelho-supress-o-de-ruidos-e-cancelamento-de-eco-leitor-de-cart-o-mifare-ip65-ds-kv6113-wpe1-hikvision",
-   "imagem": "referencias/modesto-vdeo-porteiro-ip-unidade-externa-cmera-com-2mp-e-infravermel.jpg",
+   "imagem": "referencias/perimetral-16-vdeo-porteiro-ip-unidade-externa.jpg",
    "categoria": "acesso",
-   "tipo": "produto",
+   "tipo": "peca",
    "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/d/s/ds-kv6113-wpe1_2_.png"
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/d/s/ds-kv6113-wpe1_2_.png",
+   "titulo": "Vídeo porteiro IP com câmera 2MP e infravermelho",
+   "imagemLimpa": "referencias/perimetral-16-vdeo-porteiro-ip-unidade-externa-limpa.jpg"
   },
   {
-   "nome": "Placa Amplificadora para Porteiro Eletrônico Coletivo modelos MP e MDP compatível com inte",
-   "url": "https://modestodistribuidora.com.br/placa-amplificadora-para-porteiro-eletronico-coletivo-modelos-mp-e-mdp-compativel-com-interfones-az01-e-ld01-hdl",
-   "imagem": "referencias/modesto-placa-amplificadora-para-porteiro-eletrnico-coletivo-modelos.jpg",
-   "categoria": "acesso",
-   "tipo": "produto",
+   "nome": "Fio Eletroplástico Cordoalha para Cerca Elétrica em Aço Tradicional, 15x6mm, rolo com 500m",
+   "url": "https://modestodistribuidora.com.br/fio-eletroplastico-cordoalha-para-cerca-eletrica-em-aco-tradicional-15x6mm-rolo-com-500m",
+   "imagem": "referencias/perimetral-17-fio-eletroplstico-cordoalha-para-cerca.jpg",
+   "categoria": "cerca",
+   "tipo": "peca",
    "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/p/l/placa-amplificadora-para-porteiro-eletronico-coletivo-modelos-mp-e-mdp-compativel-com-interfones-az01-e-ld01-hdl-1.jpg"
-  },
-  {
-   "nome": "Porteiro Eletrônico AGL P-10S Branco com Alimentação Externa, 1101033",
-   "url": "https://modestodistribuidora.com.br/porteiro-eletronico-com-fonte-para-alimentac-o-externa-fidelidade-de-voz-branco-p-10-agl",
-   "imagem": "referencias/modesto-porteiro-eletrnico-agl-p-10s-branco-com-alimentao-externa-11.jpg",
-   "categoria": "acesso",
-   "tipo": "produto",
-   "fonte": "modestodistribuidora.com.br",
-   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/d/4/d4.jpg"
+   "imagemOriginal": "https://cdnmda.modestodistribuidora.com.br/media/catalog/product/cache/27c9bdf7792378ba00cb3c242e4ac4c2/f/i/fio_para_cerca.webp",
+   "titulo": "Fio eletroplástico para cerca elétrica",
+   "imagemLimpa": "referencias/perimetral-17-fio-eletroplstico-cordoalha-para-cerca-limpa.jpg"
   }
  ]
 }

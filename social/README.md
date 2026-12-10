@@ -65,8 +65,9 @@ que não exista lá não terá efeito: nesses casos o painel usa estilo inline (
    Até a Graph API trazer a imagem real de cada post (`thumbnail_url`/`media_url`), a galeria usa referências reais e públicas do
    site da Modesto, gravadas em `dados/referencias.json`: 130 produtos do catálogo (CFTV, alarmes, controle de acesso,
    automatizadores, concertinas, cercas elétricas) e os banners de campanha (JFL, automatizador DR Pulse, Perimetral, Natal 2026),
-   ligados a cada tema de post. As imagens carregam do CDN do site (`cdnmda.modestodistribuidora.com.br`); se uma falhar, o
-   painel desenha uma miniatura própria.
+   ligados a cada tema de post. Cada referência é composta como peça de feed na identidade da marca (fundo na cor, produto sem o
+   fundo branco com sombra, título, @ da conta e CTA) e salva em `social/referencias/`, com uma versão "limpa" para o cartão
+   grande; o endereço original de cada imagem fica em `imagemOriginal`. Script de composição: `social/agente/compor-referencias.py`.
 7. **Aprovação, agenda e publicação** — no painel a equipe aprova o post, escolhe a arte, ajusta legenda e horário e marca
    como agendado. O botão **Exportar aprovações** gera `aprovacoes-<conta>-AAAA-MM.json`; salvo em `social/dados/` e
    commitado, o agente aplica as decisões, atualiza o Google Agenda e, no horário, publica pela Graph API.
