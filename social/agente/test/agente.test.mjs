@@ -8,7 +8,7 @@ import { radarTendencias } from '../analise/tendencias.mjs';
 import { planejarMes, aplicarAprovacoes, mesclarPlanoAnterior } from '../analise/planejamento.mjs';
 import { svgDaArte } from '../analise/artes.mjs';
 import { gerarIcs } from '../integracoes/agenda.mjs';
-import { elegiveis } from '../integracoes/instagram-publicar.mjs';
+import { elegiveis, jaPublicado, legendaCompleta } from '../integracoes/instagram-publicar.mjs';
 import { relatorioSemanal, relatorioMensal } from '../relatorios.mjs';
 
 const config = JSON.parse(await readFile(new URL('../config.json', import.meta.url), 'utf8'));
@@ -113,6 +113,29 @@ test('regenerar o plano preserva decisões, URLs de arte e publicações do plan
   const novo = mesclarPlanoAnterior(planejarMes(conta, k, t, { mes: 1, ano: 2027, hoje }), anterior);
   assert.equal(novo.posts[0].status, 'publicado'); assert.equal(novo.posts[0].publicacao.permalink, 'https://instagram.com/p/x');
   assert.equal(novo.posts[1].artes[2].url, 'https://exemplo.com/final.jpg'); assert.equal(novo.posts[1].status, 'agendado');
+  // Um post aprovado cuja data saiu do plano novo (os "dias bons" mudaram) é mantido; um "proposto" sem par é descartado.
+  const semAlguns = planejarMes(conta, k, t, { mes: 1, ano: 2027, hoje });
+  const [aprovado, proposto] = semAlguns.posts.splice(2, 2);
+  anterior.posts.find((p) => p.id === aprovado.id).status = 'aprovado';
+  const mesclado = mesclarPlanoAnterior(semAlguns, anterior);
+  assert.ok(mesclado.posts.some((p) => p.id === aprovado.id && p.status === 'aprovado' && p.mantidoDoPlanoAnterior));
+  assert.ok(!mesclado.posts.some((p) => p.id === proposto.id));
+  assert.equal(mesclado.totalPosts, mesclado.posts.length);
+  assert.deepEqual(mesclado.posts.map((p) => p.data), [...mesclado.posts.map((p) => p.data)].sort());
+});
+
+test('antes de publicar, um post com a mesma legenda já na conta é reconhecido como publicado', async () => {
+  const k = calcularKpis(dados, conta, { hoje });
+  const p = planejarMes(conta, k, radarTendencias(conta, { hoje }), { mes: 1, ano: 2027 });
+  const post = p.posts[0];
+  const env = { META_TOKEN: 't', IG_USER_ID_MODESTO: '123' };
+  const chamadas = [];
+  const graphFn = async (caminho, params) => { chamadas.push({ caminho, params }); return { data: [{ id: 'm1', caption: 'outra coisa' }, { id: 'm2', caption: legendaCompleta(post), permalink: 'https://instagram.com/p/m2', timestamp: '2027-01-01T16:05:00+0000' }] }; };
+  const achado = await jaPublicado(conta, post, { env, graphFn });
+  assert.equal(achado.id, 'm2');
+  assert.equal(chamadas[0].caminho, '123/media');
+  assert.ok(chamadas[0].params.since < Math.floor(new Date(post.publicacao.agendarPara) / 1000));
+  assert.equal(await jaPublicado(conta, { ...post, legenda: 'inédita' }, { env, graphFn }), null);
 });
 
 test('o planejamento usa a data fixada e não quebra sem histórico de formato ou sem temas', () => {
@@ -143,4 +166,7 @@ test('os relatórios saem em Markdown com as seções esperadas', () => {
   const s = relatorioSemanal(painel, hoje), m = relatorioMensal(painel, hoje);
   for (const secao of ['### 3 vitórias', '### 3 alertas', '### 3 ações']) assert.ok(s.includes(secao), secao);
   for (const secao of ['| KPI |', '### Top 5 posts', '### Concorrência', '### Tendências']) assert.ok(m.includes(secao), secao);
+  // O título só leva o nome do mês quando o relatório fecha o mês (dia 1º); em outro dia diz a janela real.
+  assert.ok(m.startsWith('# Relatório mensal de Instagram — 30 dias até 09/12/2026'), m.split('\n')[0]);
+  assert.ok(relatorioMensal(painel, new Date('2026-12-01T12:00:00')).startsWith('# Relatório mensal de Instagram — novembro de 2026'));
 });

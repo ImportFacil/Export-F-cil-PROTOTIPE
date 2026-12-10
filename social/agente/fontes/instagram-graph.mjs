@@ -57,18 +57,25 @@ export async function coletarConta(conta, { diasHistorico = 90, avisar = console
   const perfil = await graph(igId, { fields: 'username,name,followers_count,media_count' });
 
   // Série diária (no máximo 30 dias por chamada) + totais do período para as métricas que só existem agregadas.
-  const diario = [];
+  // Um só mapa por data para as três janelas: a Meta devolve o dia da borda nas duas chamadas vizinhas, e ele não pode contar em dobro.
+  const porData = {};
   let visitasTotal = 0, cliquesTotal = 0, viewsTotal = 0;
-  for (let fim = ate; fim > desde; fim -= 30 * 86400) {
+  for (let fim = ate, primeira = true; fim > desde; fim -= 30 * 86400, primeira = false) {
     const ini = Math.max(desde, fim - 30 * 86400);
-    const serie = await graph(`${igId}/insights`, { metric: 'reach,follower_count', period: 'day', since: ini, until: fim });
-    const porData = {};
+    // follower_count (novos seguidores por dia) só existe para os últimos 30 dias; nas janelas mais antigas pedimos só o alcance.
+    let serie;
+    try {
+      serie = await graph(`${igId}/insights`, { metric: primeira ? 'reach,follower_count' : 'reach', period: 'day', since: ini, until: fim });
+    } catch (e) {
+      if (!primeira) throw e;
+      avisar(`@${conta.handle}: novos seguidores por dia indisponíveis (${e.message}); seguindo só com o alcance.`);
+      serie = await graph(`${igId}/insights`, { metric: 'reach', period: 'day', since: ini, until: fim });
+    }
     for (const m of serie.data) for (const v of m.values ?? []) {
       const data = v.end_time.slice(0, 10);
       porData[data] ??= { data, alcance: 0, impressoes: 0, visitasPerfil: 0, cliquesSite: 0, novosSeguidores: 0 };
       porData[data][{ reach: 'alcance', follower_count: 'novosSeguidores' }[m.name]] = v.value ?? 0;
     }
-    diario.push(...Object.values(porData));
     try {
       const totais = await graph(`${igId}/insights`, { metric: 'views,profile_views,website_clicks', period: 'day', metric_type: 'total_value', since: ini, until: fim });
       for (const m of totais.data) {
@@ -77,7 +84,7 @@ export async function coletarConta(conta, { diasHistorico = 90, avisar = console
       }
     } catch (e) { avisar(`@${conta.handle}: totais do período indisponíveis (${e.message})`); }
   }
-  diario.sort((a, b) => a.data.localeCompare(b.data));
+  const diario = Object.values(porData).sort((a, b) => a.data.localeCompare(b.data));
   // Os totais do período são distribuídos proporcionalmente ao alcance de cada dia, só para o gráfico e as somas de 30 dias.
   const alcanceTotal = diario.reduce((t, d) => t + d.alcance, 0) || 1;
   for (const d of diario) { const peso = d.alcance / alcanceTotal; d.impressoes = Math.round(viewsTotal * peso); d.visitasPerfil = Math.round(visitasTotal * peso); d.cliquesSite = Math.round(cliquesTotal * peso); }
