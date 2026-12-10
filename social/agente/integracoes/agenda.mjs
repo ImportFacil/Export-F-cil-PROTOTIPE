@@ -31,8 +31,8 @@ export function descricaoEvento(conta, post, urlPainel) {
 
 export function gerarIcs(itens, { agenda = {}, urlPainel = '', apenasAprovados = false, agora = new Date() } = {}) {
   const duracao = agenda.duracaoMin ?? 30;
-  const linhas = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Radar Social//Grupo Modesto//PT', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
-    `X-WR-CALNAME:${escIcs(agenda.nomeCalendario ?? 'Radar Social')}`, `X-WR-TIMEZONE:${TZ}`,
+  const linhas = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Insta Painel//Grupo Modesto//PT', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    `X-WR-CALNAME:${escIcs(agenda.nomeCalendario ?? 'Insta Painel')}`, `X-WR-TIMEZONE:${TZ}`,
     'BEGIN:VTIMEZONE', `TZID:${TZ}`, 'BEGIN:STANDARD', 'DTSTART:19700101T000000', 'TZOFFSETFROM:-0300', 'TZOFFSETTO:-0300', 'TZNAME:-03', 'END:STANDARD', 'END:VTIMEZONE'];
   let total = 0;
   for (const { conta, plano } of itens) {

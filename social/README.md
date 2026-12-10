@@ -1,4 +1,4 @@
-# Radar Social — agente de Instagram
+# Insta Painel — agente de Instagram
 
 Agente que acompanha **@modestodistribuidora** (Modesto Distribuidora: segurança eletrônica e acesso digital, distribuição
 B2B com 18 filiais em MG, RJ e SP) e **@perimetralseguranca** (Perimetral Segurança, empresa do Grupo Modesto: segurança
@@ -152,7 +152,7 @@ Até os segredos existirem, o agente usa a fonte simulada e o painel avisa ("dad
 4. Para o Google Agenda: criar um projeto no Google Cloud com a Calendar API, um cliente OAuth com o escopo
    `https://www.googleapis.com/auth/calendar.events` e um refresh token da conta que tem a agenda. O app OAuth precisa estar
    publicado ("Em produção"): em modo "Testing" o refresh token vence em 7 dias. Guardar `GOOGLE_CLIENT_ID`,
-   `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN` e `GOOGLE_AGENDA_ID` (o id da agenda "Radar Social"; sem ele, usa a agenda
+   `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN` e `GOOGLE_AGENDA_ID` (o id da agenda "Insta Painel"; sem ele, usa a agenda
    principal). Até lá, importe o `.ics` do painel.
 5. Para publicar, a arte final precisa de uma URL pública (a Graph API baixa a imagem ou o vídeo de lá): o campo `url` de
    cada opção em `planejamento-*.json`. Fase 3: render automático das artes (Orshot ou Canva) a partir do briefing.

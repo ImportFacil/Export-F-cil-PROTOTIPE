@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Radar Social — Instagram</title>
+<title>Insta Painel — Instagram</title>
 <meta name="claude:search" content="Painel de acompanhamento de contas de Instagram (Modesto Distribuidora e Perimetral Segurança, cada uma com login e ambiente próprios) gerado por um agente automático, no visual Preline/Tailwind. Mostra KPIs de alcance, seguidores e engajamento, ranking de posts, comparação com concorrentes, radar de tendências, galeria dos posts com mais e menos engajamento no formato de vitrine, cronograma editorial mensal com aprovação, escolha entre 3 artes por post, exportação para o Google Agenda e relatórios semanal e mensal. Barra lateral com as contas e seções, coluna de insights à direita. Também chamado de dashboard de redes sociais.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" href="assets/img/modesto-icone.png">
+<link rel="icon" type="image/svg+xml" href="assets/img/instagram-logo.svg">
 <link rel="stylesheet" href="assets/css/main.min.css">
 <link rel="stylesheet" href="assets/css/apexcharts.css">
 <script>
@@ -34,7 +34,7 @@
 <!-- Cabeçalho (só no celular) -->
 <header class="lg:hidden fixed top-0 inset-x-0 z-50 h-14 flex items-center justify-between gap-x-3 bg-navbar border-b border-navbar-line px-4">
   <div class="flex items-center gap-x-3">
-    <span class="inline-flex items-center gap-x-2 font-semibold text-foreground"><img src="assets/img/modesto-icone.png" alt="" class="marca-topo size-7 rounded-lg">Radar Social</span>
+    <span class="inline-flex items-center gap-x-2 font-semibold text-foreground"><img src="assets/img/instagram-logo.svg" alt="" class="size-7 rounded-lg">Insta Painel</span>
     <button type="button" class="inline-flex justify-center items-center size-10 text-navbar-nav-foreground rounded-lg hover:bg-navbar-nav-hover focus:outline-hidden" aria-controls="hs-sidebar-offcanvas" aria-label="Abrir navegação" data-hs-overlay="#hs-sidebar-offcanvas">
       <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/><path d="m8 9 3 3-3 3"/></svg>
     </button>
@@ -50,7 +50,7 @@
   <div class="relative flex flex-col h-full max-h-full">
     <!-- Cabeçalho -->
     <header class="p-4 flex justify-between items-center gap-x-2">
-      <a class="flex-none inline-flex items-center gap-x-2 font-semibold text-xl text-layer-foreground focus:outline-hidden focus:opacity-80" href="#visao" aria-label="Radar Social"><img src="assets/img/modesto-icone.png" alt="" class="marca-topo size-8 rounded-lg">Radar Social</a>
+      <a class="flex-none inline-flex items-center gap-x-2 font-semibold text-xl text-layer-foreground focus:outline-hidden focus:opacity-80" href="#visao" aria-label="Insta Painel"><img src="assets/img/instagram-logo.svg" alt="" class="size-8 rounded-lg">Insta Painel</a>
       <div class="lg:hidden -me-2">
         <button type="button" class="flex justify-center items-center gap-x-3 size-6 bg-layer border border-layer-line text-sm text-muted-foreground-2 hover:bg-layer-hover rounded-full focus:outline-hidden focus:bg-layer-focus" data-hs-overlay="#hs-sidebar-offcanvas">
           <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
@@ -210,7 +210,6 @@ function render() {
   if (!painel) return;
   const c = conta();
   corDaConta(c.cor);
-  if (c.logo?.icone) { $('link[rel="icon"]').href = c.logo.icone; for (const img of document.querySelectorAll('img.marca-topo')) img.src = c.logo.icone; }
   for (const g of ESTADO.graficos) { try { g.destroy(); } catch {} } ESTADO.graficos = [];
   for (const a of document.querySelectorAll('#nav-contas a[data-secao]')) { const ativo = a.dataset.conta === c.id && a.dataset.secao === secao(); a.classList.toggle('bg-sidebar-nav-active', ativo); a.classList.toggle('font-medium', ativo); if (ativo) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
   for (const li of $('#nav-contas').children) li.querySelector('.hs-accordion-toggle')?.classList.toggle('bg-sidebar-nav-active', li.id === `conta-${c.id}`);
@@ -436,7 +435,7 @@ function icsDoPlano(c, plano, dec) {
   const mais = (iso) => { const d = new Date(iso.slice(0, 19) + 'Z'); d.setUTCMinutes(d.getUTCMinutes() + (painel.agenda?.duracaoMin ?? 30)); return d.toISOString().slice(0, 19).replace(/[-:]/g, ''); };
   const bytes = (s) => new TextEncoder().encode(s).length;
   const dobrar = (l) => { const partes = []; let atual = '', n = 0; for (const ch of l) { const b = bytes(ch); if (n + b > 73) { partes.push(atual); atual = ' '; n = 1; } atual += ch; n += b; } partes.push(atual); return partes.join('\r\n'); };
-  const linhas = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Radar Social//Grupo Modesto//PT', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', `X-WR-CALNAME:${esc(painel.agenda?.nomeCalendario ?? 'Radar Social')}`, 'X-WR-TIMEZONE:America/Sao_Paulo',
+  const linhas = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Insta Painel//Grupo Modesto//PT', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', `X-WR-CALNAME:${esc(painel.agenda?.nomeCalendario ?? 'Insta Painel')}`, 'X-WR-TIMEZONE:America/Sao_Paulo',
     'BEGIN:VTIMEZONE', 'TZID:America/Sao_Paulo', 'BEGIN:STANDARD', 'DTSTART:19700101T000000', 'TZOFFSETFROM:-0300', 'TZOFFSETTO:-0300', 'TZNAME:-03', 'END:STANDARD', 'END:VTIMEZONE'];
   for (const p of plano.posts) {
     const d = dec[p.id] ?? {}, status = d.status ?? p.status, quando = d.agendarPara ?? p.publicacao.agendarPara;

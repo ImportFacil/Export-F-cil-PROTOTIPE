@@ -1,9 +1,9 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Radar Social//Grupo Modesto//PT
+PRODID:-//Insta Painel//Grupo Modesto//PT
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:Radar Social
+X-WR-CALNAME:Insta Painel
 X-WR-TIMEZONE:America/Sao_Paulo
 BEGIN:VTIMEZONE
 TZID:America/Sao_Paulo
