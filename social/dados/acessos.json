@@ -1,0 +1,31 @@
+{
+ "contas": [
+  {
+   "id": "modesto",
+   "nome": "Modesto Distribuidora",
+   "handle": "modestodistribuidora",
+   "logo": "assets/img/modesto-icone.png",
+   "email": "modesto@radarsocial.app",
+   "senhaHash": "a6f7f10b3b47b2fb7eb26b9320da254a156469b1871b4dd9ac8bc8a10fa6a957"
+  },
+  {
+   "id": "perimetral",
+   "nome": "Perimetral Segurança",
+   "handle": "perimetralseguranca",
+   "logo": "assets/img/perimetral-icone.png",
+   "email": "perimetral@radarsocial.app",
+   "senhaHash": "6eb121a9fc6e8795d1fe62aceeebc39765e583e8d3d3998e75c2585b679aae96"
+  }
+ ],
+ "usuarios": [
+  {
+   "nome": "De Martin",
+   "email": "novosnegocios@distribuidoramodesto.com.br",
+   "senhaHash": "",
+   "contas": [
+    "modesto",
+    "perimetral"
+   ]
+  }
+ ]
+}

@@ -37,7 +37,27 @@ const pesoFormato = { reels: 1.9, carrossel: 1.35, foto: 1.0 };
 const pesoHora = (h) => (h >= 11 && h <= 13 ? 1.25 : h >= 18 && h <= 20 ? 1.4 : h >= 7 && h <= 9 ? 1.05 : 0.8);
 const pesoDia = (d) => ({ seg: 0.95, ter: 1.1, qua: 1.15, qui: 1.1, sex: 1.0, sab: 0.85, dom: 0.75 })[d];
 
-export function gerarConta(conta, { diasHistorico = 90, hoje = new Date() } = {}) {
+// Temas → categoria de referência real (catálogo e banners do site da Modesto), para ilustrar a galeria.
+const CATEGORIA_TEMA = [
+  [/hikvision|kit cftv|cabeamento|câmera|monitoramento/i, 'cftv'], [/control id|acesso|portaria/i, 'acesso'], [/garen|automatizador/i, 'automatizador'],
+  [/concertina|perímetro|perimetro|indústria|condomínio|rede laminada/i, 'perimetro'], [/cerca|fazenda|certificada|normas/i, 'cerca'],
+  [/bastidores|filial|treinamento|oferta|natal|ano novo|comemorativ/i, 'institucional'], [/cliente|revenda|alarme/i, 'alarme'],
+];
+function ilustrar(posts, referencias) {
+  if (!referencias?.length) return posts;
+  const usados = {};
+  for (const p of posts) {
+    const cat = (CATEGORIA_TEMA.find(([re]) => re.test(p.tema)) ?? [null, null])[1];
+    const candidatos = referencias.filter((r) => r.categoria === cat);
+    const lista = candidatos.length ? candidatos : referencias;
+    const chave = candidatos.length ? cat : 'todos';
+    const r = lista[(usados[chave] = (usados[chave] ?? -1) + 1) % lista.length];
+    p.imagem = r.imagem; p.imagemLimpa = r.imagemLimpa ?? null; p.url = r.url; p.referencia = r.titulo ?? r.nome; p.referenciaFonte = r.fonte; p.referenciaTipo = r.tipo;
+  }
+  return posts;
+}
+
+export function gerarConta(conta, { diasHistorico = 90, hoje = new Date(), referencias = null } = {}) {
   const r = aleatorio(semente(conta.handle));
   // Base real da conta (config.perfilPublico.seguidores); o histórico simulado termina perto desse número.
   const alvo = conta.perfilPublico?.seguidores ?? (conta.segmento === 'seguranca-eletronica' ? 4800 : 3100);
@@ -111,5 +131,6 @@ export function gerarConta(conta, { diasHistorico = 90, hoje = new Date() } = {}
     return { handle, nome: nomeC || handle.replace(/[^a-z]/g, ' ').replace(/\b\w/g, (x) => x.toUpperCase()).trim(), cidade: c.cidade, uf: c.uf, seguidores: seg, posts: postsC };
   });
 
+  ilustrar(posts, referencias);
   return { perfil: { handle: conta.handle, nome: conta.nome, seguidores }, diario, posts, concorrentes, fonte: 'simulado' };
 }

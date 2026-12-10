@@ -17,10 +17,10 @@ Tudo em rotinas automáticas, com um painel próprio.
 | `agente/analise/` | `kpis.mjs`, `concorrentes.mjs`, `tendencias.mjs`, `planejamento.mjs` (calendário + aprovação) e `artes.mjs` (3 opções de arte por post, com prévia em SVG e briefing) |
 | `agente/integracoes/` | `agenda.mjs` (arquivo `.ics` e sincronização com o Google Agenda) e `instagram-publicar.mjs` (publicação pela Graph API só de posts aprovados e agendados) |
 | `agente/relatorios.mjs` | Resumo semanal (3 vitórias, 3 alertas, 3 ações) e relatório mensal (KPIs × meta, formatos, top 5, concorrência) |
-| `dados/` | Saída do agente: `painel.json`, `planejamento-<conta>-AAAA-MM.json`, `agenda-*.ics` e, vindos do painel, `aprovacoes-<conta>-AAAA-MM.json` |
+| `dados/` | Saída do agente: `painel.json` (tudo), `painel-<conta>.json` (um ambiente por conta), `acessos.json` (e-mail e hash de senha de cada conta), `planejamento-<conta>-AAAA-MM.json`, `agenda-*.ics` e, vindos do painel, `aprovacoes-<conta>-AAAA-MM.json` |
 | `artes/<conta>/AAAA-MM/` | Prévias das artes (`<post>-1.svg`, `-2`, `-3`), uma por opção |
 | `relatorios/` | Relatórios em Markdown, um por data, e `ultimo-semanal.md` / `ultimo-mensal.md` |
-| `painel/` | Painel estático (`index.html` + `assets/`), publicado no GitHub Pages. Visual do template **Finance Tracker** (Preline Pro, Tailwind CSS) com o mês do **Calendar App** no cronograma |
+| `painel/` | Painel estático (`login.html` + `index.html` + `assets/`), publicado no GitHub Pages. Visual do template **Finance Tracker** (Preline Pro, Tailwind CSS), barra lateral no modelo offcanvas com acordeão (uma sanfona por conta, seções como subitens) e o mês do **Calendar App** no cronograma |
 | `../.github/workflows/social.yml` | As rotinas agendadas |
 
 ## Rodar
@@ -62,7 +62,12 @@ que não exista lá não terá efeito: nesses casos o painel usa estilo inline (
 6. **Galeria** — os posts com mais e menos engajamento (feed, Reels e o que mais a conta publicar), em formato de vitrine:
    o campeão e o lanterna em cartão grande, os demais com miniatura, posição, data, taxa (a dos piores riscada contra a média
    da conta), estrelas pela posição no ranking e o motivo. O coração guarda o post como referência para os próximos.
-   Com a Graph API a miniatura passa a ser a imagem real do post (`thumbnail_url`/`media_url`); até lá o painel desenha uma.
+   Até a Graph API trazer a imagem real de cada post (`thumbnail_url`/`media_url`), a galeria usa referências reais e públicas do
+   site da Modesto, gravadas em `dados/referencias.json`: 130 produtos do catálogo (CFTV, alarmes, controle de acesso,
+   automatizadores, concertinas, cercas elétricas) e os banners de campanha (JFL, automatizador DR Pulse, Perimetral, Natal 2026),
+   ligados a cada tema de post. Cada referência é composta como peça de feed na identidade da marca (fundo na cor, a foto
+   original do produto com o fundo branco sobre um cartão branco, todo o espaço da imagem em cinza claro, título, @ da conta e CTA na cor da marca; `FUNDO_BRANCO = True` e `FUNDO_CINZA = True` são o padrão) e salva em `social/referencias/`, com uma versão "limpa" para o cartão
+   grande; o endereço original de cada imagem fica em `imagemOriginal`. Script de composição: `social/agente/compor-referencias.py`.
 7. **Aprovação, agenda e publicação** — no painel a equipe aprova o post, escolhe a arte, ajusta legenda e horário e marca
    como agendado. O botão **Exportar aprovações** gera `aprovacoes-<conta>-AAAA-MM.json`; salvo em `social/dados/` e
    commitado, o agente aplica as decisões, atualiza o Google Agenda e, no horário, publica pela Graph API.
@@ -78,6 +83,36 @@ ainda não ter sido publicado. Carrossel usa a arte escolhida mais as outras op�
 No painel, as decisões ficam no navegador até serem enviadas ao agente; o contador do botão mostra só o que ainda diverge do que
 o agente já gravou. O modo escuro é opcional: Claro, Escuro ou Automático (segue o sistema), no rodapé da barra lateral e no
 cabeçalho do celular.
+
+## Acesso: um ambiente por conta
+
+O painel abre em `login.html`. Cada conta tem e-mail e senha próprios (`config.json` → `acesso`); depois de entrar, o painel carrega
+só `dados/painel-<conta>.json` e `relatorios/ultimo-*-<conta>.md`, o menu mostra apenas a própria conta e há o botão **Sair**.
+A senha é conferida no navegador por SHA-256 de `e-mail|senha` contra `dados/acessos.json`; "Lembrar de mim" guarda a sessão no
+aparelho. Para trocar uma senha:
+
+```bash
+node social/agente/cli.mjs senha modesto "nova senha"
+```
+
+E-mails de acesso: `modesto@radarsocial.app` e `perimetral@radarsocial.app` (trocáveis no `config.json`). As senhas iniciais
+foram passadas à equipe em 10/12/2026 e não ficam no repositório.
+
+**Acesso por pessoa.** Além do e-mail de cada conta, `config.json` → `usuarios` cadastra pessoas com e-mail e senha próprios e a
+lista de contas que podem abrir. Quem tem mais de uma conta escolhe o painel ao entrar e troca pelo botão **Trocar de conta**;
+cada painel continua separado. Para a senha não passar pelo chat nem pelo repositório, a pessoa gera o código em
+`painel/definir-senha.html` (SHA-256 de `e-mail|senha`, calculado no navegador) e manda só o código:
+
+```bash
+node social/agente/cli.mjs senha pessoa@empresa.com.br --hash=<código> --contas=modesto,perimetral --nome="Nome"
+```
+
+Como `dados/acessos.json` é publicado com o site, o e-mail cadastrado fica visível e um código de senha curta pode ser
+adivinhado: use e-mail da empresa e senha longa (12+ caracteres).
+
+**Limite importante:** o painel é um site estático. O login separa os ambientes e evita acesso casual, mas os arquivos de dados
+continuam publicados no endereço do site para quem souber a URL. Para proteção de verdade, o próximo passo é colocar o site
+atrás de uma autenticação de hospedagem (por exemplo Cloudflare Access ou um pequeno backend), sem mudar o painel.
 
 ## Rotinas (`social.yml`)
 

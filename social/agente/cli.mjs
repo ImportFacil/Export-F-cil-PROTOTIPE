@@ -8,6 +8,8 @@
 //   node social/agente/cli.mjs publicar           publica no Instagram os posts aprovados, agendados e no horário (precisa de META_TOKEN e IG_USER_ID_*)
 //   node social/agente/cli.mjs relatorio semanal  escreve relatorios/AAAA-MM-DD-semanal.md
 //   node social/agente/cli.mjs relatorio mensal   escreve relatorios/AAAA-MM-mensal.md (mês que fechou)
+//   node social/agente/cli.mjs senha <conta|e-mail> <nova>  troca ou cria a senha de acesso ao painel (grava só o hash no config.json)
+//   node social/agente/cli.mjs senha <conta|e-mail> --hash=<sha256>  grava um hash gerado em painel/definir-senha.html
 //   node social/agente/cli.mjs tudo               coletar + planejar + agenda + relatórios
 //
 // Opções: --simulado força a fonte simulada; --hoje=AAAA-MM-DD fixa a data (testes); --refazer regenera o plano do mês.
@@ -26,6 +28,7 @@ import { gerarIcs, googleDisponivel, sincronizarGoogleAgenda } from './integraco
 import { elegiveis, motivoInelegivel, publicacaoDisponivel, publicarPost, limiteDisponivel } from './integracoes/instagram-publicar.mjs';
 import { relatorioSemanal, relatorioMensal } from './relatorios.mjs';
 import { isoLocal, chaveMes, mesSeguinte, mesAnterior } from './util.mjs';
+import { createHash } from 'node:crypto';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DADOS = join(raiz, 'dados');
@@ -55,30 +58,83 @@ async function lerPlano(id, mes) {
 
 async function coletar() {
   const pesquisa = await lerJson(join(DADOS, 'tendencias-pesquisa.json'));
+  const referencias = await lerJson(join(DADOS, 'referencias.json'));
   const contas = [];
   for (const conta of config.contas) {
     const usarGraph = !('simulado' in opcoes) && graph.disponivel(conta);
     const dados = usarGraph
       ? await graph.coletarConta(conta, { diasHistorico: config.limiares.diasHistorico })
-      : gerarConta(conta, { diasHistorico: config.limiares.diasHistorico, hoje });
+      : gerarConta(conta, { diasHistorico: config.limiares.diasHistorico, hoje, referencias: referencias?.[conta.id] });
     const kpis = calcularKpis(dados, conta, { hoje, limiares: config.limiares });
     const concorrentes = analisarConcorrentes(dados, conta, config.limiares, { diasHistorico: config.limiares.diasHistorico });
     const tendencias = radarTendencias(conta, { hoje, pesquisa });
     // O painel recebe o mês em curso e o seguinte (o que existir); "planejamento" aponta para o mais próximo de hoje.
     const planejamentos = (await Promise.all([mesAtual(), proximoMes()].map((m) => lerPlano(conta.id, m)))).filter(Boolean);
-    contas.push({ ...conta, perfil: dados.perfil, fonte: dados.fonte, kpis, concorrentes, tendencias, planejamentos, planejamento: planejamentos[0] ?? null });
+    const { acesso, ...contaPublica } = conta; // o hash de senha fica só em acessos.json
+    contas.push({ ...contaPublica, perfil: dados.perfil, fonte: dados.fonte, kpis, concorrentes, tendencias, planejamentos, planejamento: planejamentos[0] ?? null });
     console.log(`@${conta.handle}: ${dados.posts.length} posts, ${dados.diario.length} dias, ${dados.concorrentes.length} concorrentes (${dados.fonte})`);
   }
   const painel = {
     geradoEm: hoje.toISOString(), fonte: contas.every((c) => c.fonte === 'instagram-graph') ? 'instagram-graph' : contas.some((c) => c.fonte === 'instagram-graph') ? 'misto' : 'simulado',
-    urlPainel: URL_PAINEL, emailRelatorios: config.emailRelatorios, grupo: config.grupo, fluxo: config.publicacao.fluxo, agenda: config.agenda,
+    urlPainel: URL_PAINEL, emailRelatorios: config.emailRelatorios, grupo: config.grupo, fluxo: config.publicacao.fluxo, agenda: config.agenda, referenciasObs: referencias?.observacao ?? null,
     contas,
   };
   await mkdir(DADOS, { recursive: true });
-  await gravarJson(join(DADOS, 'painel.json'), painel);
-  console.log(`→ ${join(DADOS, 'painel.json')}`);
+  await gravarPainel(painel);
+  console.log(`→ ${join(DADOS, 'painel.json')} (+ painel-<conta>.json e acessos.json)`);
   return painel;
 }
+
+// Um arquivo por conta (ambiente separado no painel) e o cadastro de acessos, sem o resto do config.
+async function gravarPainel(painel) {
+  await gravarJson(join(DADOS, 'painel.json'), painel);
+  for (const c of painel.contas) await gravarJson(join(DADOS, `painel-${c.id}.json`), { ...painel, contas: [c] });
+  await gravarJson(join(DADOS, 'acessos.json'), {
+    contas: config.contas.map((c) => ({ id: c.id, nome: c.nome, handle: c.handle, logo: c.logo?.icone ?? null, email: c.acesso?.email ?? '', senhaHash: c.acesso?.senhaHash ?? '' })),
+    // Pessoas com acesso próprio (e-mail e senha individuais) a uma ou mais contas; quem tem mais de uma escolhe o painel ao entrar.
+    usuarios: (config.usuarios ?? []).map((u) => ({ nome: u.nome, email: u.email, senhaHash: u.senhaHash, contas: u.contas })),
+  });
+}
+
+const hashSenha = (email, senha) => createHash('sha256').update(`${email.toLowerCase()}|${senha}`).digest('hex');
+const gravarConfig = () => writeFile(join(raiz, 'agente', 'config.json'), JSON.stringify({ ...config, contas: config.contas.map(({ filiais, ...c }) => c) }, null, 2) + '\n');
+
+// senha <conta|e-mail> <nova senha>            troca (ou cria, para um e-mail) a senha e grava só o hash
+// senha <conta|e-mail> --hash=<sha256>         grava um hash gerado fora (painel/definir-senha.html), sem a senha passar por aqui
+// Opções para um e-mail novo: --contas=modesto,perimetral  --nome="Nome da pessoa"
+async function senha([alvo, ...resto]) {
+  const nova = resto.filter((r) => !r.startsWith('--')).join(' ');
+  const hashPronto = opcoes.hash ? String(opcoes.hash).toLowerCase() : null;
+  if (!alvo || (!hashPronto && nova.length < 8) || (hashPronto && !/^[0-9a-f]{64}$/.test(hashPronto))) {
+    console.error('Uso: cli.mjs senha <modesto|perimetral|e-mail> <nova senha com 8+ caracteres> | --hash=<sha256 de "e-mail|senha"> [--contas=modesto,perimetral] [--nome="..."]');
+    process.exit(1);
+  }
+  const quando = `Senha trocada em ${isoLocal(new Date())}`;
+  if (alvo.includes('@')) {
+    const email = alvo.toLowerCase();
+    config.usuarios ??= [];
+    let u = config.usuarios.find((x) => x.email.toLowerCase() === email);
+    const contas = opcoes.contas ? String(opcoes.contas).split(',').map((c) => c.trim()).filter(Boolean) : u?.contas ?? config.contas.map((c) => c.id);
+    const invalida = contas.find((c) => !config.contas.some((x) => x.id === c));
+    if (invalida) { console.error(`Conta desconhecida: ${invalida} (use ${config.contas.map((c) => c.id).join(', ')})`); process.exit(1); }
+    if (!u) { u = { nome: opcoes.nome ?? email, email, contas, senhaHash: '' }; config.usuarios.push(u); }
+    Object.assign(u, { nome: opcoes.nome ?? u.nome, contas, senhaHash: hashPronto ?? hashSenha(email, nova), observacao: quando });
+    await gravarConfig();
+    const painel = await lerJson(join(DADOS, 'painel.json'));
+    if (painel) await gravarPainel(painel);
+    console.log(`Acesso de ${u.nome} <${email}> atualizado (contas: ${contas.join(', ')}).`);
+    return;
+  }
+  const conta = config.contas.find((c) => c.id === alvo);
+  if (!conta) { console.error(`Conta desconhecida: ${alvo} (use ${config.contas.map((c) => c.id).join(', ')} ou um e-mail)`); process.exit(1); }
+  const email = conta.acesso?.email ?? `${alvo}@radarsocial.app`;
+  conta.acesso = { ...(conta.acesso ?? {}), email, senhaHash: hashPronto ?? hashSenha(email, nova), observacao: quando };
+  await gravarConfig();
+  const painel = await lerJson(join(DADOS, 'painel.json'));
+  if (painel) await gravarPainel(painel);
+  console.log(`Senha de @${conta.handle} atualizada (e-mail de acesso: ${email}).`);
+}
+
 
 async function gravarArtes(c, plano) {
   let n = 0;
@@ -111,7 +167,7 @@ async function planejar(painel, [mes, ano]) {
     c.planejamento = c.planejamentos[0] ?? plano;
     console.log(`@${c.handle}: ${plano.totalPosts} posts para ${plano.mes}/${plano.ano}, ${artes} artes → dados/planejamento-${c.id}-${chave}.json`);
   }
-  await gravarJson(join(DADOS, 'painel.json'), painel);
+  await gravarPainel(painel);
 }
 
 async function agenda() {
@@ -160,6 +216,8 @@ async function relatorio(painel, tipo) {
   const texto = tipo === 'mensal' ? relatorioMensal(painel, hoje) : relatorioSemanal(painel, hoje);
   await writeFile(join(RELATORIOS, nome), texto);
   await writeFile(join(RELATORIOS, `ultimo-${tipo}.md`), texto);
+  // Uma versão por conta, para o ambiente separado de cada uma no painel.
+  for (const c of painel.contas) { const so = { ...painel, contas: [c] }; await writeFile(join(RELATORIOS, `ultimo-${tipo}-${c.id}.md`), tipo === 'mensal' ? relatorioMensal(so, hoje) : relatorioSemanal(so, hoje)); }
   console.log(`→ relatorios/${nome}`);
 }
 
@@ -171,8 +229,9 @@ switch (comando) {
   case 'agenda': await agenda(); break;
   case 'publicar': await publicar(); break;
   case 'relatorio': await relatorio(await painelAtual(), resto[0] ?? 'semanal'); break;
+  case 'senha': await senha(resto); break;
   case 'tudo': { const p = await coletar(); await planejar(p, []); await agenda(); await relatorio(p, 'semanal'); await relatorio(p, 'mensal'); break; }
   default:
-    console.error('Uso: cli.mjs coletar | planejar [mes ano] | agenda | publicar | relatorio semanal|mensal | tudo  [--simulado] [--hoje=AAAA-MM-DD] [--refazer]');
+    console.error('Uso: cli.mjs coletar | planejar [mes ano] | agenda | publicar | relatorio semanal|mensal | senha <conta|e-mail> <nova>|--hash=... | tudo  [--simulado] [--hoje=AAAA-MM-DD] [--refazer]');
     process.exit(1);
 }
