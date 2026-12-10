@@ -21,7 +21,7 @@ export function analisarConcorrentes(dados, conta, limiares, { diasHistorico = 9
       .map((p) => ({ ...p, vezesMediana: Math.round((engaj(p) / med) * 10) / 10 }))
       .sort((a, b) => b.vezesMediana - a.vezesMediana);
     return {
-      handle: c.handle, nome: c.nome, seguidores: c.seguidores, erro: c.erro,
+      handle: c.handle, nome: c.nome, cidade: c.cidade, uf: c.uf, seguidores: c.seguidores, erro: c.erro,
       postsSemana: Math.round((c.posts.length / diasHistorico) * 7 * 10) / 10,
       engajamentoPct: pct(media(taxas)),
       engajamentoMedioPost: Math.round(media(c.posts.map(engaj))),

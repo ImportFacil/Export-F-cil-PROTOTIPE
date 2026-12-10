@@ -1,7 +1,7 @@
 {
  "mes": 1,
  "ano": 2027,
- "geradoEm": "2026-12-10T13:06:47.991Z",
+ "geradoEm": "2026-12-10T13:55:34.348Z",
  "baseadoEm": {
   "melhorFormato": "reels",
   "diasEscolhidos": [
@@ -27,14 +27,99 @@
    "tema": "Ano Novo",
    "legenda": "Olha isso 👀: Ano Novo. Fale com a Perimetral e proteja o que é seu.",
    "hashtags": [
-    "#segurancaeletronica",
-    "#cftv",
+    "#segurancaperimetral",
+    "#concertina",
     "#cercaeletrica",
-    "#alarmemonitorado",
-    "#monitoramento24h",
+    "#segurancapatrimonial",
+    "#condominioseguro",
     "#perimetralseguranca"
    ],
-   "status": "proposto"
+   "status": "proposto",
+   "aprovacao": {
+    "status": "pendente",
+    "por": null,
+    "em": null,
+    "observacao": ""
+   },
+   "arteEscolhida": null,
+   "publicacao": {
+    "agendarPara": "2027-01-01T18:00:00-03:00",
+    "publicadoEm": null,
+    "idMidia": null,
+    "permalink": null
+   },
+   "agenda": {
+    "uid": "perimetral-2027-01-01@radar-social",
+    "eventoId": null
+   },
+   "artes": [
+    {
+     "opcao": 1,
+     "estilo": "produto",
+     "nomeEstilo": "Produto em destaque",
+     "descricao": "Bloco de cor da marca, título grande no topo e o produto (ou a instalação) ocupando o centro.",
+     "titulo": "Ano Novo",
+     "subtitulo": "Perimetral Segurança · Reels",
+     "destaque": "Instalação certificada",
+     "cta": "Peça um orçamento",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1920",
+     "formato": "reels",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-01-1.svg",
+     "prompt": "Peça para Instagram (Reels) da Perimetral Segurança. Tema: \"Ano Novo\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "url": null
+    },
+    {
+     "opcao": 2,
+     "estilo": "dado",
+     "nomeEstilo": "Número grande",
+     "descricao": "Fundo escuro, um dado em destaque (ex.: 18 filiais, 24h) e o tema como apoio.",
+     "titulo": "Ano Novo",
+     "subtitulo": "Perimetral Segurança · Reels",
+     "destaque": "Orçamento em 1 dia",
+     "cta": "Fale com a Perimetral",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1920",
+     "formato": "reels",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-01-2.svg",
+     "prompt": "Peça para Instagram (Reels) da Perimetral Segurança. Tema: \"Ano Novo\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "url": null
+    },
+    {
+     "opcao": 3,
+     "estilo": "cena",
+     "nomeEstilo": "Cena real",
+     "descricao": "Foto da equipe, da filial ou da obra em tela cheia, com faixa de texto na base.",
+     "titulo": "Ano Novo",
+     "subtitulo": "Perimetral Segurança · Reels",
+     "destaque": "24h",
+     "cta": "Proteja o que é seu",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1920",
+     "formato": "reels",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-01-3.svg",
+     "prompt": "Peça para Instagram (Reels) da Perimetral Segurança. Tema: \"Ano Novo\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "url": null
+    }
+   ]
   },
   {
    "id": "perimetral-2027-01-06",
@@ -43,38 +128,208 @@
    "hora": 8,
    "formato": "reels",
    "nomeFormato": "Reels",
-   "pilar": "Dica de segurança",
-   "tema": "Dica de segurança",
-   "legenda": "Olha isso 👀: Dica de segurança. Fale com a Perimetral e proteja o que é seu.",
+   "pilar": "Dica de segurança para síndico e gestor",
+   "tema": "Dica de segurança para síndico e gestor",
+   "legenda": "Olha isso 👀: Dica de segurança para síndico e gestor. Fale com a Perimetral e proteja o que é seu.",
    "hashtags": [
-    "#segurancaeletronica",
-    "#cftv",
+    "#segurancaperimetral",
+    "#concertina",
     "#cercaeletrica",
-    "#alarmemonitorado",
-    "#monitoramento24h",
+    "#segurancapatrimonial",
+    "#condominioseguro",
     "#perimetralseguranca"
    ],
-   "status": "proposto"
+   "status": "proposto",
+   "aprovacao": {
+    "status": "pendente",
+    "por": null,
+    "em": null,
+    "observacao": ""
+   },
+   "arteEscolhida": null,
+   "publicacao": {
+    "agendarPara": "2027-01-06T08:00:00-03:00",
+    "publicadoEm": null,
+    "idMidia": null,
+    "permalink": null
+   },
+   "agenda": {
+    "uid": "perimetral-2027-01-06@radar-social",
+    "eventoId": null
+   },
+   "artes": [
+    {
+     "opcao": 1,
+     "estilo": "produto",
+     "nomeEstilo": "Produto em destaque",
+     "descricao": "Bloco de cor da marca, título grande no topo e o produto (ou a instalação) ocupando o centro.",
+     "titulo": "Dica de segurança para síndico e gestor",
+     "subtitulo": "Dica de segurança para síndico e gestor · Perimetral Segurança",
+     "destaque": "Grupo Modesto",
+     "cta": "Fale com a Perimetral",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1920",
+     "formato": "reels",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-06-1.svg",
+     "prompt": "Peça para Instagram (Reels) da Perimetral Segurança. Tema: \"Dica de segurança para síndico e gestor\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "url": null
+    },
+    {
+     "opcao": 2,
+     "estilo": "dado",
+     "nomeEstilo": "Número grande",
+     "descricao": "Fundo escuro, um dado em destaque (ex.: 18 filiais, 24h) e o tema como apoio.",
+     "titulo": "Dica de segurança para síndico e gestor",
+     "subtitulo": "Dica de segurança para síndico e gestor · Perimetral Segurança",
+     "destaque": "Instalação certificada",
+     "cta": "Proteja o que é seu",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1920",
+     "formato": "reels",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-06-2.svg",
+     "prompt": "Peça para Instagram (Reels) da Perimetral Segurança. Tema: \"Dica de segurança para síndico e gestor\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "url": null
+    },
+    {
+     "opcao": 3,
+     "estilo": "cena",
+     "nomeEstilo": "Cena real",
+     "descricao": "Foto da equipe, da filial ou da obra em tela cheia, com faixa de texto na base.",
+     "titulo": "Dica de segurança para síndico e gestor",
+     "subtitulo": "Dica de segurança para síndico e gestor · Perimetral Segurança",
+     "destaque": "Orçamento em 1 dia",
+     "cta": "Agende uma visita",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1920",
+     "formato": "reels",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-06-3.svg",
+     "prompt": "Peça para Instagram (Reels) da Perimetral Segurança. Tema: \"Dica de segurança para síndico e gestor\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "url": null
+    }
+   ]
   },
   {
    "id": "perimetral-2027-01-07",
    "data": "2027-01-07",
    "diaSemana": "qui",
    "hora": 18,
-   "formato": "reels",
-   "nomeFormato": "Reels",
+   "formato": "carrossel",
+   "nomeFormato": "Carrossel",
    "pilar": "Tendência",
-   "tema": "Tecnologia explicada em 30s: câmera com IA, cerca, controle de acesso",
-   "legenda": "Olha isso 👀: Tecnologia explicada em 30s: câmera com IA, cerca, controle de acesso. Fale com a Perimetral e proteja o que é seu.",
+   "tema": "Checklist de segurança para condomínio nas férias",
+   "legenda": "Salva esse post 📌: Checklist de segurança para condomínio nas férias. Fale com a Perimetral e proteja o que é seu.",
    "hashtags": [
-    "#segurancaeletronica",
-    "#cftv",
+    "#segurancaperimetral",
+    "#concertina",
     "#cercaeletrica",
-    "#alarmemonitorado",
-    "#monitoramento24h",
+    "#segurancapatrimonial",
+    "#condominioseguro",
     "#perimetralseguranca"
    ],
-   "status": "proposto"
+   "status": "proposto",
+   "aprovacao": {
+    "status": "pendente",
+    "por": null,
+    "em": null,
+    "observacao": ""
+   },
+   "arteEscolhida": null,
+   "publicacao": {
+    "agendarPara": "2027-01-07T18:00:00-03:00",
+    "publicadoEm": null,
+    "idMidia": null,
+    "permalink": null
+   },
+   "agenda": {
+    "uid": "perimetral-2027-01-07@radar-social",
+    "eventoId": null
+   },
+   "artes": [
+    {
+     "opcao": 1,
+     "estilo": "produto",
+     "nomeEstilo": "Produto em destaque",
+     "descricao": "Bloco de cor da marca, título grande no topo e o produto (ou a instalação) ocupando o centro.",
+     "titulo": "Checklist de segurança para condomínio nas férias",
+     "subtitulo": "Tendência · Perimetral Segurança",
+     "destaque": "Instalação certificada",
+     "cta": "Proteja o que é seu",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1350",
+     "formato": "carrossel",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-07-1.svg",
+     "prompt": "Peça para Instagram (Carrossel) da Perimetral Segurança. Tema: \"Checklist de segurança para condomínio nas férias\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "url": null
+    },
+    {
+     "opcao": 2,
+     "estilo": "dado",
+     "nomeEstilo": "Número grande",
+     "descricao": "Fundo escuro, um dado em destaque (ex.: 18 filiais, 24h) e o tema como apoio.",
+     "titulo": "Checklist de segurança para condomínio nas férias",
+     "subtitulo": "Tendência · Perimetral Segurança",
+     "destaque": "Orçamento em 1 dia",
+     "cta": "Agende uma visita",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1350",
+     "formato": "carrossel",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-07-2.svg",
+     "prompt": "Peça para Instagram (Carrossel) da Perimetral Segurança. Tema: \"Checklist de segurança para condomínio nas férias\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "url": null
+    },
+    {
+     "opcao": 3,
+     "estilo": "cena",
+     "nomeEstilo": "Cena real",
+     "descricao": "Foto da equipe, da filial ou da obra em tela cheia, com faixa de texto na base.",
+     "titulo": "Checklist de segurança para condomínio nas férias",
+     "subtitulo": "Tendência · Perimetral Segurança",
+     "destaque": "24h",
+     "cta": "Peça um orçamento",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1350",
+     "formato": "carrossel",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-07-3.svg",
+     "prompt": "Peça para Instagram (Carrossel) da Perimetral Segurança. Tema: \"Checklist de segurança para condomínio nas férias\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "url": null
+    }
+   ]
   },
   {
    "id": "perimetral-2027-01-08",
@@ -87,14 +342,99 @@
    "tema": "Caso de cliente",
    "legenda": "Salva esse post 📌: Caso de cliente. Fale com a Perimetral e proteja o que é seu.",
    "hashtags": [
-    "#segurancaeletronica",
-    "#cftv",
+    "#segurancaperimetral",
+    "#concertina",
     "#cercaeletrica",
-    "#alarmemonitorado",
-    "#monitoramento24h",
+    "#segurancapatrimonial",
+    "#condominioseguro",
     "#perimetralseguranca"
    ],
-   "status": "proposto"
+   "status": "proposto",
+   "aprovacao": {
+    "status": "pendente",
+    "por": null,
+    "em": null,
+    "observacao": ""
+   },
+   "arteEscolhida": null,
+   "publicacao": {
+    "agendarPara": "2027-01-08T08:00:00-03:00",
+    "publicadoEm": null,
+    "idMidia": null,
+    "permalink": null
+   },
+   "agenda": {
+    "uid": "perimetral-2027-01-08@radar-social",
+    "eventoId": null
+   },
+   "artes": [
+    {
+     "opcao": 1,
+     "estilo": "produto",
+     "nomeEstilo": "Produto em destaque",
+     "descricao": "Bloco de cor da marca, título grande no topo e o produto (ou a instalação) ocupando o centro.",
+     "titulo": "Caso de cliente",
+     "subtitulo": "Caso de cliente · Perimetral Segurança",
+     "destaque": "Orçamento em 1 dia",
+     "cta": "Agende uma visita",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1350",
+     "formato": "carrossel",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-08-1.svg",
+     "prompt": "Peça para Instagram (Carrossel) da Perimetral Segurança. Tema: \"Caso de cliente\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "url": null
+    },
+    {
+     "opcao": 2,
+     "estilo": "dado",
+     "nomeEstilo": "Número grande",
+     "descricao": "Fundo escuro, um dado em destaque (ex.: 18 filiais, 24h) e o tema como apoio.",
+     "titulo": "Caso de cliente",
+     "subtitulo": "Caso de cliente · Perimetral Segurança",
+     "destaque": "24h",
+     "cta": "Peça um orçamento",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1350",
+     "formato": "carrossel",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-08-2.svg",
+     "prompt": "Peça para Instagram (Carrossel) da Perimetral Segurança. Tema: \"Caso de cliente\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "url": null
+    },
+    {
+     "opcao": 3,
+     "estilo": "cena",
+     "nomeEstilo": "Cena real",
+     "descricao": "Foto da equipe, da filial ou da obra em tela cheia, com faixa de texto na base.",
+     "titulo": "Caso de cliente",
+     "subtitulo": "Caso de cliente · Perimetral Segurança",
+     "destaque": "100% do perímetro",
+     "cta": "Fale com a Perimetral",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1350",
+     "formato": "carrossel",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-08-3.svg",
+     "prompt": "Peça para Instagram (Carrossel) da Perimetral Segurança. Tema: \"Caso de cliente\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "url": null
+    }
+   ]
   },
   {
    "id": "perimetral-2027-01-13",
@@ -103,38 +443,208 @@
    "hora": 18,
    "formato": "carrossel",
    "nomeFormato": "Carrossel",
-   "pilar": "Equipe e certificações",
-   "tema": "Equipe e certificações",
-   "legenda": "Salva esse post 📌: Equipe e certificações. Fale com a Perimetral e proteja o que é seu.",
+   "pilar": "Equipe, normas e certificações",
+   "tema": "Equipe, normas e certificações",
+   "legenda": "Salva esse post 📌: Equipe, normas e certificações. Fale com a Perimetral e proteja o que é seu.",
    "hashtags": [
-    "#segurancaeletronica",
-    "#cftv",
+    "#segurancaperimetral",
+    "#concertina",
     "#cercaeletrica",
-    "#alarmemonitorado",
-    "#monitoramento24h",
+    "#segurancapatrimonial",
+    "#condominioseguro",
     "#perimetralseguranca"
    ],
-   "status": "proposto"
+   "status": "proposto",
+   "aprovacao": {
+    "status": "pendente",
+    "por": null,
+    "em": null,
+    "observacao": ""
+   },
+   "arteEscolhida": null,
+   "publicacao": {
+    "agendarPara": "2027-01-13T18:00:00-03:00",
+    "publicadoEm": null,
+    "idMidia": null,
+    "permalink": null
+   },
+   "agenda": {
+    "uid": "perimetral-2027-01-13@radar-social",
+    "eventoId": null
+   },
+   "artes": [
+    {
+     "opcao": 1,
+     "estilo": "produto",
+     "nomeEstilo": "Produto em destaque",
+     "descricao": "Bloco de cor da marca, título grande no topo e o produto (ou a instalação) ocupando o centro.",
+     "titulo": "Equipe, normas e certificações",
+     "subtitulo": "Equipe, normas e certificações · Perimetral Segurança",
+     "destaque": "100% do perímetro",
+     "cta": "Fale com a Perimetral",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1350",
+     "formato": "carrossel",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-13-1.svg",
+     "prompt": "Peça para Instagram (Carrossel) da Perimetral Segurança. Tema: \"Equipe, normas e certificações\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "url": null
+    },
+    {
+     "opcao": 2,
+     "estilo": "dado",
+     "nomeEstilo": "Número grande",
+     "descricao": "Fundo escuro, um dado em destaque (ex.: 18 filiais, 24h) e o tema como apoio.",
+     "titulo": "Equipe, normas e certificações",
+     "subtitulo": "Equipe, normas e certificações · Perimetral Segurança",
+     "destaque": "Desde 1994",
+     "cta": "Proteja o que é seu",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1350",
+     "formato": "carrossel",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-13-2.svg",
+     "prompt": "Peça para Instagram (Carrossel) da Perimetral Segurança. Tema: \"Equipe, normas e certificações\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "url": null
+    },
+    {
+     "opcao": 3,
+     "estilo": "cena",
+     "nomeEstilo": "Cena real",
+     "descricao": "Foto da equipe, da filial ou da obra em tela cheia, com faixa de texto na base.",
+     "titulo": "Equipe, normas e certificações",
+     "subtitulo": "Equipe, normas e certificações · Perimetral Segurança",
+     "destaque": "Grupo Modesto",
+     "cta": "Agende uma visita",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1350",
+     "formato": "carrossel",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-13-3.svg",
+     "prompt": "Peça para Instagram (Carrossel) da Perimetral Segurança. Tema: \"Equipe, normas e certificações\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "url": null
+    }
+   ]
   },
   {
    "id": "perimetral-2027-01-14",
    "data": "2027-01-14",
    "diaSemana": "qui",
    "hora": 8,
-   "formato": "reels",
-   "nomeFormato": "Reels",
+   "formato": "carrossel",
+   "nomeFormato": "Carrossel",
    "pilar": "Tendência",
-   "tema": "Reels \"o que a câmera viu\" (casos reais, sem identificar pessoas)",
-   "legenda": "Olha isso 👀: Reels \"o que a câmera viu\" (casos reais, sem identificar pessoas). Fale com a Perimetral e proteja o que é seu.",
+   "tema": "Norma e segurança: o que o síndico precisa saber",
+   "legenda": "Salva esse post 📌: Norma e segurança: o que o síndico precisa saber. Fale com a Perimetral e proteja o que é seu.",
    "hashtags": [
-    "#segurancaeletronica",
-    "#cftv",
+    "#segurancaperimetral",
+    "#concertina",
     "#cercaeletrica",
-    "#alarmemonitorado",
-    "#monitoramento24h",
+    "#segurancapatrimonial",
+    "#condominioseguro",
     "#perimetralseguranca"
    ],
-   "status": "proposto"
+   "status": "proposto",
+   "aprovacao": {
+    "status": "pendente",
+    "por": null,
+    "em": null,
+    "observacao": ""
+   },
+   "arteEscolhida": null,
+   "publicacao": {
+    "agendarPara": "2027-01-14T08:00:00-03:00",
+    "publicadoEm": null,
+    "idMidia": null,
+    "permalink": null
+   },
+   "agenda": {
+    "uid": "perimetral-2027-01-14@radar-social",
+    "eventoId": null
+   },
+   "artes": [
+    {
+     "opcao": 1,
+     "estilo": "produto",
+     "nomeEstilo": "Produto em destaque",
+     "descricao": "Bloco de cor da marca, título grande no topo e o produto (ou a instalação) ocupando o centro.",
+     "titulo": "Norma e segurança",
+     "subtitulo": "Tendência · Perimetral Segurança",
+     "destaque": "Desde 1994",
+     "cta": "Proteja o que é seu",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1350",
+     "formato": "carrossel",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-14-1.svg",
+     "prompt": "Peça para Instagram (Carrossel) da Perimetral Segurança. Tema: \"Norma e segurança\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "url": null
+    },
+    {
+     "opcao": 2,
+     "estilo": "dado",
+     "nomeEstilo": "Número grande",
+     "descricao": "Fundo escuro, um dado em destaque (ex.: 18 filiais, 24h) e o tema como apoio.",
+     "titulo": "Norma e segurança",
+     "subtitulo": "Tendência · Perimetral Segurança",
+     "destaque": "Grupo Modesto",
+     "cta": "Agende uma visita",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1350",
+     "formato": "carrossel",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-14-2.svg",
+     "prompt": "Peça para Instagram (Carrossel) da Perimetral Segurança. Tema: \"Norma e segurança\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "url": null
+    },
+    {
+     "opcao": 3,
+     "estilo": "cena",
+     "nomeEstilo": "Cena real",
+     "descricao": "Foto da equipe, da filial ou da obra em tela cheia, com faixa de texto na base.",
+     "titulo": "Norma e segurança",
+     "subtitulo": "Tendência · Perimetral Segurança",
+     "destaque": "Instalação certificada",
+     "cta": "Peça um orçamento",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1350",
+     "formato": "carrossel",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-14-3.svg",
+     "prompt": "Peça para Instagram (Carrossel) da Perimetral Segurança. Tema: \"Norma e segurança\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "url": null
+    }
+   ]
   },
   {
    "id": "perimetral-2027-01-15",
@@ -144,17 +654,102 @@
    "formato": "reels",
    "nomeFormato": "Reels",
    "pilar": "Data comemorativa",
-   "tema": "Volta das férias: casa vazia?",
-   "legenda": "Olha isso 👀: Volta das férias: casa vazia?. Fale com a Perimetral e proteja o que é seu.",
+   "tema": "Volta das férias: casa e comércio vazios",
+   "legenda": "Olha isso 👀: Volta das férias: casa e comércio vazios. Fale com a Perimetral e proteja o que é seu.",
    "hashtags": [
-    "#segurancaeletronica",
-    "#cftv",
+    "#segurancaperimetral",
+    "#concertina",
     "#cercaeletrica",
-    "#alarmemonitorado",
-    "#monitoramento24h",
+    "#segurancapatrimonial",
+    "#condominioseguro",
     "#perimetralseguranca"
    ],
-   "status": "proposto"
+   "status": "proposto",
+   "aprovacao": {
+    "status": "pendente",
+    "por": null,
+    "em": null,
+    "observacao": ""
+   },
+   "arteEscolhida": null,
+   "publicacao": {
+    "agendarPara": "2027-01-15T18:00:00-03:00",
+    "publicadoEm": null,
+    "idMidia": null,
+    "permalink": null
+   },
+   "agenda": {
+    "uid": "perimetral-2027-01-15@radar-social",
+    "eventoId": null
+   },
+   "artes": [
+    {
+     "opcao": 1,
+     "estilo": "produto",
+     "nomeEstilo": "Produto em destaque",
+     "descricao": "Bloco de cor da marca, título grande no topo e o produto (ou a instalação) ocupando o centro.",
+     "titulo": "Volta das férias",
+     "subtitulo": "Perimetral Segurança · Reels",
+     "destaque": "Grupo Modesto",
+     "cta": "Agende uma visita",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1920",
+     "formato": "reels",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-15-1.svg",
+     "prompt": "Peça para Instagram (Reels) da Perimetral Segurança. Tema: \"Volta das férias\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "url": null
+    },
+    {
+     "opcao": 2,
+     "estilo": "dado",
+     "nomeEstilo": "Número grande",
+     "descricao": "Fundo escuro, um dado em destaque (ex.: 18 filiais, 24h) e o tema como apoio.",
+     "titulo": "Volta das férias",
+     "subtitulo": "Perimetral Segurança · Reels",
+     "destaque": "Instalação certificada",
+     "cta": "Peça um orçamento",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1920",
+     "formato": "reels",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-15-2.svg",
+     "prompt": "Peça para Instagram (Reels) da Perimetral Segurança. Tema: \"Volta das férias\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "url": null
+    },
+    {
+     "opcao": 3,
+     "estilo": "cena",
+     "nomeEstilo": "Cena real",
+     "descricao": "Foto da equipe, da filial ou da obra em tela cheia, com faixa de texto na base.",
+     "titulo": "Volta das férias",
+     "subtitulo": "Perimetral Segurança · Reels",
+     "destaque": "Orçamento em 1 dia",
+     "cta": "Fale com a Perimetral",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1920",
+     "formato": "reels",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-15-3.svg",
+     "prompt": "Peça para Instagram (Reels) da Perimetral Segurança. Tema: \"Volta das férias\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "url": null
+    }
+   ]
   },
   {
    "id": "perimetral-2027-01-20",
@@ -167,14 +762,99 @@
    "tema": "Tecnologia explicada",
    "legenda": "Olha isso 👀: Tecnologia explicada. Fale com a Perimetral e proteja o que é seu.",
    "hashtags": [
-    "#segurancaeletronica",
-    "#cftv",
+    "#segurancaperimetral",
+    "#concertina",
     "#cercaeletrica",
-    "#alarmemonitorado",
-    "#monitoramento24h",
+    "#segurancapatrimonial",
+    "#condominioseguro",
     "#perimetralseguranca"
    ],
-   "status": "proposto"
+   "status": "proposto",
+   "aprovacao": {
+    "status": "pendente",
+    "por": null,
+    "em": null,
+    "observacao": ""
+   },
+   "arteEscolhida": null,
+   "publicacao": {
+    "agendarPara": "2027-01-20T08:00:00-03:00",
+    "publicadoEm": null,
+    "idMidia": null,
+    "permalink": null
+   },
+   "agenda": {
+    "uid": "perimetral-2027-01-20@radar-social",
+    "eventoId": null
+   },
+   "artes": [
+    {
+     "opcao": 1,
+     "estilo": "produto",
+     "nomeEstilo": "Produto em destaque",
+     "descricao": "Bloco de cor da marca, título grande no topo e o produto (ou a instalação) ocupando o centro.",
+     "titulo": "Tecnologia explicada",
+     "subtitulo": "Tecnologia explicada · Perimetral Segurança",
+     "destaque": "Orçamento em 1 dia",
+     "cta": "Fale com a Perimetral",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1920",
+     "formato": "reels",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-20-1.svg",
+     "prompt": "Peça para Instagram (Reels) da Perimetral Segurança. Tema: \"Tecnologia explicada\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "url": null
+    },
+    {
+     "opcao": 2,
+     "estilo": "dado",
+     "nomeEstilo": "Número grande",
+     "descricao": "Fundo escuro, um dado em destaque (ex.: 18 filiais, 24h) e o tema como apoio.",
+     "titulo": "Tecnologia explicada",
+     "subtitulo": "Tecnologia explicada · Perimetral Segurança",
+     "destaque": "24h",
+     "cta": "Proteja o que é seu",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1920",
+     "formato": "reels",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-20-2.svg",
+     "prompt": "Peça para Instagram (Reels) da Perimetral Segurança. Tema: \"Tecnologia explicada\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "url": null
+    },
+    {
+     "opcao": 3,
+     "estilo": "cena",
+     "nomeEstilo": "Cena real",
+     "descricao": "Foto da equipe, da filial ou da obra em tela cheia, com faixa de texto na base.",
+     "titulo": "Tecnologia explicada",
+     "subtitulo": "Tecnologia explicada · Perimetral Segurança",
+     "destaque": "100% do perímetro",
+     "cta": "Agende uma visita",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1920",
+     "formato": "reels",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-20-3.svg",
+     "prompt": "Peça para Instagram (Reels) da Perimetral Segurança. Tema: \"Tecnologia explicada\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "url": null
+    }
+   ]
   },
   {
    "id": "perimetral-2027-01-21",
@@ -184,17 +864,102 @@
    "formato": "carrossel",
    "nomeFormato": "Carrossel",
    "pilar": "Tendência",
-   "tema": "Antes e depois da instalação",
-   "legenda": "Salva esse post 📌: Antes e depois da instalação. Fale com a Perimetral e proteja o que é seu.",
+   "tema": "Checklist de segurança para condomínio nas férias",
+   "legenda": "Salva esse post 📌: Checklist de segurança para condomínio nas férias. Fale com a Perimetral e proteja o que é seu.",
    "hashtags": [
-    "#segurancaeletronica",
-    "#cftv",
+    "#segurancaperimetral",
+    "#concertina",
     "#cercaeletrica",
-    "#alarmemonitorado",
-    "#monitoramento24h",
+    "#segurancapatrimonial",
+    "#condominioseguro",
     "#perimetralseguranca"
    ],
-   "status": "proposto"
+   "status": "proposto",
+   "aprovacao": {
+    "status": "pendente",
+    "por": null,
+    "em": null,
+    "observacao": ""
+   },
+   "arteEscolhida": null,
+   "publicacao": {
+    "agendarPara": "2027-01-21T18:00:00-03:00",
+    "publicadoEm": null,
+    "idMidia": null,
+    "permalink": null
+   },
+   "agenda": {
+    "uid": "perimetral-2027-01-21@radar-social",
+    "eventoId": null
+   },
+   "artes": [
+    {
+     "opcao": 1,
+     "estilo": "produto",
+     "nomeEstilo": "Produto em destaque",
+     "descricao": "Bloco de cor da marca, título grande no topo e o produto (ou a instalação) ocupando o centro.",
+     "titulo": "Checklist de segurança para condomínio nas férias",
+     "subtitulo": "Tendência · Perimetral Segurança",
+     "destaque": "24h",
+     "cta": "Proteja o que é seu",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1350",
+     "formato": "carrossel",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-21-1.svg",
+     "prompt": "Peça para Instagram (Carrossel) da Perimetral Segurança. Tema: \"Checklist de segurança para condomínio nas férias\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "url": null
+    },
+    {
+     "opcao": 2,
+     "estilo": "dado",
+     "nomeEstilo": "Número grande",
+     "descricao": "Fundo escuro, um dado em destaque (ex.: 18 filiais, 24h) e o tema como apoio.",
+     "titulo": "Checklist de segurança para condomínio nas férias",
+     "subtitulo": "Tendência · Perimetral Segurança",
+     "destaque": "100% do perímetro",
+     "cta": "Agende uma visita",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1350",
+     "formato": "carrossel",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-21-2.svg",
+     "prompt": "Peça para Instagram (Carrossel) da Perimetral Segurança. Tema: \"Checklist de segurança para condomínio nas férias\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "url": null
+    },
+    {
+     "opcao": 3,
+     "estilo": "cena",
+     "nomeEstilo": "Cena real",
+     "descricao": "Foto da equipe, da filial ou da obra em tela cheia, com faixa de texto na base.",
+     "titulo": "Checklist de segurança para condomínio nas férias",
+     "subtitulo": "Tendência · Perimetral Segurança",
+     "destaque": "Desde 1994",
+     "cta": "Peça um orçamento",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1350",
+     "formato": "carrossel",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-21-3.svg",
+     "prompt": "Peça para Instagram (Carrossel) da Perimetral Segurança. Tema: \"Checklist de segurança para condomínio nas férias\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "url": null
+    }
+   ]
   },
   {
    "id": "perimetral-2027-01-22",
@@ -203,18 +968,103 @@
    "hora": 8,
    "formato": "carrossel",
    "nomeFormato": "Carrossel",
-   "pilar": "Equipe e certificações",
-   "tema": "Equipe e certificações",
-   "legenda": "Salva esse post 📌: Equipe e certificações. Fale com a Perimetral e proteja o que é seu.",
+   "pilar": "Equipe, normas e certificações",
+   "tema": "Equipe, normas e certificações",
+   "legenda": "Salva esse post 📌: Equipe, normas e certificações. Fale com a Perimetral e proteja o que é seu.",
    "hashtags": [
-    "#segurancaeletronica",
-    "#cftv",
+    "#segurancaperimetral",
+    "#concertina",
     "#cercaeletrica",
-    "#alarmemonitorado",
-    "#monitoramento24h",
+    "#segurancapatrimonial",
+    "#condominioseguro",
     "#perimetralseguranca"
    ],
-   "status": "proposto"
+   "status": "proposto",
+   "aprovacao": {
+    "status": "pendente",
+    "por": null,
+    "em": null,
+    "observacao": ""
+   },
+   "arteEscolhida": null,
+   "publicacao": {
+    "agendarPara": "2027-01-22T08:00:00-03:00",
+    "publicadoEm": null,
+    "idMidia": null,
+    "permalink": null
+   },
+   "agenda": {
+    "uid": "perimetral-2027-01-22@radar-social",
+    "eventoId": null
+   },
+   "artes": [
+    {
+     "opcao": 1,
+     "estilo": "produto",
+     "nomeEstilo": "Produto em destaque",
+     "descricao": "Bloco de cor da marca, título grande no topo e o produto (ou a instalação) ocupando o centro.",
+     "titulo": "Equipe, normas e certificações",
+     "subtitulo": "Equipe, normas e certificações · Perimetral Segurança",
+     "destaque": "100% do perímetro",
+     "cta": "Agende uma visita",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1350",
+     "formato": "carrossel",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-22-1.svg",
+     "prompt": "Peça para Instagram (Carrossel) da Perimetral Segurança. Tema: \"Equipe, normas e certificações\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "url": null
+    },
+    {
+     "opcao": 2,
+     "estilo": "dado",
+     "nomeEstilo": "Número grande",
+     "descricao": "Fundo escuro, um dado em destaque (ex.: 18 filiais, 24h) e o tema como apoio.",
+     "titulo": "Equipe, normas e certificações",
+     "subtitulo": "Equipe, normas e certificações · Perimetral Segurança",
+     "destaque": "Desde 1994",
+     "cta": "Peça um orçamento",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1350",
+     "formato": "carrossel",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-22-2.svg",
+     "prompt": "Peça para Instagram (Carrossel) da Perimetral Segurança. Tema: \"Equipe, normas e certificações\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "url": null
+    },
+    {
+     "opcao": 3,
+     "estilo": "cena",
+     "nomeEstilo": "Cena real",
+     "descricao": "Foto da equipe, da filial ou da obra em tela cheia, com faixa de texto na base.",
+     "titulo": "Equipe, normas e certificações",
+     "subtitulo": "Equipe, normas e certificações · Perimetral Segurança",
+     "destaque": "Grupo Modesto",
+     "cta": "Fale com a Perimetral",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1350",
+     "formato": "carrossel",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-22-3.svg",
+     "prompt": "Peça para Instagram (Carrossel) da Perimetral Segurança. Tema: \"Equipe, normas e certificações\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "url": null
+    }
+   ]
   },
   {
    "id": "perimetral-2027-01-27",
@@ -227,14 +1077,99 @@
    "tema": "Antes e depois (instalação)",
    "legenda": "Salva esse post 📌: Antes e depois (instalação). Fale com a Perimetral e proteja o que é seu.",
    "hashtags": [
-    "#segurancaeletronica",
-    "#cftv",
+    "#segurancaperimetral",
+    "#concertina",
     "#cercaeletrica",
-    "#alarmemonitorado",
-    "#monitoramento24h",
+    "#segurancapatrimonial",
+    "#condominioseguro",
     "#perimetralseguranca"
    ],
-   "status": "proposto"
+   "status": "proposto",
+   "aprovacao": {
+    "status": "pendente",
+    "por": null,
+    "em": null,
+    "observacao": ""
+   },
+   "arteEscolhida": null,
+   "publicacao": {
+    "agendarPara": "2027-01-27T18:00:00-03:00",
+    "publicadoEm": null,
+    "idMidia": null,
+    "permalink": null
+   },
+   "agenda": {
+    "uid": "perimetral-2027-01-27@radar-social",
+    "eventoId": null
+   },
+   "artes": [
+    {
+     "opcao": 1,
+     "estilo": "produto",
+     "nomeEstilo": "Produto em destaque",
+     "descricao": "Bloco de cor da marca, título grande no topo e o produto (ou a instalação) ocupando o centro.",
+     "titulo": "Antes e depois",
+     "subtitulo": "Antes e depois (instalação) · Perimetral Segurança",
+     "destaque": "24h",
+     "cta": "Peça um orçamento",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1350",
+     "formato": "carrossel",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-27-1.svg",
+     "prompt": "Peça para Instagram (Carrossel) da Perimetral Segurança. Tema: \"Antes e depois\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "url": null
+    },
+    {
+     "opcao": 2,
+     "estilo": "dado",
+     "nomeEstilo": "Número grande",
+     "descricao": "Fundo escuro, um dado em destaque (ex.: 18 filiais, 24h) e o tema como apoio.",
+     "titulo": "Antes e depois",
+     "subtitulo": "Antes e depois (instalação) · Perimetral Segurança",
+     "destaque": "100% do perímetro",
+     "cta": "Fale com a Perimetral",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1350",
+     "formato": "carrossel",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-27-2.svg",
+     "prompt": "Peça para Instagram (Carrossel) da Perimetral Segurança. Tema: \"Antes e depois\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "url": null
+    },
+    {
+     "opcao": 3,
+     "estilo": "cena",
+     "nomeEstilo": "Cena real",
+     "descricao": "Foto da equipe, da filial ou da obra em tela cheia, com faixa de texto na base.",
+     "titulo": "Antes e depois",
+     "subtitulo": "Antes e depois (instalação) · Perimetral Segurança",
+     "destaque": "Desde 1994",
+     "cta": "Proteja o que é seu",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1350",
+     "formato": "carrossel",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-27-3.svg",
+     "prompt": "Peça para Instagram (Carrossel) da Perimetral Segurança. Tema: \"Antes e depois\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "url": null
+    }
+   ]
   },
   {
    "id": "perimetral-2027-01-28",
@@ -244,17 +1179,102 @@
    "formato": "carrossel",
    "nomeFormato": "Carrossel",
    "pilar": "Tendência",
-   "tema": "Carrossel de checklist de segurança para férias",
-   "legenda": "Salva esse post 📌: Carrossel de checklist de segurança para férias. Fale com a Perimetral e proteja o que é seu.",
+   "tema": "Norma e segurança: o que o síndico precisa saber",
+   "legenda": "Salva esse post 📌: Norma e segurança: o que o síndico precisa saber. Fale com a Perimetral e proteja o que é seu.",
    "hashtags": [
-    "#segurancaeletronica",
-    "#cftv",
+    "#segurancaperimetral",
+    "#concertina",
     "#cercaeletrica",
-    "#alarmemonitorado",
-    "#monitoramento24h",
+    "#segurancapatrimonial",
+    "#condominioseguro",
     "#perimetralseguranca"
    ],
-   "status": "proposto"
+   "status": "proposto",
+   "aprovacao": {
+    "status": "pendente",
+    "por": null,
+    "em": null,
+    "observacao": ""
+   },
+   "arteEscolhida": null,
+   "publicacao": {
+    "agendarPara": "2027-01-28T08:00:00-03:00",
+    "publicadoEm": null,
+    "idMidia": null,
+    "permalink": null
+   },
+   "agenda": {
+    "uid": "perimetral-2027-01-28@radar-social",
+    "eventoId": null
+   },
+   "artes": [
+    {
+     "opcao": 1,
+     "estilo": "produto",
+     "nomeEstilo": "Produto em destaque",
+     "descricao": "Bloco de cor da marca, título grande no topo e o produto (ou a instalação) ocupando o centro.",
+     "titulo": "Norma e segurança",
+     "subtitulo": "Tendência · Perimetral Segurança",
+     "destaque": "100% do perímetro",
+     "cta": "Fale com a Perimetral",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1350",
+     "formato": "carrossel",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-28-1.svg",
+     "prompt": "Peça para Instagram (Carrossel) da Perimetral Segurança. Tema: \"Norma e segurança\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "url": null
+    },
+    {
+     "opcao": 2,
+     "estilo": "dado",
+     "nomeEstilo": "Número grande",
+     "descricao": "Fundo escuro, um dado em destaque (ex.: 18 filiais, 24h) e o tema como apoio.",
+     "titulo": "Norma e segurança",
+     "subtitulo": "Tendência · Perimetral Segurança",
+     "destaque": "Desde 1994",
+     "cta": "Proteja o que é seu",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1350",
+     "formato": "carrossel",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-28-2.svg",
+     "prompt": "Peça para Instagram (Carrossel) da Perimetral Segurança. Tema: \"Norma e segurança\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "url": null
+    },
+    {
+     "opcao": 3,
+     "estilo": "cena",
+     "nomeEstilo": "Cena real",
+     "descricao": "Foto da equipe, da filial ou da obra em tela cheia, com faixa de texto na base.",
+     "titulo": "Norma e segurança",
+     "subtitulo": "Tendência · Perimetral Segurança",
+     "destaque": "Grupo Modesto",
+     "cta": "Agende uma visita",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1350",
+     "formato": "carrossel",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-28-3.svg",
+     "prompt": "Peça para Instagram (Carrossel) da Perimetral Segurança. Tema: \"Norma e segurança\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "url": null
+    }
+   ]
   },
   {
    "id": "perimetral-2027-01-29",
@@ -267,14 +1287,99 @@
    "tema": "Tecnologia explicada",
    "legenda": "Olha isso 👀: Tecnologia explicada. Fale com a Perimetral e proteja o que é seu.",
    "hashtags": [
-    "#segurancaeletronica",
-    "#cftv",
+    "#segurancaperimetral",
+    "#concertina",
     "#cercaeletrica",
-    "#alarmemonitorado",
-    "#monitoramento24h",
+    "#segurancapatrimonial",
+    "#condominioseguro",
     "#perimetralseguranca"
    ],
-   "status": "proposto"
+   "status": "proposto",
+   "aprovacao": {
+    "status": "pendente",
+    "por": null,
+    "em": null,
+    "observacao": ""
+   },
+   "arteEscolhida": null,
+   "publicacao": {
+    "agendarPara": "2027-01-29T18:00:00-03:00",
+    "publicadoEm": null,
+    "idMidia": null,
+    "permalink": null
+   },
+   "agenda": {
+    "uid": "perimetral-2027-01-29@radar-social",
+    "eventoId": null
+   },
+   "artes": [
+    {
+     "opcao": 1,
+     "estilo": "produto",
+     "nomeEstilo": "Produto em destaque",
+     "descricao": "Bloco de cor da marca, título grande no topo e o produto (ou a instalação) ocupando o centro.",
+     "titulo": "Tecnologia explicada",
+     "subtitulo": "Tecnologia explicada · Perimetral Segurança",
+     "destaque": "Desde 1994",
+     "cta": "Proteja o que é seu",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1920",
+     "formato": "reels",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-29-1.svg",
+     "prompt": "Peça para Instagram (Reels) da Perimetral Segurança. Tema: \"Tecnologia explicada\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "url": null
+    },
+    {
+     "opcao": 2,
+     "estilo": "dado",
+     "nomeEstilo": "Número grande",
+     "descricao": "Fundo escuro, um dado em destaque (ex.: 18 filiais, 24h) e o tema como apoio.",
+     "titulo": "Tecnologia explicada",
+     "subtitulo": "Tecnologia explicada · Perimetral Segurança",
+     "destaque": "Grupo Modesto",
+     "cta": "Agende uma visita",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1920",
+     "formato": "reels",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-29-2.svg",
+     "prompt": "Peça para Instagram (Reels) da Perimetral Segurança. Tema: \"Tecnologia explicada\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "url": null
+    },
+    {
+     "opcao": 3,
+     "estilo": "cena",
+     "nomeEstilo": "Cena real",
+     "descricao": "Foto da equipe, da filial ou da obra em tela cheia, com faixa de texto na base.",
+     "titulo": "Tecnologia explicada",
+     "subtitulo": "Tecnologia explicada · Perimetral Segurança",
+     "destaque": "Instalação certificada",
+     "cta": "Peça um orçamento",
+     "paleta": {
+      "marca": "#6a4ce2",
+      "escuro": "#1a1333",
+      "claro": "#f5f3fd",
+      "acento": "#2fd59b",
+      "texto": "#ffffff"
+     },
+     "tamanho": "1080x1920",
+     "formato": "reels",
+     "arquivo": "artes/perimetral/2027-01/perimetral-2027-01-29-3.svg",
+     "prompt": "Peça para Instagram (Reels) da Perimetral Segurança. Tema: \"Tecnologia explicada\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: muro de condomínio ou indústria com concertina e cerca elétrica instaladas, luz do fim de tarde. Cores: #6a4ce2 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "url": null
+    }
+   ]
   }
  ]
 }

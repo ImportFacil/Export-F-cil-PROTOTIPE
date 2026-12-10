@@ -5,7 +5,10 @@ import { gerarConta } from '../fontes/simulado.mjs';
 import { calcularKpis } from '../analise/kpis.mjs';
 import { analisarConcorrentes } from '../analise/concorrentes.mjs';
 import { radarTendencias } from '../analise/tendencias.mjs';
-import { planejarMes } from '../analise/planejamento.mjs';
+import { planejarMes, aplicarAprovacoes } from '../analise/planejamento.mjs';
+import { svgDaArte } from '../analise/artes.mjs';
+import { gerarIcs } from '../integracoes/agenda.mjs';
+import { elegiveis } from '../integracoes/instagram-publicar.mjs';
 import { relatorioSemanal, relatorioMensal } from '../relatorios.mjs';
 
 const config = JSON.parse(await readFile(new URL('../config.json', import.meta.url), 'utf8'));
@@ -51,6 +54,48 @@ test('o planejamento respeita a meta de posts por semana, com folga para datas e
   assert.ok(p.totalPosts >= conta.metas.postsSemana * 4 && p.totalPosts <= conta.metas.postsSemana * 5 + t.datas.length);
   assert.ok(p.posts.every((x) => x.legenda && x.hashtags.length && x.status === 'proposto'));
   assert.ok(p.posts.every((x) => x.data.startsWith('2027-01-')));
+});
+
+test('cada post sai com pelo menos 3 opções de arte, prévia em SVG válida e horário de publicação', () => {
+  const k = calcularKpis(dados, conta, { hoje });
+  const p = planejarMes(conta, k, radarTendencias(conta, { hoje }), { mes: 1, ano: 2027, artes: config.artes });
+  for (const post of p.posts) {
+    assert.ok(post.artes.length >= 3);
+    assert.equal(new Set(post.artes.map((a) => a.estilo)).size, 3);
+    assert.match(post.publicacao.agendarPara, /^2027-01-\d\dT\d\d:00:00-03:00$/);
+    for (const a of post.artes) {
+      const svg = svgDaArte(conta, post, a);
+      assert.ok(svg.startsWith('<svg') && svg.endsWith('</svg>') && svg.includes(`@${conta.handle}`));
+      assert.ok(a.arquivo.endsWith(`${post.id}-${a.opcao}.svg`) && a.prompt.length > 40);
+    }
+  }
+});
+
+test('as aprovações do painel mudam status e arte, e só posts agendados com arte publicada ficam elegíveis', () => {
+  const k = calcularKpis(dados, conta, { hoje });
+  const p = planejarMes(conta, k, radarTendencias(conta, { hoje }), { mes: 1, ano: 2027 });
+  const [a, b] = p.posts;
+  aplicarAprovacoes(p, { por: 'equipe', exportadoEm: '2026-12-20T10:00:00Z', posts: { [a.id]: { status: 'agendado', arteEscolhida: 2, legenda: 'Legenda revisada' }, [b.id]: { status: 'aprovado' } } });
+  assert.equal(a.status, 'agendado'); assert.equal(a.arteEscolhida, 2); assert.equal(a.legenda, 'Legenda revisada'); assert.equal(a.aprovacao.por, 'equipe');
+  assert.equal(b.status, 'aprovado');
+  const agora = new Date(a.publicacao.agendarPara); agora.setMinutes(agora.getMinutes() + 10);
+  assert.equal(elegiveis(p, { agora }).length, 0, 'sem URL pública da arte não publica');
+  a.artes[1].url = 'https://exemplo.com/arte.jpg';
+  assert.deepEqual(elegiveis(p, { agora }).map((x) => x.id), [a.id]);
+  agora.setHours(agora.getHours() + 3);
+  assert.equal(elegiveis(p, { agora, janelaMin: 90 }).length, 0, 'fora da janela não publica');
+});
+
+test('o .ics traz um evento por post, com fuso de São Paulo e lembretes', () => {
+  const k = calcularKpis(dados, conta, { hoje });
+  const plano = planejarMes(conta, k, radarTendencias(conta, { hoje }), { mes: 1, ano: 2027 });
+  const { texto, total } = gerarIcs([{ conta, plano }], { agenda: config.agenda, urlPainel: 'https://x/', agora: hoje });
+  assert.equal(total, plano.totalPosts);
+  assert.equal((texto.match(/BEGIN:VEVENT/g) ?? []).length, plano.totalPosts);
+  assert.ok(texto.includes('DTSTART;TZID=America/Sao_Paulo:2027') && texto.includes('TRIGGER:-PT1440M'));
+  assert.ok(texto.split('\r\n').every((l) => Buffer.byteLength(l) <= 75), 'linhas dobradas em 75 octetos');
+  const soAprovados = gerarIcs([{ conta, plano }], { apenasAprovados: true, agora: hoje });
+  assert.equal(soAprovados.total, 0);
 });
 
 test('os relatórios saem em Markdown com as seções esperadas', () => {

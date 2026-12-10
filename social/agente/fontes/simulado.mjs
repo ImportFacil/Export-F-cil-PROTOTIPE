@@ -28,9 +28,10 @@ const inteiro = (r, min, max) => Math.round(entre(r, min, max));
 const iso = (d) => d.toISOString().slice(0, 10);
 
 const TEMAS = {
-  distribuicao: ['Combo da semana', 'Chegou no estoque', 'Como montar a gôndola', 'Rota de entrega', 'Cliente parceiro', 'Preço de atacado', 'Lançamento de fornecedor', 'Dica de giro de estoque'],
-  seguranca: ['Antes e depois: cerca elétrica', 'Câmera com IA explicada', 'Alarme monitorado 24h', 'Casa segura nas férias', 'Instalação em condomínio', 'Controle de acesso', 'Dica: iluminação e segurança', 'Certificação da equipe'],
+  'seguranca-eletronica': ['Lançamento Hikvision na bancada', 'Kit CFTV para revenda', 'Dica técnica: cabeamento e conectores', 'Bastidores do CD de Varginha', 'Treinamento certificado para instaladores', 'Controle de acesso Control iD', 'Automatizador Garen: instalação em 60s', 'Caso de cliente: revenda parceira', 'Oferta da semana para instalador', 'Nova filial: visite a loja'],
+  'seguranca-perimetral': ['Antes e depois: concertina', 'Cerca elétrica explicada', 'Monitoramento 24h', 'Condomínio seguro nas férias', 'Instalação em indústria', 'Controle de acesso de portaria', 'Dica para o síndico: perímetro', 'Equipe certificada e normas', 'Rede laminada vs concertina', 'Caso de cliente: fazenda protegida'],
 };
+export const temasDoSegmento = (segmento) => TEMAS[segmento] ?? TEMAS['seguranca-eletronica'];
 
 const pesoFormato = { reels: 1.9, carrossel: 1.35, foto: 1.0 };
 const pesoHora = (h) => (h >= 11 && h <= 13 ? 1.25 : h >= 18 && h <= 20 ? 1.4 : h >= 7 && h <= 9 ? 1.05 : 0.8);
@@ -38,7 +39,7 @@ const pesoDia = (d) => ({ seg: 0.95, ter: 1.1, qua: 1.15, qui: 1.1, sex: 1.0, sa
 
 export function gerarConta(conta, { diasHistorico = 90, hoje = new Date() } = {}) {
   const r = aleatorio(semente(conta.handle));
-  const base = conta.segmento === 'distribuicao' ? 4800 : 3100;
+  const base = conta.segmento === 'seguranca-eletronica' ? 4800 : 3100;
   let seguidores = base;
   const diario = [];
   const inicio = new Date(hoje); inicio.setDate(inicio.getDate() - diasHistorico);
@@ -69,7 +70,7 @@ export function gerarConta(conta, { diasHistorico = 90, hoje = new Date() } = {}
     posts.push({
       id: `${conta.id}-${i + 1}`,
       data: d.toISOString(), diaSemana: dia, hora, formato,
-      tema: escolher(r, TEMAS[conta.segmento]),
+      tema: escolher(r, temasDoSegmento(conta.segmento)),
       alcance, impressoes: Math.round(alcance * entre(r, 1.2, 1.6)),
       curtidas, comentarios: Math.round(curtidas * entre(r, 0.04, 0.12)),
       salvos: Math.round(curtidas * (formato === 'carrossel' ? entre(r, 0.25, 0.5) : entre(r, 0.05, 0.18))),
@@ -78,7 +79,8 @@ export function gerarConta(conta, { diasHistorico = 90, hoje = new Date() } = {}
   }
   posts.sort((a, b) => a.data.localeCompare(b.data));
 
-  const concorrentes = conta.concorrentes.map((handle, k) => {
+  const concorrentes = conta.concorrentes.map((c) => {
+    const { handle, nome: nomeC } = typeof c === 'string' ? { handle: c } : c;
     const rc = aleatorio(semente(handle));
     const seg = inteiro(rc, 1800, 22000);
     const freq = entre(rc, 1.5, 6);
@@ -92,13 +94,13 @@ export function gerarConta(conta, { diasHistorico = 90, hoje = new Date() } = {}
       const curtidas = Math.round(basePost * viral);
       postsC.push({
         data: iso(d), formato,
-        tema: escolher(rc, TEMAS[conta.segmento]),
+        tema: escolher(rc, temasDoSegmento(conta.segmento)),
         curtidas, comentarios: Math.round(curtidas * entre(rc, 0.03, 0.1)),
         url: `https://www.instagram.com/${handle}/`,
       });
     }
     postsC.sort((a, b) => a.data.localeCompare(b.data));
-    return { handle, nome: handle.replace(/[^a-z]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()).trim(), seguidores: seg, posts: postsC };
+    return { handle, nome: nomeC || handle.replace(/[^a-z]/g, ' ').replace(/\b\w/g, (x) => x.toUpperCase()).trim(), cidade: c.cidade, uf: c.uf, seguidores: seg, posts: postsC };
   });
 
   return { perfil: { handle: conta.handle, nome: conta.nome, seguidores }, diario, posts, concorrentes, fonte: 'simulado' };

@@ -1,22 +1,25 @@
-# Agente de Instagram (social/): coleta diária, resumo semanal, planejamento mensal e relatório mensal.
+# Agente de Instagram (social/): coleta diária, resumo semanal, planejamento mensal (com 3 artes por post),
+# agenda (Google Agenda), publicação dos posts aprovados e relatório mensal.
 # Enquanto não houver META_TOKEN e IG_USER_ID_* nos segredos, roda com a fonte simulada e marca isso no painel.
 name: Radar Social
 
 on:
   schedule:
-    - cron: "23 10 * * *"   # diário, 7h23 em Brasília: coleta e atualiza o painel
-    - cron: "41 11 * * 1"   # segunda-feira, 8h41: resumo semanal
-    - cron: "37 12 25 * *"  # dia 25, 9h37: planejamento do mês seguinte
-    - cron: "19 12 1 * *"   # dia 1º, 9h19: relatório mensal
+    - cron: "23 10 * * *"      # diário, 7h23 em Brasília: coleta e atualiza o painel
+    - cron: "41 11 * * 1"      # segunda-feira, 8h41: resumo semanal
+    - cron: "37 12 25 * *"     # dia 25, 9h37: planejamento do mês seguinte + artes + agenda
+    - cron: "19 12 1 * *"      # dia 1º, 9h19: relatório mensal
+    - cron: "13 10-23 * * *"   # a cada hora, das 7h às 20h em Brasília: publica os posts aprovados que chegaram no horário
   workflow_dispatch:
     inputs:
       tarefa:
-        description: "coletar | relatorio semanal | relatorio mensal | planejar | tudo"
+        description: "coletar | relatorio semanal | relatorio mensal | planejar | agenda | publicar | tudo"
         default: tudo
   push:
     branches: [main]
     paths:
       - social/agente/**
+      - social/dados/aprovacoes-*.json   # decisões exportadas do painel: aplica, atualiza a agenda e deixa pronto para publicar
       - .github/workflows/social.yml
 
 permissions:
@@ -34,6 +37,10 @@ jobs:
       META_TOKEN: ${{ secrets.META_TOKEN }}
       IG_USER_ID_MODESTO: ${{ secrets.IG_USER_ID_MODESTO }}
       IG_USER_ID_PERIMETRAL: ${{ secrets.IG_USER_ID_PERIMETRAL }}
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+      GOOGLE_AGENDA_ID: ${{ secrets.GOOGLE_AGENDA_ID }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -48,17 +55,27 @@ jobs:
             "41 11 * * 1") t="relatorio semanal";;
             "37 12 25 * *") t="planejar";;
             "19 12 1 * *") t="relatorio mensal";;
+            "13 10-23 * * *") t="publicar";;
             *) t="coletar";; esac; fi
           echo "tarefa=$t" >> "$GITHUB_OUTPUT"
+      - name: Publicar os posts aprovados (só quando há token; senão termina em segundos)
+        if: steps.tarefa.outputs.tarefa == 'publicar'
+        run: node social/agente/cli.mjs publicar
       - name: Testes do agente
+        if: steps.tarefa.outputs.tarefa != 'publicar'
         run: node --test social/agente/test/*.test.mjs
       - name: Coletar (sempre, para o painel ficar atual)
+        if: steps.tarefa.outputs.tarefa != 'publicar'
         run: node social/agente/cli.mjs coletar
       - name: Rodar a tarefa do dia
-        if: steps.tarefa.outputs.tarefa != 'coletar'
+        if: steps.tarefa.outputs.tarefa != 'coletar' && steps.tarefa.outputs.tarefa != 'publicar'
         run: node social/agente/cli.mjs ${{ steps.tarefa.outputs.tarefa }}
-      - name: Enviar o resumo por e-mail
-        # Precisa dos segredos SMTP_SERVIDOR, SMTP_USUARIO, SMTP_SENHA e EMAIL_RELATORIOS. Sem eles, o relatório fica só no repositório e no painel.
+      - name: Atualizar a agenda depois de planejar
+        if: steps.tarefa.outputs.tarefa == 'planejar'
+        run: node social/agente/cli.mjs agenda
+      - name: Enviar o relatório por e-mail
+        # Precisa dos segredos SMTP_SERVIDOR, SMTP_USUARIO e SMTP_SENHA. O destino é EMAIL_RELATORIOS ou, sem ele,
+        # o e-mail do config.json (novosnegocios@distribuidoramodesto.com.br). Sem SMTP, o relatório fica no repositório e no painel.
         if: contains(steps.tarefa.outputs.tarefa, 'relatorio') && env.SMTP_SERVIDOR != ''
         env:
           SMTP_SERVIDOR: ${{ secrets.SMTP_SERVIDOR }}
@@ -69,13 +86,13 @@ jobs:
           username: ${{ secrets.SMTP_USUARIO }}
           password: ${{ secrets.SMTP_SENHA }}
           subject: "Radar Social — ${{ steps.tarefa.outputs.tarefa }}"
-          to: ${{ secrets.EMAIL_RELATORIOS }}
+          to: ${{ secrets.EMAIL_RELATORIOS || 'novosnegocios@distribuidoramodesto.com.br' }}
           from: Radar Social
           convert_markdown: true
           html_body: file://social/relatorios/ultimo-${{ contains(steps.tarefa.outputs.tarefa, 'mensal') && 'mensal' || 'semanal' }}.md
       - name: Gravar no repositório, se mudou
         run: |
-          git add social/dados social/relatorios
+          git add social/dados social/relatorios social/artes
           if git diff --cached --quiet; then echo "Sem mudanças."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

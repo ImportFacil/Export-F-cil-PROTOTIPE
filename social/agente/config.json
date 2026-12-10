@@ -1,36 +1,87 @@
 {
   "fuso": "America/Sao_Paulo",
-  "emailRelatorios": "",
+  "emailRelatorios": "novosnegocios@distribuidoramodesto.com.br",
+  "grupo": {
+    "nome": "Grupo Modesto",
+    "site": "https://modestodistribuidora.com.br/",
+    "sede": "Varginha (MG)",
+    "fundacao": 1994,
+    "regiao": "Sudeste (MG, RJ e SP; sem Espírito Santo)",
+    "filiais": [
+      "Varginha Matriz (MG)", "Varginha Indústria (MG)", "Belo Horizonte (MG)", "Betim (MG)", "Divinópolis (MG)",
+      "Governador Valadares (MG)", "Ipatinga (MG)", "Juiz de Fora (MG)", "Montes Claros (MG)", "Muriaé (MG)",
+      "Poços de Caldas (MG)", "Pouso Alegre (MG)", "Ubá (MG)", "Uberlândia (MG)",
+      "Cabo Frio (RJ)", "Petrópolis (RJ)", "Volta Redonda (RJ)", "Jundiaí (SP)"
+    ],
+    "fonteFiliais": "https://modestodistribuidora.com.br/localizacao (consultado em 2026-12-10)"
+  },
   "contas": [
     {
       "id": "modesto",
       "handle": "distribuidoramodesto",
-      "nome": "Distribuidora Modesto",
-      "segmento": "distribuicao",
-      "descricaoSegmento": "Distribuição e atacado para o varejo",
+      "handleNoSite": "modestodistribuidora",
+      "nome": "Modesto Distribuidora",
+      "segmento": "seguranca-eletronica",
+      "descricaoSegmento": "Segurança eletrônica e acesso digital (distribuição B2B para revendas e instaladores)",
+      "publico": "Instaladores, revendas autorizadas, integradores e síndicos da região Sudeste",
+      "marcas": ["Hikvision", "JFL", "Garen", "Control iD", "HDL/Legrand", "Multiteck", "Century", "Ronma", "Nuvia", "Perimetral"],
+      "linhas": ["CFTV", "Alarmes", "Cercas elétricas", "Concertinas", "Automatizadores", "Controle de acesso", "Interfonia", "Incêndio", "Rede e informática", "Energia e solar", "Casa inteligente", "Ferramentas e cabos"],
       "cor": "#257de0",
-      "pilares": ["Produto da semana", "Bastidores da operação", "Dica para o varejista", "Oferta e combo", "Prova social (cliente)"],
+      "pilares": ["Produto e lançamento de fornecedor", "Dica técnica para o instalador", "Bastidores das filiais e do CD", "Treinamento e certificação", "Oferta e kit para revenda", "Caso de cliente (revenda ou instalador)"],
       "metas": { "seguidoresMes": 300, "alcanceMes": 45000, "engajamentoPct": 3.5, "postsSemana": 4 },
       "concorrentes": [
-        "atacadaoexemplo", "distribuidorasul", "casadoatacado", "megadistribuidora", "centralbebidas"
+        { "handle": "augesec.distribuidora", "nome": "Augesec Distribuidora", "cidade": "Uberlândia", "uf": "MG", "porque": "Distribuidora de segurança eletrônica com lojas em MG (Uberlândia, Uberaba, BH)" },
+        { "handle": "liderbrasildistribuidora", "nome": "Líder Brasil Distribuidora", "cidade": "Campos dos Goytacazes", "uf": "RJ", "porque": "Distribuidora B2B de segurança eletrônica no interior do RJ" },
+        { "handle": "bst.security", "nome": "BST Security", "cidade": "São Paulo", "uf": "SP", "porque": "Distribuidora de CFTV, alarmes e controle de acesso (SP e Goiânia)" },
+        { "handle": "diproseg.sp", "nome": "Diproseg", "cidade": "São Paulo", "uf": "SP", "porque": "Distribuidora com forte conteúdo de treinamento para instaladores" },
+        { "handle": "grupolemanti", "nome": "Grupo Lemanti", "cidade": "São Paulo", "uf": "SP", "porque": "Distribuidora de segurança eletrônica na zona leste de SP" },
+        { "handle": "positivosegoficial", "nome": "Positivo Seg", "cidade": "", "uf": "SP", "porque": "Distribuidora de segurança eletrônica com boa base de seguidores" },
+        { "handle": "tudoforte.com.br", "nome": "Tudo Forte", "cidade": "", "uf": "SP", "porque": "Distribuidora online de segurança eletrônica (referência de e-commerce B2B)" }
       ],
-      "hashtagsSemente": ["atacado", "distribuidora", "varejo", "revenda", "atacarejo"]
+      "hashtagsSemente": ["segurancaeletronica", "cftv", "instalador", "distribuidora", "controledeacesso", "revenda"]
     },
     {
       "id": "perimetral",
       "handle": "perimetralseguranca",
       "nome": "Perimetral Segurança",
-      "segmento": "seguranca",
-      "descricaoSegmento": "Segurança patrimonial e eletrônica",
+      "segmento": "seguranca-perimetral",
+      "descricaoSegmento": "Segurança patrimonial e perimetral (empresa do Grupo Modesto)",
+      "publico": "Condomínios, indústrias, comércios, fazendas e residências do Sudeste; síndicos e gestores de facilities",
+      "marcas": ["Perimetral"],
+      "linhas": ["Concertinas", "Cercas elétricas", "Redes laminadas", "Monitoramento", "CFTV", "Controle de acesso"],
       "cor": "#6a4ce2",
-      "pilares": ["Antes e depois (instalação)", "Dica de segurança", "Tecnologia explicada", "Caso de cliente", "Equipe e certificações"],
+      "pilares": ["Antes e depois (instalação)", "Dica de segurança para síndico e gestor", "Tecnologia explicada", "Caso de cliente", "Equipe, normas e certificações"],
       "metas": { "seguidoresMes": 200, "alcanceMes": 30000, "engajamentoPct": 4.0, "postsSemana": 3 },
       "concorrentes": [
-        "segurancatotal", "alarmesprotect", "vigiatech", "cercaeletricabr", "monitoramento24h"
+        { "handle": "solutek_", "nome": "Solutek", "cidade": "Varginha", "uf": "MG", "porque": "Segurança eletrônica na mesma cidade da matriz" },
+        { "handle": "torresegurancaeletronica", "nome": "Torre Segurança Eletrônica", "cidade": "Juiz de Fora", "uf": "MG", "porque": "Instaladora de perímetro e CFTV na Zona da Mata" },
+        { "handle": "abcsegurancapatrimonial", "nome": "ABC Segurança Patrimonial", "cidade": "Uberlândia", "uf": "MG", "porque": "Segurança patrimonial no Triângulo Mineiro" },
+        { "handle": "rondasegurancaeletronica_ptc", "nome": "Ronda Segurança Eletrônica", "cidade": "Patrocínio", "uf": "MG", "porque": "Cerca elétrica, concertina e câmeras no interior de MG" },
+        { "handle": "fortelarmemg", "nome": "Forte Alarme", "cidade": "", "uf": "MG", "porque": "Alarmes e perímetro em MG" },
+        { "handle": "servtecprotecoes", "nome": "Servtec Proteções", "cidade": "Rio de Janeiro", "uf": "RJ", "porque": "Cercas e segurança perimetral no RJ" },
+        { "handle": "fabrica_de_concertina_bh", "nome": "Fábrica de Concertinas BH", "cidade": "Belo Horizonte", "uf": "MG", "porque": "Concorrente direto na linha de concertinas" },
+        { "handle": "razorconcertinas", "nome": "Razor Comercial", "cidade": "", "uf": "", "porque": "Indústria de proteção de perímetro; referência de conteúdo técnico" }
       ],
-      "hashtagsSemente": ["segurancaeletronica", "cftv", "cercaeletrica", "alarme", "monitoramento"]
+      "hashtagsSemente": ["segurancaperimetral", "concertina", "cercaeletrica", "segurancapatrimonial", "condominioseguro", "monitoramento"]
     }
   ],
+  "concorrentesObs": "Lista montada por busca na web em 2026-12-10 (perfis públicos do Instagram, foco no Sudeste). Confirmar cada @ no Instagram antes de ativar a coleta real; a Graph API falha em perfis que não sejam profissionais.",
+  "artes": {
+    "opcoesPorPost": 3,
+    "tamanhos": { "feed": "1080x1350", "reels": "1080x1920", "stories": "1080x1920" },
+    "estilos": ["produto", "dado", "cena"]
+  },
+  "publicacao": {
+    "exigirAprovacao": true,
+    "fluxo": ["proposto", "aprovado", "arte escolhida", "agendado", "publicado"],
+    "janelaPublicacaoMin": 90
+  },
+  "agenda": {
+    "destino": "google",
+    "nomeCalendario": "Radar Social",
+    "duracaoMin": 30,
+    "lembretesMin": [1440, 60]
+  },
   "limiares": {
     "outlierVezesMediana": 2.5,
     "quedaAlcanceAlertaPct": -20,

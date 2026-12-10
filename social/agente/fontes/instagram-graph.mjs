@@ -69,19 +69,20 @@ export async function coletarConta(conta, { diasHistorico = 90 } = {}) {
 
   // Concorrentes: só dados públicos, via Business Discovery (sem alcance, que a Meta não libera de terceiros).
   const concorrentes = [];
-  for (const handle of conta.concorrentes) {
+  for (const c of conta.concorrentes) {
+    const handle = typeof c === 'string' ? c : c.handle;
     try {
       const r = await graph(igId, { fields: `business_discovery.username(${handle}){username,name,followers_count,media{timestamp,media_type,media_product_type,like_count,comments_count,caption,permalink}}` });
       const bd = r.business_discovery;
       concorrentes.push({
-        handle: bd.username, nome: bd.name, seguidores: bd.followers_count,
+        handle: bd.username, nome: bd.name, cidade: c.cidade, uf: c.uf, seguidores: bd.followers_count,
         posts: (bd.media?.data ?? []).map((m) => ({
           data: m.timestamp.slice(0, 10), formato: formatoDe(m), tema: (m.caption ?? '').split('\n')[0].slice(0, 60),
           curtidas: m.like_count ?? 0, comentarios: m.comments_count ?? 0, url: m.permalink,
         })),
       });
     } catch (e) {
-      concorrentes.push({ handle, nome: handle, seguidores: null, posts: [], erro: e.message });
+      concorrentes.push({ handle, nome: c.nome ?? handle, cidade: c.cidade, uf: c.uf, seguidores: null, posts: [], erro: e.message });
     }
   }
 

@@ -16,7 +16,7 @@ Painel da equipe e app para celular.
 | `.devcontainer/exportfacil/` | Abre a demonstração no GitHub Codespaces |
 | `infra/` | Terraform da AWS (homologação e produção) |
 | `index.html` | Protótipo de todas as telas |
-| `social/` | Radar Social: agente de Instagram (coleta, concorrentes, tendências, relatórios, planejamento) e seu painel. Veja [`social/README.md`](social/README.md) |
+| `social/` | Radar Social: agente de Instagram (coleta, concorrentes, tendências, relatórios, planejamento com 3 artes por post, Google Agenda e publicação após aprovação) e seu painel. Veja [`social/README.md`](social/README.md) |
 | `.github/workflows/` | `entrega.yml` (testes e deploy na AWS), `demo.yml` (demonstração com capturas), `ncm.yml` (tabela NCM semanal), `social.yml` (rotinas do Radar Social) |
 
 A loja feita no Bagisto ficou guardada no ramo [`bagisto`](https://github.com/ImportFacil/Export-F-cil-PROTOTIPE/tree/bagisto).

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Radar Social — Instagram</title>
-<meta name="claude:search" content="Painel de acompanhamento de duas contas de Instagram gerado por um agente automático, no visual Preline/Tailwind. Mostra KPIs de alcance, seguidores e engajamento, ranking de posts, comparação com concorrentes, radar de tendências, cronograma editorial mensal e relatórios semanal e mensal. Barra lateral com as contas e seções, coluna de insights à direita. Também chamado de dashboard de redes sociais.">
+<meta name="claude:search" content="Painel de acompanhamento de duas contas de Instagram gerado por um agente automático, no visual Preline/Tailwind. Mostra KPIs de alcance, seguidores e engajamento, ranking de posts, comparação com concorrentes, radar de tendências, cronograma editorial mensal com aprovação, escolha entre 3 artes por post, exportação para o Google Agenda e relatórios semanal e mensal. Barra lateral com as contas e seções, coluna de insights à direita. Também chamado de dashboard de redes sociais.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/main.min.css">
 <link rel="stylesheet" href="assets/css/apexcharts.css">
@@ -102,17 +102,17 @@ const CHIP = { reels: 'bg-primary-100 text-primary-800 dark:bg-primary-500/10 da
 const chip = (f, texto) => h('span', { class: `py-0.5 px-2 inline-flex items-center text-xs font-medium rounded-full ${CHIP[f] ?? CHIP.foto}` }, texto ?? nomeFormato(f));
 const modo = () => document.documentElement.classList.contains('dark') ? 'dark' : 'light';
 
-let painel = null, contaId = ls.get('radar.conta', null);
+let painel = null, contaId = ls.get('radar.conta', null), baseDados = '..';
 const secao = () => (location.hash || '#visao').slice(1);
 const conta = () => painel.contas.find((c) => c.id === contaId) ?? painel.contas[0];
 
 $('#tema').onclick = () => { const novo = modo() === 'dark' ? 'light' : 'dark'; localStorage.setItem('hs_theme', novo); document.documentElement.classList.toggle('dark', novo === 'dark'); document.documentElement.classList.toggle('light', novo === 'light'); render(); };
 
 async function carregar() {
-  for (const caminho of ['../dados/painel.json', 'dados/painel.json']) { try { const r = await fetch(caminho); if (r.ok) { painel = await r.json(); break; } } catch {} }
+  for (const base of ['..', '.']) { try { const r = await fetch(`${base}/dados/painel.json`); if (r.ok) { painel = await r.json(); baseDados = base; break; } } catch {} }
   if (!painel) { $('#main').innerHTML = '<p class="text-sm text-muted-foreground-1">Não encontrei <code>dados/painel.json</code>. Rode <code>node social/agente/cli.mjs coletar</code>.</p>'; return; }
   const simulado = painel.fonte === 'simulado';
-  $('#fonte').innerHTML = `<span class="inline-flex items-center gap-x-1.5 py-1 px-2 rounded-full text-xs font-medium ${simulado ? 'bg-amber-100 text-amber-800 dark:bg-amber-500/10 dark:text-amber-500' : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-500'}">● ${simulado ? 'dados simulados' : painel.fonte === 'misto' ? 'parte oficial' : 'dados oficiais'}</span><div class="mt-2">Atualizado em ${new Date(painel.geradoEm).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}</div>`;
+  $('#fonte').innerHTML = `<span class="inline-flex items-center gap-x-1.5 py-1 px-2 rounded-full text-xs font-medium ${simulado ? 'bg-amber-100 text-amber-800 dark:bg-amber-500/10 dark:text-amber-500' : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-500'}">● ${simulado ? 'dados simulados' : painel.fonte === 'misto' ? 'parte oficial' : 'dados oficiais'}</span><div class="mt-2">Atualizado em ${new Date(painel.geradoEm).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}</div>${painel.emailRelatorios ? `<div class="mt-1 truncate" title="${painel.emailRelatorios}">Relatórios: ${painel.emailRelatorios}</div>` : ''}`;
   const nav = $('#nav-contas');
   for (const c of painel.contas) nav.append(h('a', { href: '#' + secao(), 'data-conta': c.id, class: 'flex items-center gap-x-3 py-2 px-3 text-sm text-sidebar-nav-foreground rounded-lg hover:bg-sidebar-nav-hover', onclick: (e) => { e.preventDefault(); contaId = c.id; ls.set('radar.conta', c.id); render(); } },
     h('span', { class: 'shrink-0 size-7 rounded-lg grid place-items-center text-white text-xs font-semibold', style: `background:${c.cor}` }, c.nome.split(' ').map((p) => p[0]).slice(0, 2).join('')),
@@ -249,9 +249,9 @@ function concorrentes(main, c) {
     stat('Mix de formatos do setor', Object.entries(cc.mixSetorPct).sort((a, b) => b[1] - a[1]).map(([f, p]) => `${nomeFormato(f)} ${p}%`).join(' · '), 'participação nos posts dos concorrentes')));
   const todos = [{ handle: cc.propria.handle, seguidores: cc.propria.seguidores, postsSemana: cc.propria.postsSemana, engajamentoPct: cc.propria.engajamentoPct, formatoTop: c.kpis.porFormato[0] ? { formato: c.kpis.porFormato[0].chave, nome: nomeFormato(c.kpis.porFormato[0].chave), engajamentoPct: c.kpis.porFormato[0].valor } : null, temasDestaque: c.kpis.ranking.slice(0, 2).map((p) => p.tema), propria: true }, ...cc.lista].sort((a, b) => b.engajamentoPct - a.engajamentoPct);
   const max = todos[0].engajamentoPct || 1;
-  const cab = 'grid items-center gap-x-4', cabEstilo = 'grid-template-columns:minmax(0,11rem) minmax(0,1fr) 5rem 5rem 9rem';
+  const cab = 'grid items-center gap-x-4', cabEstilo = 'grid-template-columns:minmax(0,13rem) minmax(0,1fr) 5rem 5rem 9rem';
   const lista = h('ul', { class: 'divide-y divide-line-2' }, todos.map((x) => h('li', { class: `py-3 ${cab} ${x.propria ? 'bg-primary/5 -mx-3 px-3 rounded-lg' : ''}`, style: cabEstilo },
-    h('span', { class: 'min-w-0 flex items-center gap-x-2 text-sm text-foreground' }, h('span', { class: `shrink-0 size-2 rounded-full ${x.propria ? 'bg-primary' : 'bg-orange-500'}` }), x.propria ? h('span', { class: 'truncate font-medium' }, '@' + x.handle + ' (você)') : h('a', { href: `https://www.instagram.com/${x.handle}/`, target: '_blank', class: 'truncate hover:underline' }, '@' + x.handle)),
+    h('span', { class: 'min-w-0 flex items-center gap-x-2 text-sm text-foreground' }, h('span', { class: `shrink-0 size-2 rounded-full ${x.propria ? 'bg-primary' : 'bg-orange-500'}` }), x.propria ? h('span', { class: 'truncate font-medium' }, '@' + x.handle + ' (você)') : h('span', { class: 'min-w-0' }, h('a', { href: `https://www.instagram.com/${x.handle}/`, target: '_blank', class: 'block truncate hover:underline' }, '@' + x.handle), (x.nome || x.cidade || x.uf) ? h('span', { class: 'block truncate text-xs text-muted-foreground-1' }, [x.nome, [x.cidade, x.uf].filter(Boolean).join('/')].filter(Boolean).join(' · ')) : null)),
     h('span', { class: 'flex items-center gap-x-3' }, h('span', { class: 'grow h-1.5 bg-surface rounded-full' }, h('span', { class: `block h-full rounded-full ${x.propria ? 'bg-primary' : 'bg-orange-500'}`, style: `width:${(x.engajamentoPct / max) * 100}%` })), h('span', { class: 'shrink-0 w-10 text-end text-xs text-muted-foreground-1 tabular-nums' }, pc(x.engajamentoPct))),
     h('span', { class: 'text-end text-sm text-foreground tabular-nums' }, fmt(x.seguidores)),
     h('span', { class: 'text-end text-sm text-muted-foreground-1 tabular-nums' }, String(x.postsSemana).replace('.', ',')),
@@ -276,28 +276,70 @@ function tendencias(main, c) {
 }
 
 // ---------- Cronograma (mês do Calendar App) ----------
-const COR_STATUS = { proposto: 'border-primary bg-primary-100 text-primary-800 dark:bg-primary-500/10 dark:text-primary-500', aprovado: 'border-emerald-600 bg-emerald-100 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-500', 'arte pronta': 'border-amber-500 bg-amber-100 text-amber-800 dark:bg-amber-500/10 dark:text-amber-500', agendado: 'border-violet-600 bg-violet-100 text-violet-800 dark:bg-violet-500/10 dark:text-violet-500', publicado: 'border-neutral-500 bg-neutral-100 text-neutral-700 dark:bg-neutral-500/10 dark:text-neutral-400' };
+const COR_STATUS = { proposto: 'border-primary bg-primary-100 text-primary-800 dark:bg-primary-500/10 dark:text-primary-500', aprovado: 'border-emerald-600 bg-emerald-100 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-500', 'arte escolhida': 'border-amber-500 bg-amber-100 text-amber-800 dark:bg-amber-500/10 dark:text-amber-500', agendado: 'border-violet-600 bg-violet-100 text-violet-800 dark:bg-violet-500/10 dark:text-violet-500', publicado: 'border-neutral-500 bg-neutral-100 text-neutral-700 dark:bg-neutral-500/10 dark:text-neutral-400' };
+const FLUXO = Object.keys(COR_STATUS);
+const baixar = (nome, conteudo, tipo) => { const a = h('a', { href: URL.createObjectURL(new Blob([conteudo], { type: tipo })), download: nome }); document.body.append(a); a.click(); a.remove(); };
+const botao = (texto, onclick, estilo = 'bg-primary text-white hover:opacity-90') => h('button', { type: 'button', class: `py-1.5 px-2.5 inline-flex items-center gap-x-1 text-xs font-medium rounded-lg ${estilo}`, onclick }, texto);
+const botaoClaro = 'bg-surface border border-surface-line text-foreground hover:bg-layer';
+// .ics gerado no navegador com as decisões atuais (o agente também grava dados/agenda-<conta>-AAAA-MM.ics).
+function icsDoPlano(c, plano, dec) {
+  const esc = (t) => String(t ?? '').replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+  const compacto = (iso) => iso.slice(0, 19).replace(/[-:]/g, '');
+  const mais30 = (iso) => { const d = new Date(iso.slice(0, 19) + 'Z'); d.setUTCMinutes(d.getUTCMinutes() + (painel.agenda?.duracaoMin ?? 30)); return d.toISOString().slice(0, 19).replace(/[-:]/g, ''); };
+  const dobrar = (l) => l.match(/.{1,73}/g).join('\r\n ');
+  const linhas = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Radar Social//Grupo Modesto//PT', 'METHOD:PUBLISH', `X-WR-CALNAME:${esc(painel.agenda?.nomeCalendario ?? 'Radar Social')} · ${esc(c.nome)}`, 'X-WR-TIMEZONE:America/Sao_Paulo',
+    'BEGIN:VTIMEZONE', 'TZID:America/Sao_Paulo', 'BEGIN:STANDARD', 'DTSTART:19700101T000000', 'TZOFFSETFROM:-0300', 'TZOFFSETTO:-0300', 'END:STANDARD', 'END:VTIMEZONE'];
+  for (const p of plano.posts) {
+    const d = dec[p.id] ?? {}, status = d.status ?? p.status, quando = d.agendarPara ?? p.publicacao.agendarPara;
+    linhas.push('BEGIN:VEVENT', `UID:${p.agenda.uid}`, `DTSTAMP:${compacto(new Date().toISOString())}Z`, `DTSTART;TZID=America/Sao_Paulo:${compacto(quando)}`, `DTEND;TZID=America/Sao_Paulo:${mais30(quando)}`,
+      `SUMMARY:${esc(`[${c.nome.split(' ')[0]}] ${p.nomeFormato}: ${p.tema}`)}`, `DESCRIPTION:${esc(`Conta: @${c.handle}\nStatus: ${status}\n\n${d.legenda ?? p.legenda}\n\n${p.hashtags.join(' ')}\n\nArte: ${d.arteEscolhida ? 'opção ' + d.arteEscolhida : 'a escolher'}\nPainel: ${location.href.split('#')[0]}#cronograma`)}`,
+      `STATUS:${status === 'proposto' ? 'TENTATIVE' : 'CONFIRMED'}`);
+    for (const m of painel.agenda?.lembretesMin ?? [60]) linhas.push('BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${esc('Publicar: ' + p.tema)}`, `TRIGGER:-PT${m}M`, 'END:VALARM');
+    linhas.push('END:VEVENT');
+  }
+  linhas.push('END:VCALENDAR');
+  return linhas.map(dobrar).join('\r\n') + '\r\n';
+}
 function cronograma(main, c) {
   const plano = c.planejamento;
   if (!plano) { main.append(h('p', { class: 'mt-6 text-sm text-muted-foreground-1' }, 'Ainda não há planejamento. Rode node social/agente/cli.mjs planejar.')); return; }
-  const chave = `radar.status.${c.id}.${plano.ano}-${plano.mes}`, status = ls.get(chave, {});
-  const st = (p) => status[p.id] ?? p.status;
+  const chaveMes = `${plano.ano}-${String(plano.mes).padStart(2, '0')}`, chave = `radar.decisoes.${c.id}.${chaveMes}`, dec = ls.get(chave, {});
+  const decidir = (p, mudanca) => { dec[p.id] = { ...(dec[p.id] ?? {}), ...mudanca, em: new Date().toISOString() }; ls.set(chave, dec); render(); };
+  const st = (p) => dec[p.id]?.status ?? p.status, arte = (p) => dec[p.id]?.arteEscolhida ?? p.arteEscolhida, quando = (p) => dec[p.id]?.agendarPara ?? p.publicacao.agendarPara;
   const primeiro = new Date(plano.ano, plano.mes - 1, 1), ultimo = new Date(plano.ano, plano.mes, 0).getDate(), desloc = (primeiro.getDay() + 6) % 7;
-  const contagem = Object.keys(COR_STATUS).map((s) => `${plano.posts.filter((p) => st(p) === s).length} ${s}`).join(' · ');
-  main.append(h('div', { class: 'mt-5 flex flex-wrap items-end justify-between gap-3' }, h('div', {}, h('h2', { class: 'font-medium text-lg text-foreground' }, primeiro.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }).replace(/^./, (c) => c.toUpperCase())), h('p', { class: 'mt-0.5 text-xs text-muted-foreground-1' }, `${plano.totalPosts} posts · melhor formato ${nomeFormato(plano.baseadoEm.melhorFormato)} · dias ${plano.baseadoEm.diasEscolhidos.map((d) => DIAS[d]).join(', ')} · horários ${plano.baseadoEm.horas.map((x) => x + 'h').join(' e ')}`)), h('p', { class: 'text-xs text-muted-foreground-1 tabular-nums' }, contagem)));
+  const contagem = FLUXO.map((s) => `${plano.posts.filter((p) => st(p) === s).length} ${s}`).join(' · ');
+  const exportar = () => baixar(`aprovacoes-${c.id}-${chaveMes}.json`, JSON.stringify({ conta: c.id, mes: chaveMes, exportadoEm: new Date().toISOString(), por: 'painel', instrucoes: 'Salve este arquivo em social/dados/ e faça commit: o agente aplica as decisões, atualiza a agenda e publica os posts agendados no horário.', posts: dec }, null, 1), 'application/json');
+  const ics = () => baixar(`agenda-${c.id}-${chaveMes}.ics`, icsDoPlano(c, plano, dec), 'text/calendar');
+  main.append(h('div', { class: 'mt-5 flex flex-wrap items-end justify-between gap-3' },
+    h('div', {}, h('h2', { class: 'font-medium text-lg text-foreground' }, primeiro.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }).replace(/^./, (x) => x.toUpperCase())), h('p', { class: 'mt-0.5 text-xs text-muted-foreground-1' }, `${plano.totalPosts} posts · melhor formato ${nomeFormato(plano.baseadoEm.melhorFormato)} · dias ${plano.baseadoEm.diasEscolhidos.map((d) => DIAS[d]).join(', ')} · horários ${plano.baseadoEm.horas.map((x) => x + 'h').join(' e ')}`), h('p', { class: 'mt-0.5 text-xs text-muted-foreground-1 tabular-nums' }, contagem)),
+    h('div', { class: 'flex flex-wrap gap-2' }, botao('Google Agenda (.ics)', ics, botaoClaro), h('a', { href: `${baseDados}/dados/agenda-${c.id}-${chaveMes}.ics`, class: `py-1.5 px-2.5 inline-flex items-center text-xs font-medium rounded-lg ${botaoClaro}`, title: 'Arquivo gerado pelo agente (sem as decisões locais)' }, '.ics do agente'), botao(`Exportar aprovações (${Object.keys(dec).length})`, exportar))));
   const g = h('div', { class: 'mt-4 grid gap-4' });
   const cal = h('div', { class: 'bg-layer border border-layer-line rounded-xl overflow-hidden' }, h('div', { class: 'grid grid-cols-7 border-b border-line-2' }, ORDEM_DIAS.map((d) => h('span', { class: 'py-2 px-3 block text-end text-xs text-layer-foreground' }, DIAS[d]))));
   const grade7 = h('div', { class: 'grid grid-cols-7' });
-  const detalhe = h('div', { class: 'p-5 bg-layer border border-layer-line rounded-xl' }, h('h2', { class: 'font-medium text-foreground' }, 'Detalhe do post'), h('p', { class: 'mt-1 text-sm text-muted-foreground-1' }, 'Clique em um post do calendário.'));
+  const detalhe = h('div', { class: 'p-5 bg-layer border border-layer-line rounded-xl' }, h('h2', { class: 'font-medium text-foreground' }, 'Detalhe do post'), h('p', { class: 'mt-1 text-sm text-muted-foreground-1' }, 'Clique em um post do calendário para aprovar, escolher a arte e agendar.'));
   const mostrar = (p) => {
     detalhe.innerHTML = ''; detalhe.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    const ta = h('textarea', { class: 'mt-1 py-2 px-3 block w-full text-sm bg-surface border border-surface-line rounded-lg text-foreground focus:outline-hidden focus:border-primary', rows: 4 }, p.legenda);
-    const sel = h('select', { class: 'py-1.5 px-2.5 text-sm bg-surface border border-surface-line rounded-lg text-foreground' }, Object.keys(COR_STATUS).map((s) => h('option', { value: s }, s)));
-    sel.value = st(p); sel.onchange = () => { status[p.id] = sel.value; ls.set(chave, status); render(); };
-    const copiar = h('button', { type: 'button', class: 'py-1.5 px-2.5 inline-flex items-center text-xs font-medium rounded-lg bg-primary text-white hover:opacity-90', onclick: async (e) => { try { await navigator.clipboard.writeText(`${ta.value}\n\n${p.hashtags.join(' ')}`); e.target.textContent = 'Copiado ✓'; setTimeout(() => e.target.textContent = 'Copiar legenda + hashtags', 1500); } catch { e.target.textContent = 'Selecione e copie o texto'; } } }, 'Copiar legenda + hashtags');
-    detalhe.append(h('h2', { class: 'font-medium text-foreground' }, p.tema), h('p', { class: 'mt-1 text-xs text-muted-foreground-1' }, `${DIAS[p.diaSemana]} ${dataBR(p.data)} às ${p.hora}h · ${p.pilar}`), h('div', { class: 'mt-2' }, chip(p.formato)),
-      h('label', { class: 'mt-4 block text-xs text-muted-foreground-1' }, 'Legenda sugerida', ta), h('div', { class: 'mt-3 flex flex-wrap gap-1.5' }, p.hashtags.map((x) => h('span', { class: 'py-0.5 px-2 text-xs rounded-md bg-surface border border-surface-line text-foreground' }, x))),
-      h('div', { class: 'mt-4 flex flex-wrap items-center gap-2' }, h('span', { class: 'text-xs text-muted-foreground-1' }, 'Status'), sel), h('div', { class: 'mt-3' }, copiar));
+    const s = st(p), escolhida = arte(p);
+    const ta = h('textarea', { class: 'mt-1 py-2 px-3 block w-full text-sm bg-surface border border-surface-line rounded-lg text-foreground focus:outline-hidden focus:border-primary', rows: 4, onchange: (e) => decidir(p, { legenda: e.target.value }) }, dec[p.id]?.legenda ?? p.legenda);
+    const sel = h('select', { class: 'py-1.5 px-2.5 text-sm bg-surface border border-surface-line rounded-lg text-foreground', onchange: (e) => decidir(p, { status: e.target.value }) }, FLUXO.map((x) => h('option', { value: x }, x)));
+    sel.value = s;
+    const hora = h('input', { type: 'datetime-local', value: quando(p).slice(0, 16), class: 'py-1.5 px-2.5 text-sm bg-surface border border-surface-line rounded-lg text-foreground', onchange: (e) => decidir(p, { agendarPara: e.target.value + ':00-03:00' }) });
+    const copiar = botao('Copiar legenda + hashtags', async (e) => { try { await navigator.clipboard.writeText(`${ta.value}\n\n${p.hashtags.join(' ')}`); e.target.textContent = 'Copiado ✓'; setTimeout(() => e.target.textContent = 'Copiar legenda + hashtags', 1500); } catch { e.target.textContent = 'Selecione e copie o texto'; } }, botaoClaro);
+    const artes = h('div', { class: 'mt-2 grid grid-cols-3 gap-3' }, (p.artes ?? []).map((a) => h('button', { type: 'button', class: `text-start rounded-xl border-2 overflow-hidden ${escolhida === a.opcao ? 'border-primary ring-2 ring-primary/30' : 'border-line-2 hover:border-primary'}`, onclick: () => decidir(p, { arteEscolhida: a.opcao, status: s === 'proposto' || s === 'aprovado' ? 'arte escolhida' : s }) },
+      h('img', { src: `${baseDados}/${a.arquivo}`, alt: `Opção ${a.opcao}: ${a.nomeEstilo}`, class: 'block w-full object-cover bg-surface', style: `aspect-ratio:${a.tamanho.replace('x', '/')}`, loading: 'lazy' }),
+      h('div', { class: 'p-2' }, h('p', { class: 'text-xs font-medium text-foreground' }, `${escolhida === a.opcao ? '✓ ' : ''}Opção ${a.opcao} · ${a.nomeEstilo}`), h('p', { class: 'mt-0.5 text-xs text-muted-foreground-1 line-clamp-2' }, a.descricao)))));
+    const prompts = h('details', { class: 'mt-2 text-xs' }, h('summary', { class: 'cursor-pointer text-muted-foreground-1' }, 'Briefing para o designer ou gerador de imagem'), h('ul', { class: 'mt-2 space-y-1.5 text-muted-foreground-1' }, (p.artes ?? []).map((a) => h('li', {}, h('b', { class: 'text-foreground' }, `Opção ${a.opcao}: `), `${a.titulo} · destaque "${a.destaque}" · CTA "${a.cta}". `, a.prompt))));
+    const acoes = h('div', { class: 'mt-4 flex flex-wrap items-center gap-2' },
+      s === 'proposto' ? botao('Aprovar post', () => decidir(p, { status: 'aprovado' }), 'bg-emerald-600 text-white hover:opacity-90') : null,
+      escolhida && !['agendado', 'publicado'].includes(s) ? botao('Agendar publicação', () => decidir(p, { status: 'agendado' }), 'bg-violet-600 text-white hover:opacity-90') : null,
+      s === 'agendado' ? h('span', { class: 'text-xs text-violet-700 dark:text-violet-400' }, `Agendado para ${new Date(quando(p)).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}. O agente publica no horário se a arte final tiver URL pública.`) : null,
+      dec[p.id] ? botao('Desfazer decisões', () => { delete dec[p.id]; ls.set(chave, dec); render(); }, botaoClaro) : null);
+    detalhe.append(h('div', { class: 'flex flex-wrap items-start justify-between gap-2' }, h('div', {}, h('h2', { class: 'font-medium text-foreground' }, p.tema), h('p', { class: 'mt-1 text-xs text-muted-foreground-1' }, `${DIAS[p.diaSemana]} ${dataBR(p.data)} às ${p.hora}h · ${p.pilar}`)), h('span', { class: `py-0.5 px-2 text-xs font-medium rounded-full border-s-4 ${COR_STATUS[s]}` }, s)),
+      h('div', { class: 'mt-2' }, chip(p.formato)),
+      h('h3', { class: 'mt-4 text-xs font-medium uppercase text-muted-foreground-1' }, `Escolha a arte (${(p.artes ?? []).length} opções)`), artes, prompts,
+      h('label', { class: 'mt-4 block text-xs text-muted-foreground-1' }, 'Legenda (edite à vontade; a alteração fica guardada)', ta), h('div', { class: 'mt-3 flex flex-wrap gap-1.5' }, p.hashtags.map((x) => h('span', { class: 'py-0.5 px-2 text-xs rounded-md bg-surface border border-surface-line text-foreground' }, x))),
+      h('div', { class: 'mt-4 flex flex-wrap items-center gap-x-4 gap-y-2' }, h('span', { class: 'inline-flex items-center gap-x-2 text-xs text-muted-foreground-1' }, 'Status', sel), h('span', { class: 'inline-flex items-center gap-x-2 text-xs text-muted-foreground-1' }, 'Publicar em', hora)),
+      acoes, h('div', { class: 'mt-3' }, copiar));
   };
   for (let i = 0; i < desloc; i++) grade7.append(h('div', { class: 'relative min-h-28 border-s border-b border-line-2 first:border-s-0 bg-surface/30' }));
   for (let dia = 1; dia <= ultimo; dia++) {
@@ -305,10 +347,10 @@ function cronograma(main, c) {
     const fds = ((desloc + dia - 1) % 7) >= 5;
     const cel = h('div', { class: `relative min-h-28 border-s border-b border-line-2 first:border-s-0 ${fds ? 'bg-surface/30' : ''}` }, h('span', { class: 'absolute top-1.5 inset-e-1.5 min-w-6 min-h-6 px-1 flex justify-center items-center text-xs text-foreground rounded-full' }, dia));
     const lista = h('div', { class: 'mt-8 p-1 w-full space-y-1' });
-    for (const p of plano.posts.filter((p) => p.data === iso)) lista.append(h('button', { type: 'button', class: `py-0.5 px-1 w-full flex text-start border-s-4 text-xs rounded-sm ${COR_STATUS[st(p)]}`, onclick: () => mostrar(p) }, h('span', { class: 'block truncate' }, h('span', { class: 'block font-semibold truncate' }, p.tema), h('span', { class: 'block truncate' }, `${p.hora}h · ${p.nomeFormato}`))));
+    for (const p of plano.posts.filter((p) => p.data === iso)) lista.append(h('button', { type: 'button', class: `py-0.5 px-1 w-full flex text-start border-s-4 text-xs rounded-sm ${COR_STATUS[st(p)]}`, onclick: () => mostrar(p) }, h('span', { class: 'block truncate' }, h('span', { class: 'block font-semibold truncate' }, `${arte(p) ? '🎨 ' : ''}${p.tema}`), h('span', { class: 'block truncate' }, `${p.hora}h · ${p.nomeFormato}`))));
     cel.append(lista); grade7.append(cel);
   }
-  cal.append(grade7, h('div', { class: 'p-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground-1' }, Object.entries(COR_STATUS).map(([s, cls]) => h('span', { class: 'inline-flex items-center gap-x-1.5' }, h('span', { class: `size-2.5 rounded-sm border-s-4 ${cls}` }), s))));
+  cal.append(grade7, h('div', { class: 'p-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground-1' }, Object.entries(COR_STATUS).map(([x, cls]) => h('span', { class: 'inline-flex items-center gap-x-1.5' }, h('span', { class: `size-2.5 rounded-sm border-s-4 ${cls}` }), x))));
   g.append(cal, detalhe); main.append(g);
 }
 
