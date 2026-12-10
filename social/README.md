@@ -59,7 +59,11 @@ que não exista lá não terá efeito: nesses casos o painel usa estilo inline (
    partir do melhor formato (metade dos posts), dos melhores dias e horários, dos pilares, das tendências e das datas.
    Cada post nasce com **3 opções de arte** (produto em destaque, número grande, cena real), com prévia em SVG e um briefing
    pronto para o designer ou para um gerador de imagem.
-6. **Aprovação, agenda e publicação** — no painel a equipe aprova o post, escolhe a arte, ajusta legenda e horário e marca
+6. **Galeria** — os posts com mais e menos engajamento (feed, Reels e o que mais a conta publicar), em formato de vitrine:
+   o campeão e o lanterna em cartão grande, os demais com miniatura, posição, data, taxa (a dos piores riscada contra a média
+   da conta), estrelas pela posição no ranking e o motivo. O coração guarda o post como referência para os próximos.
+   Com a Graph API a miniatura passa a ser a imagem real do post (`thumbnail_url`/`media_url`); até lá o painel desenha uma.
+7. **Aprovação, agenda e publicação** — no painel a equipe aprova o post, escolhe a arte, ajusta legenda e horário e marca
    como agendado. O botão **Exportar aprovações** gera `aprovacoes-<conta>-AAAA-MM.json`; salvo em `social/dados/` e
    commitado, o agente aplica as decisões, atualiza o Google Agenda e, no horário, publica pela Graph API.
    O botão **Google Agenda (.ics)** baixa o cronograma para importar na agenda; com as credenciais do Google o agente cria

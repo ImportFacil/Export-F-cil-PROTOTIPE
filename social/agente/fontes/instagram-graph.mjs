@@ -41,7 +41,7 @@ async function todasAsMidias(igId, desde) {
   let proxima = null;
   do {
     const r = proxima ? await (await fetch(proxima)).json()
-      : await graph(`${igId}/media`, { fields: 'id,caption,media_type,media_product_type,timestamp,permalink,like_count,comments_count', since: desde, limit: 100 });
+      : await graph(`${igId}/media`, { fields: 'id,caption,media_type,media_product_type,timestamp,permalink,like_count,comments_count,media_url,thumbnail_url', since: desde, limit: 100 });
     lista.push(...(r.data ?? []));
     proxima = r.paging?.next ?? null;
     if (lista.at(-1) && Math.floor(new Date(lista.at(-1).timestamp) / 1000) < desde) break;
@@ -97,7 +97,7 @@ export async function coletarConta(conta, { diasHistorico = 90, avisar = console
     const { hora, diaSemana } = instanteSP(m.timestamp);
     posts.push({
       id: m.id, data: m.timestamp, diaSemana, hora, formato: formatoDe(m),
-      tema: (m.caption ?? '').split('\n')[0].slice(0, 60), url: m.permalink,
+      tema: (m.caption ?? '').split('\n')[0].slice(0, 60), url: m.permalink, imagem: m.thumbnail_url ?? m.media_url ?? null,
       alcance: v.reach ?? 0, impressoes: v.views ?? 0,
       curtidas: m.like_count ?? 0, comentarios: m.comments_count ?? 0, salvos: v.saved ?? 0, compartilhamentos: v.shares ?? 0,
     });
