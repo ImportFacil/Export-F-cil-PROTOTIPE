@@ -1,0 +1,280 @@
+{
+ "mes": 1,
+ "ano": 2027,
+ "geradoEm": "2026-12-10T13:06:47.991Z",
+ "baseadoEm": {
+  "melhorFormato": "reels",
+  "diasEscolhidos": [
+   "sex",
+   "qua",
+   "qui"
+  ],
+  "horas": [
+   18,
+   8
+  ]
+ },
+ "totalPosts": 13,
+ "posts": [
+  {
+   "id": "perimetral-2027-01-01",
+   "data": "2027-01-01",
+   "diaSemana": "sex",
+   "hora": 18,
+   "formato": "reels",
+   "nomeFormato": "Reels",
+   "pilar": "Data comemorativa",
+   "tema": "Ano Novo",
+   "legenda": "Olha isso 👀: Ano Novo. Fale com a Perimetral e proteja o que é seu.",
+   "hashtags": [
+    "#segurancaeletronica",
+    "#cftv",
+    "#cercaeletrica",
+    "#alarmemonitorado",
+    "#monitoramento24h",
+    "#perimetralseguranca"
+   ],
+   "status": "proposto"
+  },
+  {
+   "id": "perimetral-2027-01-06",
+   "data": "2027-01-06",
+   "diaSemana": "qua",
+   "hora": 8,
+   "formato": "reels",
+   "nomeFormato": "Reels",
+   "pilar": "Dica de segurança",
+   "tema": "Dica de segurança",
+   "legenda": "Olha isso 👀: Dica de segurança. Fale com a Perimetral e proteja o que é seu.",
+   "hashtags": [
+    "#segurancaeletronica",
+    "#cftv",
+    "#cercaeletrica",
+    "#alarmemonitorado",
+    "#monitoramento24h",
+    "#perimetralseguranca"
+   ],
+   "status": "proposto"
+  },
+  {
+   "id": "perimetral-2027-01-07",
+   "data": "2027-01-07",
+   "diaSemana": "qui",
+   "hora": 18,
+   "formato": "reels",
+   "nomeFormato": "Reels",
+   "pilar": "Tendência",
+   "tema": "Tecnologia explicada em 30s: câmera com IA, cerca, controle de acesso",
+   "legenda": "Olha isso 👀: Tecnologia explicada em 30s: câmera com IA, cerca, controle de acesso. Fale com a Perimetral e proteja o que é seu.",
+   "hashtags": [
+    "#segurancaeletronica",
+    "#cftv",
+    "#cercaeletrica",
+    "#alarmemonitorado",
+    "#monitoramento24h",
+    "#perimetralseguranca"
+   ],
+   "status": "proposto"
+  },
+  {
+   "id": "perimetral-2027-01-08",
+   "data": "2027-01-08",
+   "diaSemana": "sex",
+   "hora": 8,
+   "formato": "carrossel",
+   "nomeFormato": "Carrossel",
+   "pilar": "Caso de cliente",
+   "tema": "Caso de cliente",
+   "legenda": "Salva esse post 📌: Caso de cliente. Fale com a Perimetral e proteja o que é seu.",
+   "hashtags": [
+    "#segurancaeletronica",
+    "#cftv",
+    "#cercaeletrica",
+    "#alarmemonitorado",
+    "#monitoramento24h",
+    "#perimetralseguranca"
+   ],
+   "status": "proposto"
+  },
+  {
+   "id": "perimetral-2027-01-13",
+   "data": "2027-01-13",
+   "diaSemana": "qua",
+   "hora": 18,
+   "formato": "carrossel",
+   "nomeFormato": "Carrossel",
+   "pilar": "Equipe e certificações",
+   "tema": "Equipe e certificações",
+   "legenda": "Salva esse post 📌: Equipe e certificações. Fale com a Perimetral e proteja o que é seu.",
+   "hashtags": [
+    "#segurancaeletronica",
+    "#cftv",
+    "#cercaeletrica",
+    "#alarmemonitorado",
+    "#monitoramento24h",
+    "#perimetralseguranca"
+   ],
+   "status": "proposto"
+  },
+  {
+   "id": "perimetral-2027-01-14",
+   "data": "2027-01-14",
+   "diaSemana": "qui",
+   "hora": 8,
+   "formato": "reels",
+   "nomeFormato": "Reels",
+   "pilar": "Tendência",
+   "tema": "Reels \"o que a câmera viu\" (casos reais, sem identificar pessoas)",
+   "legenda": "Olha isso 👀: Reels \"o que a câmera viu\" (casos reais, sem identificar pessoas). Fale com a Perimetral e proteja o que é seu.",
+   "hashtags": [
+    "#segurancaeletronica",
+    "#cftv",
+    "#cercaeletrica",
+    "#alarmemonitorado",
+    "#monitoramento24h",
+    "#perimetralseguranca"
+   ],
+   "status": "proposto"
+  },
+  {
+   "id": "perimetral-2027-01-15",
+   "data": "2027-01-15",
+   "diaSemana": "sex",
+   "hora": 18,
+   "formato": "reels",
+   "nomeFormato": "Reels",
+   "pilar": "Data comemorativa",
+   "tema": "Volta das férias: casa vazia?",
+   "legenda": "Olha isso 👀: Volta das férias: casa vazia?. Fale com a Perimetral e proteja o que é seu.",
+   "hashtags": [
+    "#segurancaeletronica",
+    "#cftv",
+    "#cercaeletrica",
+    "#alarmemonitorado",
+    "#monitoramento24h",
+    "#perimetralseguranca"
+   ],
+   "status": "proposto"
+  },
+  {
+   "id": "perimetral-2027-01-20",
+   "data": "2027-01-20",
+   "diaSemana": "qua",
+   "hora": 8,
+   "formato": "reels",
+   "nomeFormato": "Reels",
+   "pilar": "Tecnologia explicada",
+   "tema": "Tecnologia explicada",
+   "legenda": "Olha isso 👀: Tecnologia explicada. Fale com a Perimetral e proteja o que é seu.",
+   "hashtags": [
+    "#segurancaeletronica",
+    "#cftv",
+    "#cercaeletrica",
+    "#alarmemonitorado",
+    "#monitoramento24h",
+    "#perimetralseguranca"
+   ],
+   "status": "proposto"
+  },
+  {
+   "id": "perimetral-2027-01-21",
+   "data": "2027-01-21",
+   "diaSemana": "qui",
+   "hora": 18,
+   "formato": "carrossel",
+   "nomeFormato": "Carrossel",
+   "pilar": "Tendência",
+   "tema": "Antes e depois da instalação",
+   "legenda": "Salva esse post 📌: Antes e depois da instalação. Fale com a Perimetral e proteja o que é seu.",
+   "hashtags": [
+    "#segurancaeletronica",
+    "#cftv",
+    "#cercaeletrica",
+    "#alarmemonitorado",
+    "#monitoramento24h",
+    "#perimetralseguranca"
+   ],
+   "status": "proposto"
+  },
+  {
+   "id": "perimetral-2027-01-22",
+   "data": "2027-01-22",
+   "diaSemana": "sex",
+   "hora": 8,
+   "formato": "carrossel",
+   "nomeFormato": "Carrossel",
+   "pilar": "Equipe e certificações",
+   "tema": "Equipe e certificações",
+   "legenda": "Salva esse post 📌: Equipe e certificações. Fale com a Perimetral e proteja o que é seu.",
+   "hashtags": [
+    "#segurancaeletronica",
+    "#cftv",
+    "#cercaeletrica",
+    "#alarmemonitorado",
+    "#monitoramento24h",
+    "#perimetralseguranca"
+   ],
+   "status": "proposto"
+  },
+  {
+   "id": "perimetral-2027-01-27",
+   "data": "2027-01-27",
+   "diaSemana": "qua",
+   "hora": 18,
+   "formato": "carrossel",
+   "nomeFormato": "Carrossel",
+   "pilar": "Antes e depois (instalação)",
+   "tema": "Antes e depois (instalação)",
+   "legenda": "Salva esse post 📌: Antes e depois (instalação). Fale com a Perimetral e proteja o que é seu.",
+   "hashtags": [
+    "#segurancaeletronica",
+    "#cftv",
+    "#cercaeletrica",
+    "#alarmemonitorado",
+    "#monitoramento24h",
+    "#perimetralseguranca"
+   ],
+   "status": "proposto"
+  },
+  {
+   "id": "perimetral-2027-01-28",
+   "data": "2027-01-28",
+   "diaSemana": "qui",
+   "hora": 8,
+   "formato": "carrossel",
+   "nomeFormato": "Carrossel",
+   "pilar": "Tendência",
+   "tema": "Carrossel de checklist de segurança para férias",
+   "legenda": "Salva esse post 📌: Carrossel de checklist de segurança para férias. Fale com a Perimetral e proteja o que é seu.",
+   "hashtags": [
+    "#segurancaeletronica",
+    "#cftv",
+    "#cercaeletrica",
+    "#alarmemonitorado",
+    "#monitoramento24h",
+    "#perimetralseguranca"
+   ],
+   "status": "proposto"
+  },
+  {
+   "id": "perimetral-2027-01-29",
+   "data": "2027-01-29",
+   "diaSemana": "sex",
+   "hora": 18,
+   "formato": "reels",
+   "nomeFormato": "Reels",
+   "pilar": "Tecnologia explicada",
+   "tema": "Tecnologia explicada",
+   "legenda": "Olha isso 👀: Tecnologia explicada. Fale com a Perimetral e proteja o que é seu.",
+   "hashtags": [
+    "#segurancaeletronica",
+    "#cftv",
+    "#cercaeletrica",
+    "#alarmemonitorado",
+    "#monitoramento24h",
+    "#perimetralseguranca"
+   ],
+   "status": "proposto"
+  }
+ ]
+}

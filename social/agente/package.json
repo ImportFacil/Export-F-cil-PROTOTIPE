@@ -1,0 +1,15 @@
+{
+  "name": "exportfacil-social-agente",
+  "private": true,
+  "type": "module",
+  "description": "Agente de acompanhamento de Instagram: coleta, análise de concorrentes, tendências, relatórios e planejamento",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "coletar": "node cli.mjs coletar",
+    "planejar": "node cli.mjs planejar",
+    "semanal": "node cli.mjs relatorio semanal",
+    "mensal": "node cli.mjs relatorio mensal",
+    "tudo": "node cli.mjs tudo",
+    "test": "node --test test/*.test.mjs"
+  }
+}

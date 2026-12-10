@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar Social — Instagram</title>
+<meta name="claude:search" content="Painel de acompanhamento de duas contas de Instagram gerado por um agente automático. Mostra KPIs de alcance, seguidores e engajamento, ranking de posts, comparação com concorrentes, radar de tendências, cronograma editorial mensal e relatórios semanal e mensal. Abas por conta e por seção, com gráficos e tabelas. Também chamado de dashboard de redes sociais ou relatório de Instagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f5f7;--surface:#fff;--surface-2:#f0f1f4;--border:#e2e4e9;--text:#191919;--text-2:#666;--text-3:#8a8a8a;
+--own:#257de0;--own-soft:#e3eefb;--comp:#f47230;--seq-1:#dbe9fa;--seq-2:#a9c9f2;--seq-3:#5f9ee8;--seq-4:#257de0;--seq-5:#174f8f;
+--good:#008a17;--good-soft:#e3f4e6;--warn:#8a5a00;--warn-soft:#fff2d6;--serious:#c1292b;--serious-soft:#fde4e4;--info:#2f5fb3;--info-soft:#e6edf9;
+--radius:12px;--shadow:0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.04)}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#111214;--surface:#191a1d;--surface-2:#22242a;--border:#2d3037;--text:#efefef;--text-2:#9c9c9c;--text-3:#767676;
+--own:#338ced;--own-soft:#1a2c44;--comp:#e76624;--seq-1:#1b2b42;--seq-2:#214a7a;--seq-3:#2a6ab3;--seq-4:#338ced;--seq-5:#7fb6f5;
+--good:#0aac23;--good-soft:#14301a;--warn:#d28e05;--warn-soft:#332810;--serious:#eb6263;--serious-soft:#3a1a1b;--info:#6ea0ec;--info-soft:#1b2a44;--shadow:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#111214;--surface:#191a1d;--surface-2:#22242a;--border:#2d3037;--text:#efefef;--text-2:#9c9c9c;--text-3:#767676;
+--own:#338ced;--own-soft:#1a2c44;--comp:#e76624;--seq-1:#1b2b42;--seq-2:#214a7a;--seq-3:#2a6ab3;--seq-4:#338ced;--seq-5:#7fb6f5;
+--good:#0aac23;--good-soft:#14301a;--warn:#d28e05;--warn-soft:#332810;--serious:#eb6263;--serious-soft:#3a1a1b;--info:#6ea0ec;--info-soft:#1b2a44;--shadow:none}}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:14px/1.45 Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+header{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5}
+.topo{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.marca{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
+.marca .logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--own),#6a4ce2);display:grid;place-items:center;color:#fff;font-size:14px}
+.badge{font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--surface-2);color:var(--text-2);border:1px solid var(--border)}
+.badge.simulado{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.badge.oficial{background:var(--good-soft);color:var(--good);border-color:transparent}
+.espaco{flex:1}
+.contas{display:flex;gap:6px;background:var(--surface-2);padding:4px;border-radius:999px}
+.contas button{border:0;background:transparent;color:var(--text-2);font:inherit;font-weight:600;padding:6px 14px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.contas button .pt{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.contas button[aria-selected="true"]{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+.tema{border:1px solid var(--border);background:var(--surface);color:var(--text-2);border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit}
+nav{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;gap:2px;overflow-x:auto}
+nav a{color:var(--text-2);text-decoration:none;padding:10px 14px;border-bottom:2px solid transparent;font-weight:500;white-space:nowrap}
+nav a[aria-current="page"]{color:var(--text);border-color:var(--own)}
+main{max-width:1180px;margin:0 auto;padding:20px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:15px;margin:0 0 12px;font-weight:600}
+.sub{color:var(--text-2);margin:0 0 18px}
+.grade{display:grid;gap:14px}
+.g6{grid-template-columns:repeat(6,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}.g21{grid-template-columns:2fr 1fr}
+@media (max-width:900px){.g6{grid-template-columns:repeat(3,1fr)}.g3,.g2,.g21{grid-template-columns:1fr}}
+@media (max-width:560px){.g6{grid-template-columns:repeat(2,1fr)}}
+.cartao{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);min-width:0}
+.kpi .rotulo{font-size:12px;color:var(--text-2);font-weight:500}
+.kpi .valor{font-size:24px;font-weight:700;margin:4px 0 2px;letter-spacing:-.02em}
+.kpi .var{font-size:12px;color:var(--text-2)}.kpi .var.up{color:var(--good)}.kpi .var.down{color:var(--serious)}
+.meta{height:4px;background:var(--surface-2);border-radius:2px;margin-top:10px;overflow:hidden}.meta i{display:block;height:100%;background:var(--own);border-radius:2px}
+.kpi .metatxt{font-size:11px;color:var(--text-3);margin-top:4px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.eixo text{fill:var(--text-3);font-size:11px}.eixo line,.grid line{stroke:var(--border)}
+.dica{position:fixed;pointer-events:none;background:var(--text);color:var(--bg);font-size:12px;padding:6px 9px;border-radius:7px;z-index:10;display:none;max-width:260px;line-height:1.35}
+.lista{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.lista li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:9px;background:var(--surface-2)}
+.lista .ic{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.good .ic{background:var(--good-soft);color:var(--good)}.atencao .ic{background:var(--warn-soft);color:var(--warn)}.serio .ic{background:var(--serious-soft);color:var(--serious)}.info .ic{background:var(--info-soft);color:var(--info)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--text-2);font-weight:500;font-size:12px;padding:8px 10px;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.propria td{background:var(--own-soft);font-weight:600}
+.chip{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--surface-2);color:var(--text-2)}
+.chip.reels{background:var(--own-soft);color:var(--own)}.chip.carrossel{background:var(--info-soft);color:var(--info)}.chip.stories{background:var(--warn-soft);color:var(--warn)}
+.tabela-rolagem{overflow-x:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.card{background:var(--surface-2);border-radius:10px;padding:14px}
+.card h3{margin:0 0 6px;font-size:14px}.card p{margin:0;color:var(--text-2);font-size:13px}
+.card .ideia{margin-top:10px;padding:10px;border-left:3px solid var(--own);background:var(--surface);border-radius:6px;color:var(--text);font-size:13px}
+.forca{float:right}.forca.alta{color:var(--good)}.forca.media{color:var(--warn)}
+.hashtags{display:flex;flex-wrap:wrap;gap:6px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .dia{min-height:88px;background:var(--surface-2);border-radius:8px;padding:6px;font-size:12px;position:relative}
+.cal .dia.vazio{background:transparent}.cal .n{color:var(--text-3);font-weight:500}
+.cal .cab{color:var(--text-2);font-size:11px;text-align:center;font-weight:600;padding:4px 0}
+.post{margin-top:4px;background:var(--surface);border-left:3px solid var(--own);border-radius:5px;padding:5px 6px;cursor:pointer;line-height:1.3}
+.post:hover{outline:2px solid var(--own)}.post b{display:block;font-size:11px;color:var(--text-2)}
+.post.aprovado{border-left-color:var(--good)}.post.arte{border-left-color:var(--warn)}.post.agendado{border-left-color:#6a4ce2}
+.detalhe{position:sticky;top:120px}
+.detalhe textarea{width:100%;min-height:90px;font:inherit;font-size:13px;border:1px solid var(--border);border-radius:8px;padding:8px;background:var(--surface);color:var(--text);resize:vertical}
+.detalhe select,.botao{font:inherit;padding:7px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer}
+.botao.primario{background:var(--own);color:#fff;border-color:transparent}
+.linha{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.md h1{font-size:20px}.md h2{font-size:16px;margin:22px 0 8px;padding-top:14px;border-top:1px solid var(--border)}.md h3{font-size:14px;margin:14px 0 6px}
+.md table{margin:8px 0}.md hr{border:0;border-top:1px solid var(--border);margin:20px 0}.md ul{padding-left:18px;margin:4px 0}.md p{margin:6px 0}
+.vazio-msg{padding:40px;text-align:center;color:var(--text-2)}
+.legenda{display:flex;gap:14px;font-size:12px;color:var(--text-2);margin-top:8px;flex-wrap:wrap}.legenda i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.rodape{color:var(--text-3);font-size:12px;margin:30px 0 10px;text-align:center}
+.abas-rel{display:flex;gap:6px;margin-bottom:14px}.abas-rel button{font:inherit;padding:6px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text-2);cursor:pointer}.abas-rel button[aria-selected="true"]{background:var(--own);color:#fff;border-color:transparent}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<header>
+  <div class="topo">
+    <div class="marca"><span class="logo">◎</span> Radar Social <span class="badge" id="fonte">carregando…</span></div>
+    <div class="espaco"></div>
+    <div class="contas" role="tablist" id="contas"></div>
+    <button class="tema" id="tema" title="Alternar tema">◐</button>
+  </div>
+  <nav id="nav">
+    <a href="#visao">Visão geral</a><a href="#posts">Posts</a><a href="#concorrentes">Concorrentes</a><a href="#tendencias">Tendências</a><a href="#cronograma">Cronograma</a><a href="#relatorios">Relatórios</a>
+  </nav>
+</header>
+<main id="main"><div class="vazio-msg">Carregando dados…</div></main>
+<div class="dica" id="dica"></div>
+<p class="rodape" id="rodape"></p>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const h = (tag, attrs = {}, ...filhos) => {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (k === 'class') el.className = v; else if (k.startsWith('on')) el.addEventListener(k.slice(2), v); else if (k === 'html') el.innerHTML = v; else el.setAttribute(k, v); }
+  for (const f of filhos.flat()) if (f != null) el.append(f.nodeType ? f : document.createTextNode(String(f)));
+  return el;
+};
+const fmt = (n) => n == null ? '—' : Number(n).toLocaleString('pt-BR');
+const fmtK = (n) => n >= 10000 ? (n / 1000).toFixed(0) + ' mil' : n >= 1000 ? (n / 1000).toFixed(1).replace('.', ',') + ' mil' : fmt(n);
+const nomeFormato = (f) => ({ reels: 'Reels', carrossel: 'Carrossel', foto: 'Foto', stories: 'Stories' })[f] ?? f;
+const DIAS = { dom: 'Dom', seg: 'Seg', ter: 'Ter', qua: 'Qua', qui: 'Qui', sex: 'Sex', sab: 'Sáb' };
+const ORDEM_DIAS = ['seg', 'ter', 'qua', 'qui', 'sex', 'sab', 'dom'];
+const ls = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+
+let painel = null, contaId = ls.get('radar.conta', null);
+const secao = () => (location.hash || '#visao').slice(1);
+const conta = () => painel.contas.find((c) => c.id === contaId) ?? painel.contas[0];
+
+// Tema
+const raiz = document.documentElement;
+const temaSalvo = ls.get('radar.tema', null); if (temaSalvo) raiz.dataset.theme = temaSalvo;
+$('#tema').onclick = () => { const atual = raiz.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); const novo = atual === 'dark' ? 'light' : 'dark'; raiz.dataset.theme = novo; ls.set('radar.tema', novo); render(); };
+
+// Tooltip
+const dica = $('#dica');
+const mostrarDica = (e, html) => { dica.innerHTML = html; dica.style.display = 'block'; const r = dica.getBoundingClientRect(); dica.style.left = Math.min(e.clientX + 12, innerWidth - r.width - 8) + 'px'; dica.style.top = (e.clientY - r.height - 10 < 0 ? e.clientY + 14 : e.clientY - r.height - 10) + 'px'; };
+const ocultarDica = () => dica.style.display = 'none';
+
+async function carregar() {
+  for (const caminho of ['../dados/painel.json', 'dados/painel.json']) {
+    try { const r = await fetch(caminho); if (r.ok) { painel = await r.json(); break; } } catch {}
+  }
+  if (!painel) { $('#main').innerHTML = '<div class="vazio-msg">Não encontrei <code>dados/painel.json</code>. Rode <code>node social/agente/cli.mjs coletar</code>.</div>'; return; }
+  const f = $('#fonte'); f.textContent = painel.fonte === 'simulado' ? 'dados simulados' : painel.fonte === 'misto' ? 'parte oficial, parte simulado' : 'dados oficiais (Graph API)'; f.className = 'badge ' + (painel.fonte === 'simulado' ? 'simulado' : 'oficial');
+  $('#rodape').textContent = `Gerado em ${new Date(painel.geradoEm).toLocaleString('pt-BR')} · fonte: ${painel.fonte} · taxa de engajamento = (curtidas + comentários + salvos + compartilhamentos) ÷ alcance; para concorrentes, (curtidas + comentários) ÷ seguidores, pois a Meta não libera o alcance de terceiros.`;
+  const abas = $('#contas');
+  for (const c of painel.contas) abas.append(h('button', { role: 'tab', style: `--c:${c.cor}`, onclick: () => { contaId = c.id; ls.set('radar.conta', c.id); render(); } }, h('span', { class: 'pt' }), '@' + c.handle));
+  render();
+}
+
+function render() {
+  const c = conta();
+  raiz.style.setProperty('--own', c.cor); raiz.style.setProperty('--seq-4', c.cor);
+  for (const b of $('#contas').children) b.setAttribute('aria-selected', b.textContent.trim() === '@' + c.handle);
+  for (const a of $('#nav').children) a.setAttribute('aria-current', a.getAttribute('href') === '#' + secao() ? 'page' : 'false');
+  const main = $('#main'); main.innerHTML = '';
+  const vis = { visao, posts, concorrentes, tendencias, cronograma, relatorios }[secao()] ?? visao;
+  main.append(h('h1', {}, c.nome), h('p', { class: 'sub' }, `@${c.handle} · ${c.descricaoSegmento} · ${fmt(c.perfil.seguidores)} seguidores`));
+  vis(main, c);
+}
+addEventListener('hashchange', render);
+
+// ---------- Visão geral ----------
+function visao(main, c) {
+  const r = c.kpis.resumo;
+  const tile = (rotulo, valor, variacao, meta, sufixo = '') => {
+    const t = h('div', { class: 'cartao kpi' }, h('div', { class: 'rotulo' }, rotulo), h('div', { class: 'valor' }, valor + sufixo));
+    if (variacao != null) t.append(h('div', { class: 'var ' + (variacao > 0 ? 'up' : variacao < 0 ? 'down' : '') }, (variacao > 0 ? '▲ ' : variacao < 0 ? '▼ ' : '= ') + Math.abs(variacao) + '% vs 30 dias antes'));
+    if (meta) { const v = Number(String(valor).replace(/\./g, '').replace(',', '.')); t.append(h('div', { class: 'meta' }, h('i', { style: `width:${Math.min(100, (v / meta.alvo) * 100)}%` })), h('div', { class: 'metatxt' }, `meta ${meta.texto}`)); }
+    return t;
+  };
+  main.append(h('div', { class: 'grade g6' },
+    tile('Seguidores', fmt(r.seguidores.valor), r.seguidores.variacaoPct),
+    tile('Novos seguidores (30d)', '+' + fmt(r.novosSeguidores.valor), null, { alvo: r.novosSeguidores.meta, texto: '+' + fmt(r.novosSeguidores.meta) }),
+    tile('Alcance (30d)', fmt(r.alcance.valor), r.alcance.variacaoPct, { alvo: r.alcance.meta, texto: fmt(r.alcance.meta) }),
+    tile('Engajamento', String(r.engajamentoPct.valor).replace('.', ','), r.engajamentoPct.variacaoPct, { alvo: r.engajamentoPct.meta, texto: r.engajamentoPct.meta + '%' }, '%'),
+    tile('Visitas ao perfil (30d)', fmt(r.visitasPerfil.valor), r.visitasPerfil.variacaoPct),
+    tile('Posts (30d)', fmt(r.postsPublicados.valor), null, { alvo: r.postsPublicados.meta, texto: r.postsPublicados.metaSemana + '/semana' }),
+  ));
+  const g = h('div', { class: 'grade g21', style: 'margin-top:14px' });
+  g.append(h('div', { class: 'cartao' }, h('h2', {}, 'Alcance diário nos últimos 90 dias, com média de 7 dias'), graficoLinha(c.kpis.serieDiaria)));
+  g.append(h('div', { class: 'cartao' }, h('h2', {}, 'Vitórias e alertas'), listaAlertas([...c.kpis.vitorias.map((t) => ({ nivel: 'good', texto: t })), ...c.kpis.alertas])));
+  main.append(g);
+  const g2 = h('div', { class: 'grade g3', style: 'margin-top:14px' });
+  g2.append(h('div', { class: 'cartao' }, h('h2', {}, 'Taxa de engajamento média por formato'), graficoBarras(c.kpis.porFormato.map((f) => ({ nome: nomeFormato(f.chave), valor: f.valor, extra: `${f.n} posts · alcance médio ${fmt(f.alcanceMedio)}` })), { sufixo: '%' })));
+  g2.append(h('div', { class: 'cartao' }, h('h2', {}, 'Alcance médio por dia da semana'), graficoBarras(ORDEM_DIAS.map((d) => { const x = c.kpis.porDia.find((y) => y.chave === d); return { nome: DIAS[d], valor: x?.valor ?? 0, extra: x ? `${x.n} posts` : 'sem posts' }; }), { destacar: c.kpis.porDia[0]?.chave && DIAS[c.kpis.porDia[0].chave] })));
+  g2.append(h('div', { class: 'cartao' }, h('h2', {}, 'Alcance médio por dia e faixa de horário'), mapaCalor(c.kpis.mapaDiaHora)));
+  main.append(g2);
+}
+
+function listaAlertas(itens) {
+  if (!itens.length) return h('p', { class: 'sub' }, 'Nada a destacar.');
+  return h('ul', { class: 'lista' }, itens.map((a) => h('li', { class: a.nivel }, h('span', { class: 'ic' }, { good: '✓', atencao: '!', serio: '!!', info: 'i' }[a.nivel] ?? '•'), h('span', {}, a.texto))));
+}
+
+// ---------- Gráficos (SVG) ----------
+const svgEl = (tag, attrs = {}, ...filhos) => { const el = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v); for (const f of filhos) el.append(f); return el; };
+
+function graficoLinha(serie) {
+  const W = 760, H = 240, m = { t: 12, r: 12, b: 28, l: 44 };
+  const xs = serie.map((_, i) => i), ys = serie.map((d) => d.alcance);
+  const media7 = ys.map((_, i) => { const j = ys.slice(Math.max(0, i - 6), i + 1); return j.reduce((a, b) => a + b, 0) / j.length; });
+  const maxY = Math.max(...ys) * 1.1;
+  const x = (i) => m.l + (i / (xs.length - 1)) * (W - m.l - m.r), y = (v) => m.t + (1 - v / maxY) * (H - m.t - m.b);
+  const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Alcance diário' });
+  const grid = svgEl('g', { class: 'grid eixo' });
+  for (let k = 0; k <= 4; k++) { const v = (maxY / 4) * k; grid.append(svgEl('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v) })); const t = svgEl('text', { x: m.l - 6, y: y(v) + 4, 'text-anchor': 'end' }); t.textContent = fmtK(Math.round(v)); grid.append(t); }
+  for (let i = 0; i < serie.length; i += 15) { const t = svgEl('text', { x: x(i), y: H - 8, 'text-anchor': 'middle' }); t.textContent = serie[i].data.slice(5).split('-').reverse().join('/'); grid.append(t); }
+  svg.append(grid);
+  const caminho = (arr) => arr.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  svg.append(svgEl('path', { d: caminho(ys), fill: 'none', stroke: 'var(--own)', 'stroke-width': 1.25, opacity: .45, 'stroke-linejoin': 'round' }));
+  svg.append(svgEl('path', { d: caminho(media7), fill: 'none', stroke: 'var(--own)', 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
+  const cursor = svgEl('g', { style: 'display:none' }, svgEl('line', { y1: m.t, y2: H - m.b, stroke: 'var(--text-3)', 'stroke-dasharray': '3 3' }), svgEl('circle', { r: 4, fill: 'var(--own)', stroke: 'var(--surface)', 'stroke-width': 2 }));
+  svg.append(cursor);
+  const area = svgEl('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: 'transparent' });
+  area.addEventListener('mousemove', (e) => { const r = svg.getBoundingClientRect(); const i = Math.round(((e.clientX - r.left) / r.width * W - m.l) / (W - m.l - m.r) * (xs.length - 1)); if (i < 0 || i >= serie.length) return; cursor.style.display = ''; cursor.children[0].setAttribute('x1', x(i)); cursor.children[0].setAttribute('x2', x(i)); cursor.children[1].setAttribute('cx', x(i)); cursor.children[1].setAttribute('cy', y(media7[i])); const d = serie[i]; mostrarDica(e, `<b>${d.data.split('-').reverse().join('/')}</b><br>Alcance: ${fmt(d.alcance)}<br>Média 7d: ${fmt(Math.round(media7[i]))}<br>Seguidores: ${fmt(d.seguidores)}`); });
+  area.addEventListener('mouseleave', () => { cursor.style.display = 'none'; ocultarDica(); });
+  svg.append(area);
+  const wrap = h('div', {}, svg, h('div', { class: 'legenda' }, h('span', {}, h('i', { style: 'background:var(--own)' }), 'média de 7 dias'), h('span', {}, h('i', { style: 'background:var(--own);opacity:.45' }), 'alcance do dia')));
+  return wrap;
+}
+
+function graficoBarras(itens, { sufixo = '', destacar = null, cores = null } = {}) {
+  const W = 360, H = 180, m = { t: 8, r: 8, b: 26, l: 36 };
+  const max = Math.max(...itens.map((i) => i.valor)) * 1.15 || 1;
+  const bw = (W - m.l - m.r) / itens.length;
+  const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img' });
+  const grid = svgEl('g', { class: 'grid eixo' });
+  for (let k = 0; k <= 3; k++) { const v = (max / 3) * k, yy = m.t + (1 - v / max) * (H - m.t - m.b); grid.append(svgEl('line', { x1: m.l, x2: W - m.r, y1: yy, y2: yy })); const t = svgEl('text', { x: m.l - 6, y: yy + 4, 'text-anchor': 'end' }); t.textContent = (Number.isInteger(v) ? v : v.toFixed(1)).toString().replace('.', ',') + (sufixo === '%' ? '%' : v >= 1000 ? '' : ''); if (v >= 1000) t.textContent = fmtK(Math.round(v)); grid.append(t); }
+  svg.append(grid);
+  itens.forEach((it, i) => {
+    const alt = (it.valor / max) * (H - m.t - m.b), x0 = m.l + i * bw + bw * .2, y0 = H - m.b - alt, w = bw * .6;
+    const cor = cores?.[i] ?? (destacar && it.nome === destacar ? 'var(--own)' : destacar ? 'var(--seq-3)' : 'var(--own)');
+    const r = svgEl('path', { d: `M${x0},${H - m.b} v${-Math.max(0, alt - 4)} a4,4 0 0 1 4,-4 h${w - 8} a4,4 0 0 1 4,4 v${Math.max(0, alt - 4)} z`, fill: cor });
+    r.addEventListener('mousemove', (e) => mostrarDica(e, `<b>${it.nome}</b><br>${String(it.valor).replace('.', ',')}${sufixo}${it.extra ? '<br>' + it.extra : ''}`)); r.addEventListener('mouseleave', ocultarDica);
+    svg.append(r);
+    const t = svgEl('text', { x: x0 + w / 2, y: H - 8, 'text-anchor': 'middle', class: 'eixo' }); t.textContent = it.nome; t.style.fill = 'var(--text-2)'; t.style.fontSize = '11px'; svg.append(t);
+    if (i < 3 || it.nome === destacar) { const v = svgEl('text', { x: x0 + w / 2, y: y0 - 5, 'text-anchor': 'middle' }); v.textContent = (sufixo ? String(it.valor).replace('.', ',') + sufixo : fmtK(it.valor)); v.style.fill = 'var(--text)'; v.style.fontSize = '11px'; v.style.fontWeight = '600'; svg.append(v); }
+  });
+  return svg;
+}
+
+function graficoBarrasH(itens, { sufixo = '' } = {}) {
+  const W = 700, alt = 26, m = { t: 4, r: 56, b: 4, l: 170 }, H = m.t + m.b + itens.length * alt;
+  const max = Math.max(...itens.map((i) => i.valor)) * 1.1 || 1;
+  const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img' });
+  const grid = svgEl('g', { class: 'grid' });
+  for (let k = 1; k <= 4; k++) { const x = m.l + (k / 4) * (W - m.l - m.r); grid.append(svgEl('line', { x1: x, x2: x, y1: m.t, y2: H - m.b })); }
+  svg.append(grid);
+  itens.forEach((it, i) => {
+    const y0 = m.t + i * alt + 5, hh = alt - 10, w = (it.valor / max) * (W - m.l - m.r);
+    const r = svgEl('path', { d: `M${m.l},${y0} h${Math.max(0, w - 4)} a4,4 0 0 1 4,4 v${hh - 8} a4,4 0 0 1 -4,4 h${-Math.max(0, w - 4)} z`, fill: it.cor ?? 'var(--own)' });
+    r.addEventListener('mousemove', (e) => mostrarDica(e, `<b>${it.nome}</b><br>${String(it.valor).replace('.', ',')}${sufixo}${it.extra ? '<br>' + it.extra : ''}`)); r.addEventListener('mouseleave', ocultarDica);
+    svg.append(r);
+    const t = svgEl('text', { x: m.l - 8, y: y0 + hh / 2 + 4, 'text-anchor': 'end' }); t.textContent = it.nome; t.style.fill = it.propria ? 'var(--text)' : 'var(--text-2)'; t.style.fontSize = '12px'; t.style.fontWeight = it.propria ? '600' : '400'; svg.append(t);
+    const v = svgEl('text', { x: m.l + w + 6, y: y0 + hh / 2 + 4 }); v.textContent = String(it.valor).replace('.', ',') + sufixo; v.style.fill = 'var(--text)'; v.style.fontSize = '12px'; v.style.fontWeight = '600'; svg.append(v);
+  });
+  return svg;
+}
+
+function mapaCalor(celulas) {
+  const faixas = ['06-09', '10-13', '14-17', '18-21'];
+  const max = Math.max(...celulas.map((c) => c.media)) || 1;
+  const tabela = h('table', { style: 'font-size:11px' });
+  tabela.append(h('tr', {}, h('th', {}, ''), ...faixas.map((f) => h('th', { style: 'text-align:center;padding:4px' }, f + 'h'))));
+  for (const d of ORDEM_DIAS) tabela.append(h('tr', {}, h('th', { style: 'padding:3px 6px' }, DIAS[d]), ...faixas.map((f) => {
+    const c = celulas.find((x) => x.dia === d && x.faixa === f);
+    const nivel = c ? Math.min(5, 1 + Math.floor((c.media / max) * 4.99)) : 0;
+    const td = h('td', { style: `padding:3px;border:0` }, h('div', { style: `height:26px;border-radius:5px;background:${nivel ? `var(--seq-${nivel})` : 'var(--surface-2)'};border:2px solid var(--surface)` }));
+    if (c) { td.onmousemove = (e) => mostrarDica(e, `<b>${DIAS[d]} ${f}h</b><br>Alcance médio ${fmt(c.media)}<br>${c.n} posts`); td.onmouseleave = ocultarDica; }
+    return td;
+  })));
+  return h('div', {}, tabela, h('div', { class: 'legenda' }, h('span', {}, 'menos'), ...[1, 2, 3, 4, 5].map((n) => h('i', { style: `background:var(--seq-${n})` })), h('span', {}, 'mais alcance')));
+}
+
+// ---------- Posts ----------
+function posts(main, c) {
+  const t = h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, '#'), h('th', {}, 'Post'), h('th', {}, 'Formato'), h('th', {}, 'Quando'), h('th', { class: 'num' }, 'Alcance'), h('th', { class: 'num' }, 'Curtidas'), h('th', { class: 'num' }, 'Coment.'), h('th', { class: 'num' }, 'Salvos'), h('th', { class: 'num' }, 'Compart.'), h('th', { class: 'num' }, 'Engaj.'), h('th', {}, 'Por quê'))));
+  const tb = h('tbody');
+  for (const p of c.kpis.ranking) tb.append(h('tr', {}, h('td', {}, p.posicao), h('td', {}, p.url ? h('a', { href: p.url, target: '_blank', style: 'color:inherit' }, p.tema) : p.tema), h('td', {}, h('span', { class: 'chip ' + p.formato }, nomeFormato(p.formato))), h('td', {}, `${DIAS[p.diaSemana]} ${p.hora}h · ${p.data.slice(0, 10).split('-').reverse().join('/')}`), h('td', { class: 'num' }, fmt(p.alcance)), h('td', { class: 'num' }, fmt(p.curtidas)), h('td', { class: 'num' }, fmt(p.comentarios)), h('td', { class: 'num' }, fmt(p.salvos)), h('td', { class: 'num' }, fmt(p.compartilhamentos)), h('td', { class: 'num' }, h('b', {}, String(p.taxaPct).replace('.', ',') + '%')), h('td', { style: 'color:var(--text-2)' }, p.motivo)));
+  t.append(tb);
+  main.append(h('div', { class: 'cartao' }, h('h2', {}, `Ranking dos ${c.kpis.ranking.length} posts dos últimos 90 dias, por taxa de engajamento`), h('div', { class: 'tabela-rolagem' }, t)));
+}
+
+// ---------- Concorrentes ----------
+function concorrentes(main, c) {
+  const cc = c.concorrentes;
+  main.append(h('div', { class: 'grade g3' },
+    h('div', { class: 'cartao kpi' }, h('div', { class: 'rotulo' }, 'Posição em engajamento público'), h('div', { class: 'valor' }, `${cc.posicao}º de ${cc.total}`), h('div', { class: 'var' }, `sua taxa ${String(cc.propria.engajamentoPct).replace('.', ',')}% · média do grupo ${String(cc.mediaSetor).replace('.', ',')}%`)),
+    h('div', { class: 'cartao kpi' }, h('div', { class: 'rotulo' }, 'Frequência de posts'), h('div', { class: 'valor' }, `${String(cc.propria.postsSemana).replace('.', ',')}/sem`), h('div', { class: 'var' }, `grupo: ${String((cc.lista.reduce((a, x) => a + x.postsSemana, 0) / cc.lista.length).toFixed(1)).replace('.', ',')}/sem`)),
+    h('div', { class: 'cartao kpi' }, h('div', { class: 'rotulo' }, 'Mix de formatos do setor'), h('div', { class: 'valor', style: 'font-size:16px;margin-top:8px' }, Object.entries(cc.mixSetorPct).sort((a, b) => b[1] - a[1]).map(([f, p]) => `${nomeFormato(f)} ${p}%`).join(' · '))),
+  ));
+  const todos = [{ nome: '@' + cc.propria.handle, valor: cc.propria.engajamentoPct, propria: true }, ...cc.lista.map((x) => ({ nome: '@' + x.handle, valor: x.engajamentoPct, extra: `${fmt(x.seguidores)} seguidores` }))].sort((a, b) => b.valor - a.valor);
+  const g = h('div', { class: 'grade g21', style: 'margin-top:14px' });
+  g.append(h('div', { class: 'cartao' }, h('h2', {}, 'Taxa de engajamento público por conta (curtidas + comentários ÷ seguidores)'), graficoBarrasH(todos.map((x) => ({ ...x, cor: x.propria ? 'var(--own)' : 'var(--comp)' })), { sufixo: '%' }), h('div', { class: 'legenda' }, h('span', {}, h('i', { style: 'background:var(--own)' }), 'sua conta'), h('span', {}, h('i', { style: 'background:var(--comp)' }), 'concorrentes'))));
+  g.append(h('div', { class: 'cartao' }, h('h2', {}, 'Posts que estouraram no setor'), listaAlertas(cc.alertas.map((a) => ({ ...a, nivel: 'info' })))));
+  main.append(g);
+  const t = h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Conta'), h('th', { class: 'num' }, 'Seguidores'), h('th', { class: 'num' }, 'Posts/sem'), h('th', { class: 'num' }, 'Engajamento'), h('th', { class: 'num' }, 'Média/post'), h('th', {}, 'Formato forte'), h('th', {}, 'Temas de destaque'))));
+  const tb = h('tbody');
+  tb.append(h('tr', { class: 'propria' }, h('td', {}, '@' + cc.propria.handle + ' (você)'), h('td', { class: 'num' }, fmt(cc.propria.seguidores)), h('td', { class: 'num' }, String(cc.propria.postsSemana).replace('.', ',')), h('td', { class: 'num' }, String(cc.propria.engajamentoPct).replace('.', ',') + '%'), h('td', { class: 'num' }, '—'), h('td', {}, h('span', { class: 'chip ' + c.kpis.porFormato[0]?.chave }, nomeFormato(c.kpis.porFormato[0]?.chave))), h('td', {}, c.kpis.ranking.slice(0, 2).map((p) => p.tema).join(', '))));
+  for (const x of cc.lista) tb.append(h('tr', {}, h('td', {}, h('a', { href: `https://www.instagram.com/${x.handle}/`, target: '_blank', style: 'color:inherit' }, '@' + x.handle)), h('td', { class: 'num' }, fmt(x.seguidores)), h('td', { class: 'num' }, String(x.postsSemana).replace('.', ',')), h('td', { class: 'num' }, String(x.engajamentoPct).replace('.', ',') + '%'), h('td', { class: 'num' }, fmt(x.engajamentoMedioPost)), h('td', {}, x.formatoTop ? h('span', { class: 'chip ' + x.formatoTop.formato }, `${x.formatoTop.nome} ${String(x.formatoTop.engajamentoPct).replace('.', ',')}%`) : '—'), h('td', { style: 'color:var(--text-2)' }, x.temasDestaque.join(', ') || '—')));
+  t.append(tb);
+  main.append(h('div', { class: 'cartao', style: 'margin-top:14px' }, h('h2', {}, 'Comparativo (dados públicos dos últimos 90 dias)'), h('div', { class: 'tabela-rolagem' }, t), h('h2', { style: 'margin-top:18px' }, 'O que aprender'), h('ul', { class: 'lista' }, cc.licoes.map((l) => h('li', { class: 'good' }, h('span', { class: 'ic' }, '→'), h('span', {}, l))))));
+}
+
+// ---------- Tendências ----------
+function tendencias(main, c) {
+  const t = c.tendencias;
+  main.append(h('p', { class: 'sub' }, `Atualizado em ${new Date(t.atualizadoEm).toLocaleDateString('pt-BR')} · fonte: ${t.fonte === 'base-curada' ? 'base curada do agente (a pesquisa semanal na web substitui esta lista quando ativada)' : 'pesquisa na web do agente'}`));
+  main.append(h('div', { class: 'cartao' }, h('h2', {}, 'Datas nos próximos 60 dias'), h('div', { class: 'cards' }, t.datas.length ? t.datas.map((d) => h('div', { class: 'card' }, h('h3', {}, d.nome), h('p', {}, `${d.data.split('-').reverse().join('/')} · em ${d.emDias} dias`), h('div', { class: 'ideia' }, d.ideiaPost))) : h('p', { class: 'sub' }, 'Nenhuma data relevante no período.'))));
+  main.append(h('div', { class: 'cartao', style: 'margin-top:14px' }, h('h2', {}, 'Temas e formatos em alta no segmento'), h('div', { class: 'cards' }, t.temas.map((x) => h('div', { class: 'card' }, h('span', { class: 'forca ' + x.forca }, x.forca === 'alta' ? '● alta' : '● média'), h('h3', {}, x.tema), h('p', {}, x.porque), h('div', { class: 'ideia' }, h('span', { class: 'chip ' + x.formato }, nomeFormato(x.formato)), ' ', x.ideiaPost))))));
+  main.append(h('div', { class: 'cartao', style: 'margin-top:14px' }, h('h2', {}, 'Hashtags recomendadas'), h('div', { class: 'hashtags' }, t.hashtags.map((x) => h('span', { class: 'chip' }, x)))));
+}
+
+// ---------- Cronograma ----------
+function cronograma(main, c) {
+  const plano = c.planejamento;
+  if (!plano) { main.append(h('div', { class: 'cartao vazio-msg' }, 'Ainda não há planejamento. Rode node social/agente/cli.mjs planejar.')); return; }
+  const chave = `radar.status.${c.id}.${plano.ano}-${plano.mes}`;
+  const status = ls.get(chave, {});
+  const g = h('div', { class: 'grade g21' });
+  const cal = h('div', { class: 'cal' });
+  for (const d of ORDEM_DIAS) cal.append(h('div', { class: 'cab' }, DIAS[d]));
+  const primeiro = new Date(plano.ano, plano.mes - 1, 1), ultimo = new Date(plano.ano, plano.mes, 0).getDate();
+  const desloc = (primeiro.getDay() + 6) % 7;
+  for (let i = 0; i < desloc; i++) cal.append(h('div', { class: 'dia vazio' }));
+  let selecionado = null;
+  const detalhe = h('div', { class: 'cartao detalhe' }, h('h2', {}, 'Detalhe do post'), h('p', { class: 'sub' }, 'Clique em um post do calendário.'));
+  const mostrar = (p) => {
+    selecionado = p; detalhe.innerHTML = '';
+    const st = status[p.id] ?? p.status;
+    const ta = h('textarea', {}, p.legenda);
+    const sel = h('select', {}, ['proposto', 'aprovado', 'arte pronta', 'agendado', 'publicado'].map((s) => h('option', { value: s, selected: s === st ? '' : null }, s)));
+    sel.querySelectorAll('option').forEach((o) => { if (o.value !== st) o.removeAttribute('selected'); });
+    sel.onchange = () => { status[p.id] = sel.value; ls.set(chave, status); render(); };
+    const copiar = h('button', { class: 'botao primario', onclick: async (e) => { try { await navigator.clipboard.writeText(`${ta.value}\n\n${p.hashtags.join(' ')}`); e.target.textContent = 'Copiado ✓'; setTimeout(() => e.target.textContent = 'Copiar legenda + hashtags', 1500); } catch { e.target.textContent = 'Selecione e copie o texto'; } } }, 'Copiar legenda + hashtags');
+    detalhe.append(h('h2', {}, p.tema), h('p', { class: 'sub', style: 'margin-bottom:8px' }, `${DIAS[p.diaSemana]} ${p.data.split('-').reverse().join('/')} às ${p.hora}h · `, h('span', { class: 'chip ' + p.formato }, p.nomeFormato), ` · ${p.pilar}`), h('div', { class: 'rotulo', style: 'font-size:12px;color:var(--text-2);margin-bottom:4px' }, 'Legenda sugerida'), ta, h('div', { class: 'hashtags', style: 'margin-top:8px' }, p.hashtags.map((x) => h('span', { class: 'chip' }, x))), h('div', { class: 'linha' }, h('label', { style: 'color:var(--text-2);font-size:12px' }, 'Status '), sel, copiar));
+  };
+  for (let dia = 1; dia <= ultimo; dia++) {
+    const iso = `${plano.ano}-${String(plano.mes).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
+    const el = h('div', { class: 'dia' }, h('span', { class: 'n' }, dia));
+    for (const p of plano.posts.filter((p) => p.data === iso)) { const st = (status[p.id] ?? p.status).split(' ')[0]; el.append(h('div', { class: 'post ' + st, onclick: () => mostrar(p), title: p.legenda }, h('b', {}, `${p.hora}h · ${p.nomeFormato}`), p.tema)); }
+    cal.append(el);
+  }
+  const resumoStatus = ['proposto', 'aprovado', 'arte pronta', 'agendado', 'publicado'].map((s) => `${plano.posts.filter((p) => (status[p.id] ?? p.status) === s).length} ${s}`).join(' · ');
+  g.append(h('div', { class: 'cartao' }, h('h2', {}, `${primeiro.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })} — ${plano.totalPosts} posts planejados`), h('p', { class: 'sub', style: 'font-size:12px' }, `Baseado em: melhor formato ${nomeFormato(plano.baseadoEm.melhorFormato)} · dias ${plano.baseadoEm.diasEscolhidos.map((d) => DIAS[d]).join(', ')} · horários ${plano.baseadoEm.horas.map((x) => x + 'h').join(' e ')} · ${resumoStatus}`), cal, h('div', { class: 'legenda' }, h('span', {}, h('i', { style: 'background:var(--own)' }), 'proposto'), h('span', {}, h('i', { style: 'background:var(--good)' }), 'aprovado'), h('span', {}, h('i', { style: 'background:var(--warn)' }), 'arte pronta'), h('span', {}, h('i', { style: 'background:#6a4ce2' }), 'agendado'))));
+  g.append(detalhe);
+  main.append(g);
+}
+
+// ---------- Relatórios ----------
+const relCache = {};
+async function relatorios(main, c) {
+  const tipo = ls.get('radar.relatorio', 'semanal');
+  const abas = h('div', { class: 'abas-rel' }, ['semanal', 'mensal'].map((t) => h('button', { 'aria-selected': String(t === tipo), onclick: () => { ls.set('radar.relatorio', t); render(); } }, t === 'semanal' ? 'Resumo semanal' : 'Relatório mensal')));
+  const corpo = h('div', { class: 'cartao md' }, 'Carregando…');
+  main.append(abas, corpo);
+  if (!relCache[tipo]) for (const base of ['../relatorios/', 'relatorios/']) { try { const r = await fetch(`${base}ultimo-${tipo}.md`); if (r.ok) { relCache[tipo] = await r.text(); break; } } catch {} }
+  corpo.innerHTML = relCache[tipo] ? markdown(relCache[tipo]) : 'Relatório ainda não gerado. Rode <code>node social/agente/cli.mjs relatorio ' + tipo + '</code>.';
+}
+
+function markdown(md) {
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>').replace(/(https?:\/\/[^\s)]+)/g, '<a href="$1" target="_blank">$1</a>');
+  const linhas = md.split('\n'); let html = '', lista = false, tabela = [];
+  const fecharTabela = () => { if (!tabela.length) return; const [cab, , ...corpo] = tabela; const cel = (l) => l.split('|').slice(1, -1).map((x) => x.trim()); html += '<table><thead><tr>' + cel(cab).map((x) => `<th>${inline(x)}</th>`).join('') + '</tr></thead><tbody>' + corpo.map((l) => '<tr>' + cel(l).map((x) => `<td>${inline(x)}</td>`).join('') + '</tr>').join('') + '</tbody></table>'; tabela = []; };
+  for (const l of linhas) {
+    if (l.startsWith('|')) { tabela.push(l); continue; } fecharTabela();
+    if (/^- /.test(l)) { if (!lista) { html += '<ul>'; lista = true; } html += `<li>${inline(l.slice(2))}</li>`; continue; }
+    if (lista) { html += '</ul>'; lista = false; }
+    const m = /^(#{1,3}) (.*)/.exec(l);
+    if (m) html += `<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`;
+    else if (/^\d+\. /.test(l)) html += `<p>${inline(l)}</p>`;
+    else if (l.trim() === '---') html += '<hr>';
+    else if (l.trim()) html += `<p>${inline(l)}</p>`;
+  }
+  fecharTabela(); if (lista) html += '</ul>';
+  return html;
+}
+
+carregar();
+</script>
+</body>
+</html>

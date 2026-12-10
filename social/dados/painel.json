@@ -1,0 +1,4851 @@
+{
+ "geradoEm": "2026-12-10T12:00:00.000Z",
+ "fonte": "simulado",
+ "urlPainel": "https://importfacil.github.io/Export-F-cil-PROTOTIPE/social/painel/",
+ "contas": [
+  {
+   "id": "modesto",
+   "handle": "distribuidoramodesto",
+   "nome": "Distribuidora Modesto",
+   "segmento": "distribuicao",
+   "descricaoSegmento": "Distribuição e atacado para o varejo",
+   "cor": "#257de0",
+   "pilares": [
+    "Produto da semana",
+    "Bastidores da operação",
+    "Dica para o varejista",
+    "Oferta e combo",
+    "Prova social (cliente)"
+   ],
+   "metas": {
+    "seguidoresMes": 300,
+    "alcanceMes": 45000,
+    "engajamentoPct": 3.5,
+    "postsSemana": 4
+   },
+   "concorrentes": {
+    "propria": {
+     "handle": "distribuidoramodesto",
+     "engajamentoPct": 1.5,
+     "postsSemana": 3.5,
+     "seguidores": 5472
+    },
+    "mediaSetor": 3.4,
+    "posicao": 6,
+    "total": 6,
+    "mixSetorPct": {
+     "carrossel": 32,
+     "foto": 32,
+     "reels": 36
+    },
+    "lista": [
+     {
+      "handle": "distribuidorasul",
+      "nome": "Distribuidorasul",
+      "seguidores": 11689,
+      "postsSemana": 4.9,
+      "engajamentoPct": 4,
+      "engajamentoMedioPost": 463,
+      "formatoTop": {
+       "formato": "reels",
+       "nome": "Reels",
+       "engajamentoPct": 6.1,
+       "n": 23
+      },
+      "mixFormatos": {
+       "carrossel": 18,
+       "foto": 22,
+       "reels": 23
+      },
+      "destaques": [
+       {
+        "data": "2026-12-04",
+        "formato": "reels",
+        "tema": "Dica de giro de estoque",
+        "curtidas": 2544,
+        "comentarios": 121,
+        "url": "https://www.instagram.com/distribuidorasul/",
+        "vezesMediana": 7.8
+       },
+       {
+        "data": "2026-09-16",
+        "formato": "reels",
+        "tema": "Como montar a gôndola",
+        "curtidas": 2226,
+        "comentarios": 148,
+        "url": "https://www.instagram.com/distribuidorasul/",
+        "vezesMediana": 7
+       },
+       {
+        "data": "2026-11-29",
+        "formato": "reels",
+        "tema": "Combo da semana",
+        "curtidas": 1957,
+        "comentarios": 166,
+        "url": "https://www.instagram.com/distribuidorasul/",
+        "vezesMediana": 6.2
+       }
+      ],
+      "temasDestaque": [
+       "Dica de giro de estoque",
+       "Como montar a gôndola",
+       "Combo da semana"
+      ]
+     },
+     {
+      "handle": "atacadaoexemplo",
+      "nome": "Atacadaoexemplo",
+      "seguidores": 15417,
+      "postsSemana": 3.7,
+      "engajamentoPct": 3.6,
+      "engajamentoMedioPost": 551,
+      "formatoTop": {
+       "formato": "reels",
+       "nome": "Reels",
+       "engajamentoPct": 3.9,
+       "n": 21
+      },
+      "mixFormatos": {
+       "reels": 21,
+       "foto": 13,
+       "carrossel": 13
+      },
+      "destaques": [
+       {
+        "data": "2026-11-02",
+        "formato": "foto",
+        "tema": "Como montar a gôndola",
+        "curtidas": 1540,
+        "comentarios": 123,
+        "url": "https://www.instagram.com/atacadaoexemplo/",
+        "vezesMediana": 3.2
+       },
+       {
+        "data": "2026-10-14",
+        "formato": "foto",
+        "tema": "Rota de entrega",
+        "curtidas": 1423,
+        "comentarios": 80,
+        "url": "https://www.instagram.com/atacadaoexemplo/",
+        "vezesMediana": 2.9
+       }
+      ],
+      "temasDestaque": [
+       "Como montar a gôndola",
+       "Rota de entrega"
+      ]
+     },
+     {
+      "handle": "casadoatacado",
+      "nome": "Casadoatacado",
+      "seguidores": 15316,
+      "postsSemana": 2,
+      "engajamentoPct": 3.3,
+      "engajamentoMedioPost": 509,
+      "formatoTop": {
+       "formato": "reels",
+       "nome": "Reels",
+       "engajamentoPct": 4.4,
+       "n": 8
+      },
+      "mixFormatos": {
+       "reels": 8,
+       "carrossel": 11,
+       "foto": 7
+      },
+      "destaques": [
+       {
+        "data": "2026-10-29",
+        "formato": "carrossel",
+        "tema": "Preço de atacado",
+        "curtidas": 1555,
+        "comentarios": 91,
+        "url": "https://www.instagram.com/casadoatacado/",
+        "vezesMediana": 3.7
+       }
+      ],
+      "temasDestaque": [
+       "Preço de atacado"
+      ]
+     },
+     {
+      "handle": "centralbebidas",
+      "nome": "Centralbebidas",
+      "seguidores": 6770,
+      "postsSemana": 2.1,
+      "engajamentoPct": 3.2,
+      "engajamentoMedioPost": 216,
+      "formatoTop": {
+       "formato": "carrossel",
+       "nome": "Carrossel",
+       "engajamentoPct": 4.1,
+       "n": 8
+      },
+      "mixFormatos": {
+       "foto": 9,
+       "carrossel": 8,
+       "reels": 10
+      },
+      "destaques": [
+       {
+        "data": "2026-11-21",
+        "formato": "carrossel",
+        "tema": "Chegou no estoque",
+        "curtidas": 827,
+        "comentarios": 35,
+        "url": "https://www.instagram.com/centralbebidas/",
+        "vezesMediana": 4.5
+       }
+      ],
+      "temasDestaque": [
+       "Chegou no estoque"
+      ]
+     },
+     {
+      "handle": "megadistribuidora",
+      "nome": "Megadistribuidora",
+      "seguidores": 5273,
+      "postsSemana": 2.8,
+      "engajamentoPct": 3,
+      "engajamentoMedioPost": 158,
+      "formatoTop": {
+       "formato": "reels",
+       "nome": "Reels",
+       "engajamentoPct": 4.3,
+       "n": 9
+      },
+      "mixFormatos": {
+       "reels": 9,
+       "foto": 13,
+       "carrossel": 14
+      },
+      "destaques": [
+       {
+        "data": "2026-11-21",
+        "formato": "carrossel",
+        "tema": "Chegou no estoque",
+        "curtidas": 466,
+        "comentarios": 42,
+        "url": "https://www.instagram.com/megadistribuidora/",
+        "vezesMediana": 3.6
+       }
+      ],
+      "temasDestaque": [
+       "Chegou no estoque"
+      ]
+     }
+    ],
+    "alertas": [
+     {
+      "nivel": "info",
+      "concorrente": "distribuidorasul",
+      "texto": "@distribuidorasul: reels \"Dica de giro de estoque\" teve 7.8x o engajamento normal da conta.",
+      "url": "https://www.instagram.com/distribuidorasul/"
+     },
+     {
+      "nivel": "info",
+      "concorrente": "atacadaoexemplo",
+      "texto": "@atacadaoexemplo: foto \"Como montar a gôndola\" teve 3.2x o engajamento normal da conta.",
+      "url": "https://www.instagram.com/atacadaoexemplo/"
+     },
+     {
+      "nivel": "info",
+      "concorrente": "casadoatacado",
+      "texto": "@casadoatacado: carrossel \"Preço de atacado\" teve 3.7x o engajamento normal da conta.",
+      "url": "https://www.instagram.com/casadoatacado/"
+     },
+     {
+      "nivel": "info",
+      "concorrente": "centralbebidas",
+      "texto": "@centralbebidas: carrossel \"Chegou no estoque\" teve 4.5x o engajamento normal da conta.",
+      "url": "https://www.instagram.com/centralbebidas/"
+     },
+     {
+      "nivel": "info",
+      "concorrente": "megadistribuidora",
+      "texto": "@megadistribuidora: carrossel \"Chegou no estoque\" teve 3.6x o engajamento normal da conta.",
+      "url": "https://www.instagram.com/megadistribuidora/"
+     }
+    ],
+    "licoes": [
+     "O concorrente mais engajado (@distribuidorasul) aposta em reels (6.1% por post).",
+     "Temas que mais estouraram no setor: \"Dica de giro de estoque\", \"Como montar a gôndola\", \"Combo da semana\".",
+     "Sua taxa (1.5%) está abaixo da média do grupo (3.4%): priorize os formatos e temas acima."
+    ]
+   },
+   "hashtagsSemente": [
+    "atacado",
+    "distribuidora",
+    "varejo",
+    "revenda",
+    "atacarejo"
+   ],
+   "perfil": {
+    "handle": "distribuidoramodesto",
+    "nome": "Distribuidora Modesto",
+    "seguidores": 5472
+   },
+   "fonte": "simulado",
+   "kpis": {
+    "resumo": {
+     "seguidores": {
+      "valor": 5472,
+      "variacaoPct": 5
+     },
+     "novosSeguidores": {
+      "valor": 261,
+      "anterior": 197,
+      "meta": 300
+     },
+     "alcance": {
+      "valor": 28471,
+      "variacaoPct": 0,
+      "meta": 45000
+     },
+     "impressoes": {
+      "valor": 44019,
+      "variacaoPct": -2.7
+     },
+     "engajamentoPct": {
+      "valor": 5.8,
+      "variacaoPct": 10.8,
+      "meta": 3.5
+     },
+     "visitasPerfil": {
+      "valor": 1501,
+      "variacaoPct": 14.4
+     },
+     "cliquesSite": {
+      "valor": 213
+     },
+     "salvos": {
+      "valor": 251
+     },
+     "compartilhamentos": {
+      "valor": 77
+     },
+     "postsPublicados": {
+      "valor": 14,
+      "metaSemana": 4,
+      "meta": 17
+     }
+    },
+    "porFormato": [
+     {
+      "chave": "reels",
+      "valor": 6.6,
+      "n": 12,
+      "alcanceMedio": 2380
+     },
+     {
+      "chave": "carrossel",
+      "valor": 6.2,
+      "n": 16,
+      "alcanceMedio": 1942
+     },
+     {
+      "chave": "foto",
+      "valor": 5,
+      "n": 17,
+      "alcanceMedio": 1289
+     }
+    ],
+    "porDia": [
+     {
+      "chave": "qui",
+      "valor": 2599,
+      "n": 5
+     },
+     {
+      "chave": "seg",
+      "valor": 1998,
+      "n": 5
+     },
+     {
+      "chave": "sex",
+      "valor": 1997,
+      "n": 8
+     },
+     {
+      "chave": "sab",
+      "valor": 1985,
+      "n": 8
+     },
+     {
+      "chave": "ter",
+      "valor": 1766,
+      "n": 10
+     },
+     {
+      "chave": "dom",
+      "valor": 1037,
+      "n": 8
+     },
+     {
+      "chave": "qua",
+      "valor": 754,
+      "n": 1
+     }
+    ],
+    "porHora": [
+     {
+      "chave": "20",
+      "valor": 2555,
+      "n": 9
+     },
+     {
+      "chave": "9",
+      "valor": 2065,
+      "n": 3
+     },
+     {
+      "chave": "15",
+      "valor": 1864,
+      "n": 7
+     },
+     {
+      "chave": "19",
+      "valor": 1860,
+      "n": 6
+     },
+     {
+      "chave": "12",
+      "valor": 1806,
+      "n": 4
+     },
+     {
+      "chave": "18",
+      "valor": 1429,
+      "n": 2
+     },
+     {
+      "chave": "11",
+      "valor": 1417,
+      "n": 4
+     },
+     {
+      "chave": "17",
+      "valor": 1284,
+      "n": 5
+     },
+     {
+      "chave": "13",
+      "valor": 1195,
+      "n": 5
+     }
+    ],
+    "mapaDiaHora": [
+     {
+      "dia": "sex",
+      "faixa": "10-13",
+      "total": 1884,
+      "n": 1,
+      "media": 1884
+     },
+     {
+      "dia": "ter",
+      "faixa": "10-13",
+      "total": 7046,
+      "n": 5,
+      "media": 1409
+     },
+     {
+      "dia": "ter",
+      "faixa": "18-21",
+      "total": 5946,
+      "n": 3,
+      "media": 1982
+     },
+     {
+      "dia": "sab",
+      "faixa": "18-21",
+      "total": 5810,
+      "n": 2,
+      "media": 2905
+     },
+     {
+      "dia": "dom",
+      "faixa": "10-13",
+      "total": 1600,
+      "n": 2,
+      "media": 800
+     },
+     {
+      "dia": "qui",
+      "faixa": "14-17",
+      "total": 1430,
+      "n": 1,
+      "media": 1430
+     },
+     {
+      "dia": "sex",
+      "faixa": "14-17",
+      "total": 6310,
+      "n": 3,
+      "media": 2103
+     },
+     {
+      "dia": "dom",
+      "faixa": "06-09",
+      "total": 1021,
+      "n": 1,
+      "media": 1021
+     },
+     {
+      "dia": "sex",
+      "faixa": "18-21",
+      "total": 6489,
+      "n": 3,
+      "media": 2163
+     },
+     {
+      "dia": "qui",
+      "faixa": "10-13",
+      "total": 3059,
+      "n": 1,
+      "media": 3059
+     },
+     {
+      "dia": "qui",
+      "faixa": "18-21",
+      "total": 8505,
+      "n": 3,
+      "media": 2835
+     },
+     {
+      "dia": "dom",
+      "faixa": "18-21",
+      "total": 5204,
+      "n": 4,
+      "media": 1301
+     },
+     {
+      "dia": "seg",
+      "faixa": "14-17",
+      "total": 2605,
+      "n": 1,
+      "media": 2605
+     },
+     {
+      "dia": "ter",
+      "faixa": "14-17",
+      "total": 4666,
+      "n": 2,
+      "media": 2333
+     },
+     {
+      "dia": "seg",
+      "faixa": "10-13",
+      "total": 2321,
+      "n": 2,
+      "media": 1161
+     },
+     {
+      "dia": "sab",
+      "faixa": "10-13",
+      "total": 2957,
+      "n": 2,
+      "media": 1479
+     },
+     {
+      "dia": "sab",
+      "faixa": "14-17",
+      "total": 3234,
+      "n": 3,
+      "media": 1078
+     },
+     {
+      "dia": "seg",
+      "faixa": "18-21",
+      "total": 5064,
+      "n": 2,
+      "media": 2532
+     },
+     {
+      "dia": "sab",
+      "faixa": "06-09",
+      "total": 3880,
+      "n": 1,
+      "media": 3880
+     },
+     {
+      "dia": "dom",
+      "faixa": "14-17",
+      "total": 468,
+      "n": 1,
+      "media": 468
+     },
+     {
+      "dia": "qua",
+      "faixa": "14-17",
+      "total": 754,
+      "n": 1,
+      "media": 754
+     },
+     {
+      "dia": "sex",
+      "faixa": "06-09",
+      "total": 1293,
+      "n": 1,
+      "media": 1293
+     }
+    ],
+    "ranking": [
+     {
+      "id": "modesto-26",
+      "data": "2026-11-26T19:09:00.000Z",
+      "diaSemana": "qui",
+      "hora": 19,
+      "formato": "carrossel",
+      "tema": "Como montar a gôndola",
+      "alcance": 2833,
+      "impressoes": 4159,
+      "curtidas": 155,
+      "comentarios": 17,
+      "salvos": 67,
+      "compartilhamentos": 9,
+      "posicao": 1,
+      "engajamento": 248,
+      "taxaPct": 8.8,
+      "motivo": "muitos salvamentos"
+     },
+     {
+      "id": "modesto-6",
+      "data": "2026-09-24T17:10:00.000Z",
+      "diaSemana": "qui",
+      "hora": 17,
+      "formato": "reels",
+      "tema": "Chegou no estoque",
+      "alcance": 1430,
+      "impressoes": 2123,
+      "curtidas": 75,
+      "comentarios": 7,
+      "salvos": 13,
+      "compartilhamentos": 22,
+      "posicao": 2,
+      "engajamento": 117,
+      "taxaPct": 8.2,
+      "motivo": "formato forte (Reels), muito compartilhado"
+     },
+     {
+      "id": "modesto-23",
+      "data": "2026-09-19T19:23:00.000Z",
+      "diaSemana": "sab",
+      "hora": 19,
+      "formato": "reels",
+      "tema": "Cliente parceiro",
+      "alcance": 1644,
+      "impressoes": 2115,
+      "curtidas": 88,
+      "comentarios": 9,
+      "salvos": 14,
+      "compartilhamentos": 23,
+      "posicao": 3,
+      "engajamento": 134,
+      "taxaPct": 8.2,
+      "motivo": "formato forte (Reels), muito compartilhado"
+     },
+     {
+      "id": "modesto-35",
+      "data": "2026-11-15T20:46:00.000Z",
+      "diaSemana": "dom",
+      "hora": 20,
+      "formato": "carrossel",
+      "tema": "Combo da semana",
+      "alcance": 1217,
+      "impressoes": 1546,
+      "curtidas": 64,
+      "comentarios": 8,
+      "salvos": 23,
+      "compartilhamentos": 4,
+      "posicao": 4,
+      "engajamento": 99,
+      "taxaPct": 8.1,
+      "motivo": "horário bom (20h)"
+     },
+     {
+      "id": "modesto-18",
+      "data": "2026-09-19T20:37:00.000Z",
+      "diaSemana": "sab",
+      "hora": 20,
+      "formato": "carrossel",
+      "tema": "Dica de giro de estoque",
+      "alcance": 4166,
+      "impressoes": 5505,
+      "curtidas": 208,
+      "comentarios": 15,
+      "salvos": 96,
+      "compartilhamentos": 18,
+      "posicao": 5,
+      "engajamento": 337,
+      "taxaPct": 8.1,
+      "motivo": "horário bom (20h), muitos salvamentos, muito compartilhado"
+     },
+     {
+      "id": "modesto-17",
+      "data": "2026-09-11T11:04:00.000Z",
+      "diaSemana": "sex",
+      "hora": 11,
+      "formato": "reels",
+      "tema": "Combo da semana",
+      "alcance": 1884,
+      "impressoes": 2459,
+      "curtidas": 91,
+      "comentarios": 9,
+      "salvos": 15,
+      "compartilhamentos": 31,
+      "posicao": 6,
+      "engajamento": 146,
+      "taxaPct": 7.7,
+      "motivo": "formato forte (Reels), muito compartilhado"
+     },
+     {
+      "id": "modesto-5",
+      "data": "2026-10-08T20:52:00.000Z",
+      "diaSemana": "qui",
+      "hora": 20,
+      "formato": "reels",
+      "tema": "Rota de entrega",
+      "alcance": 2464,
+      "impressoes": 3439,
+      "curtidas": 127,
+      "comentarios": 6,
+      "salvos": 16,
+      "compartilhamentos": 39,
+      "posicao": 7,
+      "engajamento": 188,
+      "taxaPct": 7.6,
+      "motivo": "formato forte (Reels), horário bom (20h), muito compartilhado"
+     },
+     {
+      "id": "modesto-40",
+      "data": "2026-11-14T15:02:00.000Z",
+      "diaSemana": "sab",
+      "hora": 15,
+      "formato": "carrossel",
+      "tema": "Chegou no estoque",
+      "alcance": 780,
+      "impressoes": 1130,
+      "curtidas": 41,
+      "comentarios": 4,
+      "salvos": 12,
+      "compartilhamentos": 2,
+      "posicao": 8,
+      "engajamento": 59,
+      "taxaPct": 7.6,
+      "motivo": "horário bom (15h)"
+     },
+     {
+      "id": "modesto-41",
+      "data": "2026-10-02T17:38:00.000Z",
+      "diaSemana": "sex",
+      "hora": 17,
+      "formato": "reels",
+      "tema": "Combo da semana",
+      "alcance": 1284,
+      "impressoes": 1949,
+      "curtidas": 63,
+      "comentarios": 7,
+      "salvos": 5,
+      "compartilhamentos": 21,
+      "posicao": 9,
+      "engajamento": 96,
+      "taxaPct": 7.5,
+      "motivo": "formato forte (Reels), muito compartilhado"
+     },
+     {
+      "id": "modesto-30",
+      "data": "2026-11-23T20:32:00.000Z",
+      "diaSemana": "seg",
+      "hora": 20,
+      "formato": "carrossel",
+      "tema": "Chegou no estoque",
+      "alcance": 2563,
+      "impressoes": 3704,
+      "curtidas": 120,
+      "comentarios": 12,
+      "salvos": 46,
+      "compartilhamentos": 9,
+      "posicao": 10,
+      "engajamento": 187,
+      "taxaPct": 7.3,
+      "motivo": "horário bom (20h), muitos salvamentos"
+     },
+     {
+      "id": "modesto-27",
+      "data": "2026-10-02T18:16:00.000Z",
+      "diaSemana": "sex",
+      "hora": 18,
+      "formato": "reels",
+      "tema": "Chegou no estoque",
+      "alcance": 1775,
+      "impressoes": 2213,
+      "curtidas": 89,
+      "comentarios": 4,
+      "salvos": 12,
+      "compartilhamentos": 23,
+      "posicao": 11,
+      "engajamento": 128,
+      "taxaPct": 7.2,
+      "motivo": "formato forte (Reels), muito compartilhado"
+     },
+     {
+      "id": "modesto-28",
+      "data": "2026-09-15T13:41:00.000Z",
+      "diaSemana": "ter",
+      "hora": 13,
+      "formato": "foto",
+      "tema": "Rota de entrega",
+      "alcance": 1334,
+      "impressoes": 2109,
+      "curtidas": 72,
+      "comentarios": 8,
+      "salvos": 12,
+      "compartilhamentos": 4,
+      "posicao": 12,
+      "engajamento": 96,
+      "taxaPct": 7.2,
+      "motivo": "na média da conta"
+     },
+     {
+      "id": "modesto-15",
+      "data": "2026-10-06T13:12:00.000Z",
+      "diaSemana": "ter",
+      "hora": 13,
+      "formato": "carrossel",
+      "tema": "Dica de giro de estoque",
+      "alcance": 1209,
+      "impressoes": 1585,
+      "curtidas": 58,
+      "comentarios": 5,
+      "salvos": 21,
+      "compartilhamentos": 2,
+      "posicao": 13,
+      "engajamento": 86,
+      "taxaPct": 7.1,
+      "motivo": "na média da conta"
+     },
+     {
+      "id": "modesto-33",
+      "data": "2026-10-30T15:15:00.000Z",
+      "diaSemana": "sex",
+      "hora": 15,
+      "formato": "reels",
+      "tema": "Chegou no estoque",
+      "alcance": 4140,
+      "impressoes": 5772,
+      "curtidas": 177,
+      "comentarios": 20,
+      "salvos": 31,
+      "compartilhamentos": 59,
+      "posicao": 14,
+      "engajamento": 287,
+      "taxaPct": 6.9,
+      "motivo": "formato forte (Reels), horário bom (15h), muitos salvamentos, muito compartilhado"
+     },
+     {
+      "id": "modesto-16",
+      "data": "2026-12-01T15:52:00.000Z",
+      "diaSemana": "ter",
+      "hora": 15,
+      "formato": "reels",
+      "tema": "Rota de entrega",
+      "alcance": 2383,
+      "impressoes": 3168,
+      "curtidas": 118,
+      "comentarios": 9,
+      "salvos": 10,
+      "compartilhamentos": 25,
+      "posicao": 15,
+      "engajamento": 162,
+      "taxaPct": 6.8,
+      "motivo": "formato forte (Reels), horário bom (15h), muito compartilhado"
+     },
+     {
+      "id": "modesto-14",
+      "data": "2026-11-09T19:56:00.000Z",
+      "diaSemana": "seg",
+      "hora": 19,
+      "formato": "carrossel",
+      "tema": "Combo da semana",
+      "alcance": 2501,
+      "impressoes": 3620,
+      "curtidas": 110,
+      "comentarios": 12,
+      "salvos": 40,
+      "compartilhamentos": 6,
+      "posicao": 16,
+      "engajamento": 168,
+      "taxaPct": 6.7,
+      "motivo": "muitos salvamentos"
+     },
+     {
+      "id": "modesto-19",
+      "data": "2026-11-23T13:05:00.000Z",
+      "diaSemana": "seg",
+      "hora": 13,
+      "formato": "foto",
+      "tema": "Lançamento de fornecedor",
+      "alcance": 802,
+      "impressoes": 1163,
+      "curtidas": 40,
+      "comentarios": 2,
+      "salvos": 7,
+      "compartilhamentos": 4,
+      "posicao": 17,
+      "engajamento": 53,
+      "taxaPct": 6.6,
+      "motivo": "na média da conta"
+     },
+     {
+      "id": "modesto-43",
+      "data": "2026-10-18T19:53:00.000Z",
+      "diaSemana": "dom",
+      "hora": 19,
+      "formato": "carrossel",
+      "tema": "Cliente parceiro",
+      "alcance": 1925,
+      "impressoes": 2383,
+      "curtidas": 86,
+      "comentarios": 9,
+      "salvos": 26,
+      "compartilhamentos": 5,
+      "posicao": 18,
+      "engajamento": 126,
+      "taxaPct": 6.5,
+      "motivo": "muitos salvamentos"
+     },
+     {
+      "id": "modesto-2",
+      "data": "2026-10-18T19:59:00.000Z",
+      "diaSemana": "dom",
+      "hora": 19,
+      "formato": "foto",
+      "tema": "Lançamento de fornecedor",
+      "alcance": 980,
+      "impressoes": 1189,
+      "curtidas": 47,
+      "comentarios": 4,
+      "salvos": 8,
+      "compartilhamentos": 3,
+      "posicao": 19,
+      "engajamento": 62,
+      "taxaPct": 6.3,
+      "motivo": "na média da conta"
+     },
+     {
+      "id": "modesto-45",
+      "data": "2026-10-26T11:23:00.000Z",
+      "diaSemana": "seg",
+      "hora": 11,
+      "formato": "foto",
+      "tema": "Lançamento de fornecedor",
+      "alcance": 1519,
+      "impressoes": 2055,
+      "curtidas": 69,
+      "comentarios": 8,
+      "salvos": 11,
+      "compartilhamentos": 3,
+      "posicao": 20,
+      "engajamento": 91,
+      "taxaPct": 6,
+      "motivo": "na média da conta"
+     },
+     {
+      "id": "modesto-20",
+      "data": "2026-11-15T17:18:00.000Z",
+      "diaSemana": "dom",
+      "hora": 17,
+      "formato": "carrossel",
+      "tema": "Como montar a gôndola",
+      "alcance": 468,
+      "impressoes": 716,
+      "curtidas": 19,
+      "comentarios": 2,
+      "salvos": 6,
+      "compartilhamentos": 1,
+      "posicao": 21,
+      "engajamento": 28,
+      "taxaPct": 6,
+      "motivo": "na média da conta"
+     },
+     {
+      "id": "modesto-24",
+      "data": "2026-10-16T20:11:00.000Z",
+      "diaSemana": "sex",
+      "hora": 20,
+      "formato": "reels",
+      "tema": "Como montar a gôndola",
+      "alcance": 3011,
+      "impressoes": 4389,
+      "curtidas": 119,
+      "comentarios": 6,
+      "salvos": 11,
+      "compartilhamentos": 37,
+      "posicao": 22,
+      "engajamento": 173,
+      "taxaPct": 5.7,
+      "motivo": "formato forte (Reels), horário bom (20h), muito compartilhado"
+     },
+     {
+      "id": "modesto-25",
+      "data": "2026-09-25T15:06:00.000Z",
+      "diaSemana": "sex",
+      "hora": 15,
+      "formato": "foto",
+      "tema": "Rota de entrega",
+      "alcance": 886,
+      "impressoes": 1080,
+      "curtidas": 37,
+      "comentarios": 2,
+      "salvos": 7,
+      "compartilhamentos": 3,
+      "posicao": 23,
+      "engajamento": 49,
+      "taxaPct": 5.5,
+      "motivo": "horário bom (15h)"
+     },
+     {
+      "id": "modesto-8",
+      "data": "2026-10-13T13:19:00.000Z",
+      "diaSemana": "ter",
+      "hora": 13,
+      "formato": "foto",
+      "tema": "Preço de atacado",
+      "alcance": 1773,
+      "impressoes": 2460,
+      "curtidas": 80,
+      "comentarios": 6,
+      "salvos": 8,
+      "compartilhamentos": 4,
+      "posicao": 24,
+      "engajamento": 98,
+      "taxaPct": 5.5,
+      "motivo": "abaixo da média da conta"
+     },
+     {
+      "id": "modesto-12",
+      "data": "2026-10-31T12:13:00.000Z",
+      "diaSemana": "sab",
+      "hora": 12,
+      "formato": "carrossel",
+      "tema": "Combo da semana",
+      "alcance": 2060,
+      "impressoes": 2653,
+      "curtidas": 70,
+      "comentarios": 5,
+      "salvos": 33,
+      "compartilhamentos": 3,
+      "posicao": 25,
+      "engajamento": 111,
+      "taxaPct": 5.4,
+      "motivo": "muitos salvamentos"
+     },
+     {
+      "id": "modesto-21",
+      "data": "2026-09-15T20:11:00.000Z",
+      "diaSemana": "ter",
+      "hora": 20,
+      "formato": "foto",
+      "tema": "Lançamento de fornecedor",
+      "alcance": 1957,
+      "impressoes": 2689,
+      "curtidas": 89,
+      "comentarios": 6,
+      "salvos": 7,
+      "compartilhamentos": 3,
+      "posicao": 26,
+      "engajamento": 105,
+      "taxaPct": 5.4,
+      "motivo": "horário bom (20h)"
+     },
+     {
+      "id": "modesto-13",
+      "data": "2026-09-15T12:09:00.000Z",
+      "diaSemana": "ter",
+      "hora": 12,
+      "formato": "foto",
+      "tema": "Combo da semana",
+      "alcance": 1208,
+      "impressoes": 1731,
+      "curtidas": 51,
+      "comentarios": 6,
+      "salvos": 5,
+      "compartilhamentos": 2,
+      "posicao": 27,
+      "engajamento": 64,
+      "taxaPct": 5.3,
+      "motivo": "abaixo da média da conta"
+     },
+     {
+      "id": "modesto-42",
+      "data": "2026-10-20T15:32:00.000Z",
+      "diaSemana": "ter",
+      "hora": 15,
+      "formato": "reels",
+      "tema": "Preço de atacado",
+      "alcance": 2283,
+      "impressoes": 3549,
+      "curtidas": 84,
+      "comentarios": 6,
+      "salvos": 5,
+      "compartilhamentos": 24,
+      "posicao": 28,
+      "engajamento": 119,
+      "taxaPct": 5.2,
+      "motivo": "formato forte (Reels), horário bom (15h), muito compartilhado"
+     },
+     {
+      "id": "modesto-38",
+      "data": "2026-09-20T13:09:00.000Z",
+      "diaSemana": "dom",
+      "hora": 13,
+      "formato": "foto",
+      "tema": "Rota de entrega",
+      "alcance": 856,
+      "impressoes": 1253,
+      "curtidas": 33,
+      "comentarios": 3,
+      "salvos": 4,
+      "compartilhamentos": 2,
+      "posicao": 29,
+      "engajamento": 42,
+      "taxaPct": 4.9,
+      "motivo": "abaixo da média da conta"
+     },
+     {
+      "id": "modesto-22",
+      "data": "2026-10-19T17:42:00.000Z",
+      "diaSemana": "seg",
+      "hora": 17,
+      "formato": "foto",
+      "tema": "Combo da semana",
+      "alcance": 2605,
+      "impressoes": 3509,
+      "curtidas": 99,
+      "comentarios": 9,
+      "salvos": 9,
+      "compartilhamentos": 9,
+      "posicao": 30,
+      "engajamento": 126,
+      "taxaPct": 4.8,
+      "motivo": "abaixo da média da conta"
+     },
+     {
+      "id": "modesto-36",
+      "data": "2026-11-21T12:49:00.000Z",
+      "diaSemana": "sab",
+      "hora": 12,
+      "formato": "carrossel",
+      "tema": "Cliente parceiro",
+      "alcance": 897,
+      "impressoes": 1315,
+      "curtidas": 30,
+      "comentarios": 2,
+      "salvos": 8,
+      "compartilhamentos": 2,
+      "posicao": 31,
+      "engajamento": 42,
+      "taxaPct": 4.7,
+      "motivo": "abaixo da média da conta"
+     },
+     {
+      "id": "modesto-4",
+      "data": "2026-11-24T11:47:00.000Z",
+      "diaSemana": "ter",
+      "hora": 11,
+      "formato": "carrossel",
+      "tema": "Preço de atacado",
+      "alcance": 1522,
+      "impressoes": 2009,
+      "curtidas": 49,
+      "comentarios": 5,
+      "salvos": 13,
+      "compartilhamentos": 4,
+      "posicao": 32,
+      "engajamento": 71,
+      "taxaPct": 4.7,
+      "motivo": "abaixo da média da conta"
+     },
+     {
+      "id": "modesto-44",
+      "data": "2026-11-13T20:04:00.000Z",
+      "diaSemana": "sex",
+      "hora": 20,
+      "formato": "carrossel",
+      "tema": "Cliente parceiro",
+      "alcance": 1703,
+      "impressoes": 2659,
+      "curtidas": 54,
+      "comentarios": 4,
+      "salvos": 17,
+      "compartilhamentos": 3,
+      "posicao": 33,
+      "engajamento": 78,
+      "taxaPct": 4.6,
+      "motivo": "horário bom (20h)"
+     },
+     {
+      "id": "modesto-7",
+      "data": "2026-11-14T09:25:00.000Z",
+      "diaSemana": "sab",
+      "hora": 9,
+      "formato": "carrossel",
+      "tema": "Chegou no estoque",
+      "alcance": 3880,
+      "impressoes": 5224,
+      "curtidas": 123,
+      "comentarios": 14,
+      "salvos": 32,
+      "compartilhamentos": 7,
+      "posicao": 34,
+      "engajamento": 176,
+      "taxaPct": 4.5,
+      "motivo": "horário bom (9h), muitos salvamentos"
+     },
+     {
+      "id": "modesto-9",
+      "data": "2026-10-08T12:28:00.000Z",
+      "diaSemana": "qui",
+      "hora": 12,
+      "formato": "reels",
+      "tema": "Combo da semana",
+      "alcance": 3059,
+      "impressoes": 4012,
+      "curtidas": 103,
+      "comentarios": 11,
+      "salvos": 8,
+      "compartilhamentos": 16,
+      "posicao": 35,
+      "engajamento": 138,
+      "taxaPct": 4.5,
+      "motivo": "formato forte (Reels), muito compartilhado"
+     },
+     {
+      "id": "modesto-31",
+      "data": "2026-10-20T20:01:00.000Z",
+      "diaSemana": "ter",
+      "hora": 20,
+      "formato": "carrossel",
+      "tema": "Chegou no estoque",
+      "alcance": 2710,
+      "impressoes": 4035,
+      "curtidas": 85,
+      "comentarios": 6,
+      "salvos": 21,
+      "compartilhamentos": 4,
+      "posicao": 36,
+      "engajamento": 116,
+      "taxaPct": 4.3,
+      "motivo": "horário bom (20h)"
+     },
+     {
+      "id": "modesto-11",
+      "data": "2026-11-07T17:21:00.000Z",
+      "diaSemana": "sab",
+      "hora": 17,
+      "formato": "carrossel",
+      "tema": "Combo da semana",
+      "alcance": 634,
+      "impressoes": 939,
+      "curtidas": 17,
+      "comentarios": 2,
+      "salvos": 7,
+      "compartilhamentos": 1,
+      "posicao": 37,
+      "engajamento": 27,
+      "taxaPct": 4.3,
+      "motivo": "abaixo da média da conta"
+     },
+     {
+      "id": "modesto-39",
+      "data": "2026-09-27T09:19:00.000Z",
+      "diaSemana": "dom",
+      "hora": 9,
+      "formato": "foto",
+      "tema": "Chegou no estoque",
+      "alcance": 1021,
+      "impressoes": 1395,
+      "curtidas": 36,
+      "comentarios": 2,
+      "salvos": 3,
+      "compartilhamentos": 2,
+      "posicao": 38,
+      "engajamento": 43,
+      "taxaPct": 4.2,
+      "motivo": "horário bom (9h)"
+     },
+     {
+      "id": "modesto-32",
+      "data": "2026-11-15T11:41:00.000Z",
+      "diaSemana": "dom",
+      "hora": 11,
+      "formato": "foto",
+      "tema": "Lançamento de fornecedor",
+      "alcance": 744,
+      "impressoes": 1188,
+      "curtidas": 24,
+      "comentarios": 2,
+      "salvos": 3,
+      "compartilhamentos": 2,
+      "posicao": 39,
+      "engajamento": 31,
+      "taxaPct": 4.2,
+      "motivo": "abaixo da média da conta"
+     },
+     {
+      "id": "modesto-34",
+      "data": "2026-12-04T09:50:00.000Z",
+      "diaSemana": "sex",
+      "hora": 9,
+      "formato": "foto",
+      "tema": "Como montar a gôndola",
+      "alcance": 1293,
+      "impressoes": 1672,
+      "curtidas": 42,
+      "comentarios": 4,
+      "salvos": 3,
+      "compartilhamentos": 4,
+      "posicao": 40,
+      "engajamento": 53,
+      "taxaPct": 4.1,
+      "motivo": "horário bom (9h)"
+     },
+     {
+      "id": "modesto-10",
+      "data": "2026-10-22T20:15:00.000Z",
+      "diaSemana": "qui",
+      "hora": 20,
+      "formato": "reels",
+      "tema": "Dica de giro de estoque",
+      "alcance": 3208,
+      "impressoes": 4596,
+      "curtidas": 94,
+      "comentarios": 4,
+      "salvos": 8,
+      "compartilhamentos": 25,
+      "posicao": 41,
+      "engajamento": 131,
+      "taxaPct": 4.1,
+      "motivo": "formato forte (Reels), horário bom (20h), muito compartilhado"
+     },
+     {
+      "id": "modesto-3",
+      "data": "2026-11-18T15:41:00.000Z",
+      "diaSemana": "qua",
+      "hora": 15,
+      "formato": "foto",
+      "tema": "Lançamento de fornecedor",
+      "alcance": 754,
+      "impressoes": 930,
+      "curtidas": 23,
+      "comentarios": 2,
+      "salvos": 4,
+      "compartilhamentos": 1,
+      "posicao": 42,
+      "engajamento": 30,
+      "taxaPct": 4,
+      "motivo": "horário bom (15h)"
+     },
+     {
+      "id": "modesto-29",
+      "data": "2026-11-01T18:22:00.000Z",
+      "diaSemana": "dom",
+      "hora": 18,
+      "formato": "foto",
+      "tema": "Como montar a gôndola",
+      "alcance": 1082,
+      "impressoes": 1359,
+      "curtidas": 34,
+      "comentarios": 3,
+      "salvos": 4,
+      "compartilhamentos": 2,
+      "posicao": 43,
+      "engajamento": 43,
+      "taxaPct": 4,
+      "motivo": "abaixo da média da conta"
+     },
+     {
+      "id": "modesto-1",
+      "data": "2026-10-31T15:47:00.000Z",
+      "diaSemana": "sab",
+      "hora": 15,
+      "formato": "foto",
+      "tema": "Combo da semana",
+      "alcance": 1820,
+      "impressoes": 2271,
+      "curtidas": 52,
+      "comentarios": 2,
+      "salvos": 5,
+      "compartilhamentos": 2,
+      "posicao": 44,
+      "engajamento": 61,
+      "taxaPct": 3.4,
+      "motivo": "horário bom (15h)"
+     },
+     {
+      "id": "modesto-37",
+      "data": "2026-09-15T19:24:00.000Z",
+      "diaSemana": "ter",
+      "hora": 19,
+      "formato": "foto",
+      "tema": "Como montar a gôndola",
+      "alcance": 1279,
+      "impressoes": 1623,
+      "curtidas": 34,
+      "comentarios": 2,
+      "salvos": 3,
+      "compartilhamentos": 3,
+      "posicao": 45,
+      "engajamento": 42,
+      "taxaPct": 3.3,
+      "motivo": "abaixo da média da conta"
+     }
+    ],
+    "alertas": [
+     {
+      "nivel": "atencao",
+      "texto": "14 posts em 30 dias; a meta é 17 (4/semana)."
+     },
+     {
+      "nivel": "atencao",
+      "texto": "+261 seguidores no mês; meta de +300."
+     }
+    ],
+    "vitorias": [
+     "Reels é o formato que mais engaja (6.6%).",
+     "Melhor post: \"Como montar a gôndola\" com 8.8% de engajamento.",
+     "Ganho de seguidores acelerou: +261 contra +197 no mês anterior."
+    ],
+    "serieDiaria": [
+     {
+      "data": "2026-09-11",
+      "seguidores": 4803,
+      "alcance": 538,
+      "impressoes": 886,
+      "visitasPerfil": 30,
+      "cliquesSite": 5
+     },
+     {
+      "data": "2026-09-12",
+      "seguidores": 4810,
+      "alcance": 726,
+      "impressoes": 1107,
+      "visitasPerfil": 48,
+      "cliquesSite": 3
+     },
+     {
+      "data": "2026-09-13",
+      "seguidores": 4816,
+      "alcance": 710,
+      "impressoes": 1055,
+      "visitasPerfil": 44,
+      "cliquesSite": 8
+     },
+     {
+      "data": "2026-09-14",
+      "seguidores": 4825,
+      "alcance": 577,
+      "impressoes": 944,
+      "visitasPerfil": 31,
+      "cliquesSite": 6
+     },
+     {
+      "data": "2026-09-15",
+      "seguidores": 4837,
+      "alcance": 1137,
+      "impressoes": 1737,
+      "visitasPerfil": 62,
+      "cliquesSite": 9
+     },
+     {
+      "data": "2026-09-16",
+      "seguidores": 4839,
+      "alcance": 1034,
+      "impressoes": 1367,
+      "visitasPerfil": 32,
+      "cliquesSite": 8
+     },
+     {
+      "data": "2026-09-17",
+      "seguidores": 4843,
+      "alcance": 594,
+      "impressoes": 927,
+      "visitasPerfil": 27,
+      "cliquesSite": 3
+     },
+     {
+      "data": "2026-09-18",
+      "seguidores": 4852,
+      "alcance": 892,
+      "impressoes": 1334,
+      "visitasPerfil": 42,
+      "cliquesSite": 6
+     },
+     {
+      "data": "2026-09-19",
+      "seguidores": 4861,
+      "alcance": 601,
+      "impressoes": 837,
+      "visitasPerfil": 31,
+      "cliquesSite": 7
+     },
+     {
+      "data": "2026-09-20",
+      "seguidores": 4861,
+      "alcance": 337,
+      "impressoes": 600,
+      "visitasPerfil": 22,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-09-21",
+      "seguidores": 4861,
+      "alcance": 593,
+      "impressoes": 913,
+      "visitasPerfil": 24,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-09-22",
+      "seguidores": 4872,
+      "alcance": 699,
+      "impressoes": 1226,
+      "visitasPerfil": 25,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-09-23",
+      "seguidores": 4875,
+      "alcance": 699,
+      "impressoes": 1188,
+      "visitasPerfil": 36,
+      "cliquesSite": 5
+     },
+     {
+      "data": "2026-09-24",
+      "seguidores": 4885,
+      "alcance": 903,
+      "impressoes": 1225,
+      "visitasPerfil": 50,
+      "cliquesSite": 9
+     },
+     {
+      "data": "2026-09-25",
+      "seguidores": 4897,
+      "alcance": 555,
+      "impressoes": 749,
+      "visitasPerfil": 17,
+      "cliquesSite": 6
+     },
+     {
+      "data": "2026-09-26",
+      "seguidores": 4912,
+      "alcance": 932,
+      "impressoes": 1376,
+      "visitasPerfil": 44,
+      "cliquesSite": 7
+     },
+     {
+      "data": "2026-09-27",
+      "seguidores": 4915,
+      "alcance": 804,
+      "impressoes": 1166,
+      "visitasPerfil": 54,
+      "cliquesSite": 6
+     },
+     {
+      "data": "2026-09-28",
+      "seguidores": 4925,
+      "alcance": 652,
+      "impressoes": 1049,
+      "visitasPerfil": 32,
+      "cliquesSite": 7
+     },
+     {
+      "data": "2026-09-29",
+      "seguidores": 4925,
+      "alcance": 569,
+      "impressoes": 921,
+      "visitasPerfil": 25,
+      "cliquesSite": 3
+     },
+     {
+      "data": "2026-09-30",
+      "seguidores": 4938,
+      "alcance": 743,
+      "impressoes": 1076,
+      "visitasPerfil": 26,
+      "cliquesSite": 5
+     },
+     {
+      "data": "2026-10-01",
+      "seguidores": 4950,
+      "alcance": 1162,
+      "impressoes": 1888,
+      "visitasPerfil": 35,
+      "cliquesSite": 9
+     },
+     {
+      "data": "2026-10-02",
+      "seguidores": 4963,
+      "alcance": 899,
+      "impressoes": 1323,
+      "visitasPerfil": 60,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-10-03",
+      "seguidores": 4964,
+      "alcance": 867,
+      "impressoes": 1399,
+      "visitasPerfil": 58,
+      "cliquesSite": 10
+     },
+     {
+      "data": "2026-10-04",
+      "seguidores": 4963,
+      "alcance": 672,
+      "impressoes": 1023,
+      "visitasPerfil": 45,
+      "cliquesSite": 6
+     },
+     {
+      "data": "2026-10-05",
+      "seguidores": 4966,
+      "alcance": 842,
+      "impressoes": 1198,
+      "visitasPerfil": 50,
+      "cliquesSite": 9
+     },
+     {
+      "data": "2026-10-06",
+      "seguidores": 4977,
+      "alcance": 779,
+      "impressoes": 1245,
+      "visitasPerfil": 49,
+      "cliquesSite": 9
+     },
+     {
+      "data": "2026-10-07",
+      "seguidores": 4987,
+      "alcance": 913,
+      "impressoes": 1505,
+      "visitasPerfil": 43,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-10-08",
+      "seguidores": 4989,
+      "alcance": 788,
+      "impressoes": 1078,
+      "visitasPerfil": 38,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-10-09",
+      "seguidores": 4990,
+      "alcance": 815,
+      "impressoes": 1283,
+      "visitasPerfil": 50,
+      "cliquesSite": 7
+     },
+     {
+      "data": "2026-10-10",
+      "seguidores": 5001,
+      "alcance": 846,
+      "impressoes": 1361,
+      "visitasPerfil": 29,
+      "cliquesSite": 6
+     },
+     {
+      "data": "2026-10-11",
+      "seguidores": 5002,
+      "alcance": 572,
+      "impressoes": 826,
+      "visitasPerfil": 21,
+      "cliquesSite": 6
+     },
+     {
+      "data": "2026-10-12",
+      "seguidores": 5017,
+      "alcance": 690,
+      "impressoes": 1102,
+      "visitasPerfil": 30,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-10-13",
+      "seguidores": 5027,
+      "alcance": 1128,
+      "impressoes": 1822,
+      "visitasPerfil": 48,
+      "cliquesSite": 12
+     },
+     {
+      "data": "2026-10-14",
+      "seguidores": 5028,
+      "alcance": 926,
+      "impressoes": 1404,
+      "visitasPerfil": 56,
+      "cliquesSite": 10
+     },
+     {
+      "data": "2026-10-15",
+      "seguidores": 5033,
+      "alcance": 774,
+      "impressoes": 1269,
+      "visitasPerfil": 31,
+      "cliquesSite": 5
+     },
+     {
+      "data": "2026-10-16",
+      "seguidores": 5035,
+      "alcance": 1029,
+      "impressoes": 1815,
+      "visitasPerfil": 32,
+      "cliquesSite": 12
+     },
+     {
+      "data": "2026-10-17",
+      "seguidores": 5040,
+      "alcance": 834,
+      "impressoes": 1298,
+      "visitasPerfil": 30,
+      "cliquesSite": 7
+     },
+     {
+      "data": "2026-10-18",
+      "seguidores": 5044,
+      "alcance": 687,
+      "impressoes": 994,
+      "visitasPerfil": 36,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-10-19",
+      "seguidores": 5050,
+      "alcance": 850,
+      "impressoes": 1156,
+      "visitasPerfil": 35,
+      "cliquesSite": 10
+     },
+     {
+      "data": "2026-10-20",
+      "seguidores": 5052,
+      "alcance": 1191,
+      "impressoes": 1992,
+      "visitasPerfil": 40,
+      "cliquesSite": 11
+     },
+     {
+      "data": "2026-10-21",
+      "seguidores": 5064,
+      "alcance": 1209,
+      "impressoes": 2051,
+      "visitasPerfil": 60,
+      "cliquesSite": 6
+     },
+     {
+      "data": "2026-10-22",
+      "seguidores": 5079,
+      "alcance": 1066,
+      "impressoes": 1917,
+      "visitasPerfil": 50,
+      "cliquesSite": 8
+     },
+     {
+      "data": "2026-10-23",
+      "seguidores": 5085,
+      "alcance": 1178,
+      "impressoes": 1923,
+      "visitasPerfil": 71,
+      "cliquesSite": 10
+     },
+     {
+      "data": "2026-10-24",
+      "seguidores": 5097,
+      "alcance": 911,
+      "impressoes": 1238,
+      "visitasPerfil": 43,
+      "cliquesSite": 7
+     },
+     {
+      "data": "2026-10-25",
+      "seguidores": 5102,
+      "alcance": 665,
+      "impressoes": 988,
+      "visitasPerfil": 35,
+      "cliquesSite": 7
+     },
+     {
+      "data": "2026-10-26",
+      "seguidores": 5110,
+      "alcance": 902,
+      "impressoes": 1506,
+      "visitasPerfil": 32,
+      "cliquesSite": 10
+     },
+     {
+      "data": "2026-10-27",
+      "seguidores": 5113,
+      "alcance": 1285,
+      "impressoes": 2031,
+      "visitasPerfil": 78,
+      "cliquesSite": 8
+     },
+     {
+      "data": "2026-10-28",
+      "seguidores": 5122,
+      "alcance": 907,
+      "impressoes": 1343,
+      "visitasPerfil": 58,
+      "cliquesSite": 8
+     },
+     {
+      "data": "2026-10-29",
+      "seguidores": 5126,
+      "alcance": 968,
+      "impressoes": 1304,
+      "visitasPerfil": 49,
+      "cliquesSite": 6
+     },
+     {
+      "data": "2026-10-30",
+      "seguidores": 5134,
+      "alcance": 1168,
+      "impressoes": 1846,
+      "visitasPerfil": 51,
+      "cliquesSite": 8
+     },
+     {
+      "data": "2026-10-31",
+      "seguidores": 5141,
+      "alcance": 814,
+      "impressoes": 1462,
+      "visitasPerfil": 41,
+      "cliquesSite": 8
+     },
+     {
+      "data": "2026-11-01",
+      "seguidores": 5144,
+      "alcance": 780,
+      "impressoes": 1316,
+      "visitasPerfil": 54,
+      "cliquesSite": 6
+     },
+     {
+      "data": "2026-11-02",
+      "seguidores": 5147,
+      "alcance": 1082,
+      "impressoes": 1913,
+      "visitasPerfil": 43,
+      "cliquesSite": 7
+     },
+     {
+      "data": "2026-11-03",
+      "seguidores": 5159,
+      "alcance": 1119,
+      "impressoes": 1756,
+      "visitasPerfil": 55,
+      "cliquesSite": 12
+     },
+     {
+      "data": "2026-11-04",
+      "seguidores": 5158,
+      "alcance": 1209,
+      "impressoes": 2055,
+      "visitasPerfil": 45,
+      "cliquesSite": 8
+     },
+     {
+      "data": "2026-11-05",
+      "seguidores": 5166,
+      "alcance": 1165,
+      "impressoes": 2078,
+      "visitasPerfil": 47,
+      "cliquesSite": 8
+     },
+     {
+      "data": "2026-11-06",
+      "seguidores": 5174,
+      "alcance": 1139,
+      "impressoes": 1508,
+      "visitasPerfil": 53,
+      "cliquesSite": 12
+     },
+     {
+      "data": "2026-11-07",
+      "seguidores": 5183,
+      "alcance": 501,
+      "impressoes": 792,
+      "visitasPerfil": 26,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-11-08",
+      "seguidores": 5187,
+      "alcance": 822,
+      "impressoes": 1121,
+      "visitasPerfil": 32,
+      "cliquesSite": 8
+     },
+     {
+      "data": "2026-11-09",
+      "seguidores": 5199,
+      "alcance": 895,
+      "impressoes": 1396,
+      "visitasPerfil": 30,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-11-10",
+      "seguidores": 5211,
+      "alcance": 1143,
+      "impressoes": 1701,
+      "visitasPerfil": 38,
+      "cliquesSite": 6
+     },
+     {
+      "data": "2026-11-11",
+      "seguidores": 5215,
+      "alcance": 761,
+      "impressoes": 1057,
+      "visitasPerfil": 24,
+      "cliquesSite": 7
+     },
+     {
+      "data": "2026-11-12",
+      "seguidores": 5231,
+      "alcance": 1161,
+      "impressoes": 1738,
+      "visitasPerfil": 68,
+      "cliquesSite": 11
+     },
+     {
+      "data": "2026-11-13",
+      "seguidores": 5245,
+      "alcance": 829,
+      "impressoes": 1404,
+      "visitasPerfil": 42,
+      "cliquesSite": 5
+     },
+     {
+      "data": "2026-11-14",
+      "seguidores": 5248,
+      "alcance": 589,
+      "impressoes": 805,
+      "visitasPerfil": 25,
+      "cliquesSite": 2
+     },
+     {
+      "data": "2026-11-15",
+      "seguidores": 5253,
+      "alcance": 522,
+      "impressoes": 763,
+      "visitasPerfil": 16,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-11-16",
+      "seguidores": 5256,
+      "alcance": 699,
+      "impressoes": 913,
+      "visitasPerfil": 36,
+      "cliquesSite": 3
+     },
+     {
+      "data": "2026-11-17",
+      "seguidores": 5265,
+      "alcance": 1438,
+      "impressoes": 2586,
+      "visitasPerfil": 88,
+      "cliquesSite": 14
+     },
+     {
+      "data": "2026-11-18",
+      "seguidores": 5278,
+      "alcance": 655,
+      "impressoes": 1114,
+      "visitasPerfil": 43,
+      "cliquesSite": 5
+     },
+     {
+      "data": "2026-11-19",
+      "seguidores": 5292,
+      "alcance": 1464,
+      "impressoes": 2122,
+      "visitasPerfil": 63,
+      "cliquesSite": 13
+     },
+     {
+      "data": "2026-11-20",
+      "seguidores": 5295,
+      "alcance": 1028,
+      "impressoes": 1790,
+      "visitasPerfil": 62,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-11-21",
+      "seguidores": 5301,
+      "alcance": 813,
+      "impressoes": 1452,
+      "visitasPerfil": 49,
+      "cliquesSite": 8
+     },
+     {
+      "data": "2026-11-22",
+      "seguidores": 5303,
+      "alcance": 642,
+      "impressoes": 874,
+      "visitasPerfil": 32,
+      "cliquesSite": 7
+     },
+     {
+      "data": "2026-11-23",
+      "seguidores": 5311,
+      "alcance": 617,
+      "impressoes": 965,
+      "visitasPerfil": 34,
+      "cliquesSite": 6
+     },
+     {
+      "data": "2026-11-24",
+      "seguidores": 5325,
+      "alcance": 674,
+      "impressoes": 1165,
+      "visitasPerfil": 46,
+      "cliquesSite": 8
+     },
+     {
+      "data": "2026-11-25",
+      "seguidores": 5335,
+      "alcance": 1012,
+      "impressoes": 1674,
+      "visitasPerfil": 43,
+      "cliquesSite": 10
+     },
+     {
+      "data": "2026-11-26",
+      "seguidores": 5347,
+      "alcance": 1069,
+      "impressoes": 1715,
+      "visitasPerfil": 54,
+      "cliquesSite": 5
+     },
+     {
+      "data": "2026-11-27",
+      "seguidores": 5354,
+      "alcance": 961,
+      "impressoes": 1365,
+      "visitasPerfil": 51,
+      "cliquesSite": 8
+     },
+     {
+      "data": "2026-11-28",
+      "seguidores": 5365,
+      "alcance": 862,
+      "impressoes": 1221,
+      "visitasPerfil": 55,
+      "cliquesSite": 10
+     },
+     {
+      "data": "2026-11-29",
+      "seguidores": 5371,
+      "alcance": 907,
+      "impressoes": 1441,
+      "visitasPerfil": 42,
+      "cliquesSite": 8
+     },
+     {
+      "data": "2026-11-30",
+      "seguidores": 5381,
+      "alcance": 1261,
+      "impressoes": 1746,
+      "visitasPerfil": 78,
+      "cliquesSite": 11
+     },
+     {
+      "data": "2026-12-01",
+      "seguidores": 5392,
+      "alcance": 1212,
+      "impressoes": 2163,
+      "visitasPerfil": 66,
+      "cliquesSite": 8
+     },
+     {
+      "data": "2026-12-02",
+      "seguidores": 5408,
+      "alcance": 697,
+      "impressoes": 1183,
+      "visitasPerfil": 31,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-12-03",
+      "seguidores": 5418,
+      "alcance": 1301,
+      "impressoes": 2253,
+      "visitasPerfil": 69,
+      "cliquesSite": 7
+     },
+     {
+      "data": "2026-12-04",
+      "seguidores": 5428,
+      "alcance": 1187,
+      "impressoes": 1715,
+      "visitasPerfil": 46,
+      "cliquesSite": 8
+     },
+     {
+      "data": "2026-12-05",
+      "seguidores": 5438,
+      "alcance": 1183,
+      "impressoes": 1633,
+      "visitasPerfil": 65,
+      "cliquesSite": 5
+     },
+     {
+      "data": "2026-12-06",
+      "seguidores": 5442,
+      "alcance": 528,
+      "impressoes": 713,
+      "visitasPerfil": 30,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-12-07",
+      "seguidores": 5446,
+      "alcance": 1147,
+      "impressoes": 1848,
+      "visitasPerfil": 77,
+      "cliquesSite": 12
+     },
+     {
+      "data": "2026-12-08",
+      "seguidores": 5461,
+      "alcance": 876,
+      "impressoes": 1184,
+      "visitasPerfil": 53,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-12-09",
+      "seguidores": 5472,
+      "alcance": 1233,
+      "impressoes": 1716,
+      "visitasPerfil": 75,
+      "cliquesSite": 6
+     }
+    ]
+   },
+   "tendencias": {
+    "atualizadoEm": "2026-12-10T12:00:00.000Z",
+    "fonte": "base-curada",
+    "datas": [
+     {
+      "mes": 12,
+      "dia": 10,
+      "nome": "Compras de fim de ano",
+      "segmentos": [
+       "distribuicao"
+      ],
+      "data": "2026-12-10",
+      "emDias": 0,
+      "ideiaPost": "Compras de fim de ano: oferta ou combo temático para o varejista se antecipar"
+     },
+     {
+      "mes": 12,
+      "dia": 25,
+      "nome": "Natal",
+      "segmentos": [
+       "distribuicao",
+       "seguranca"
+      ],
+      "data": "2026-12-25",
+      "emDias": 15,
+      "ideiaPost": "Natal: oferta ou combo temático para o varejista se antecipar"
+     },
+     {
+      "mes": 1,
+      "dia": 1,
+      "nome": "Ano Novo",
+      "segmentos": [
+       "distribuicao",
+       "seguranca"
+      ],
+      "data": "2027-01-01",
+      "emDias": 22,
+      "ideiaPost": "Ano Novo: oferta ou combo temático para o varejista se antecipar"
+     }
+    ],
+    "temas": [
+     {
+      "tema": "Bastidores do estoque em Reels de 15s",
+      "formato": "reels",
+      "forca": "alta",
+      "porque": "Conteúdo de \"como funciona por dentro\" segue entre os mais salvos no B2B.",
+      "ideiaPost": "Distribuidora Modesto: Bastidores do estoque em Reels de 15s — reels, gancho nos 2 primeiros segundos, CTA para o WhatsApp."
+     },
+     {
+      "tema": "Carrossel \"quanto rende cada caixa\" para o varejista",
+      "formato": "carrossel",
+      "forca": "alta",
+      "porque": "Educação com número concreto gera salvamento e compartilhamento entre lojistas.",
+      "ideiaPost": "Distribuidora Modesto: \"quanto rende cada caixa\" para o varejista — carrossel, gancho nos 2 primeiros segundos, CTA para o WhatsApp."
+     },
+     {
+      "tema": "Antes e depois da gôndola do cliente",
+      "formato": "reels",
+      "forca": "media",
+      "porque": "Prova social visual; funciona melhor com o cliente aparecendo.",
+      "ideiaPost": "Distribuidora Modesto: Antes e depois da gôndola do cliente — reels, gancho nos 2 primeiros segundos, CTA para o WhatsApp."
+     },
+     {
+      "tema": "Lista de preços da semana em Stories com enquete",
+      "formato": "stories",
+      "forca": "media",
+      "porque": "Enquete sobe a retenção e dá leitura de demanda.",
+      "ideiaPost": "Distribuidora Modesto: Lista de preços da semana em Stories com enquete — stories, gancho nos 2 primeiros segundos, CTA para o WhatsApp."
+     },
+     {
+      "tema": "Reels com áudio em alta mostrando a rota de entrega",
+      "formato": "reels",
+      "forca": "media",
+      "porque": "Áudios em alta aumentam a distribuição para não seguidores.",
+      "ideiaPost": "Distribuidora Modesto: com áudio em alta mostrando a rota de entrega — reels, gancho nos 2 primeiros segundos, CTA para o WhatsApp."
+     }
+    ],
+    "hashtags": [
+     "#atacado",
+     "#distribuidora",
+     "#varejo",
+     "#revenda",
+     "#atacarejo",
+     "#lojista",
+     "#comercio"
+    ]
+   },
+   "planejamento": {
+    "mes": 1,
+    "ano": 2027,
+    "geradoEm": "2026-12-10T13:06:47.990Z",
+    "baseadoEm": {
+     "melhorFormato": "reels",
+     "diasEscolhidos": [
+      "qui",
+      "seg",
+      "sex",
+      "sab"
+     ],
+     "horas": [
+      20,
+      9
+     ]
+    },
+    "totalPosts": 18,
+    "posts": [
+     {
+      "id": "modesto-2027-01-01",
+      "data": "2027-01-01",
+      "diaSemana": "sex",
+      "hora": 20,
+      "formato": "reels",
+      "nomeFormato": "Reels",
+      "pilar": "Data comemorativa",
+      "tema": "Ano Novo",
+      "legenda": "Olha isso 👀: Ano Novo. Chama a Modesto no WhatsApp e garanta o seu pedido.",
+      "hashtags": [
+       "#atacado",
+       "#distribuidora",
+       "#varejo",
+       "#revenda",
+       "#atacarejo",
+       "#distribuidoramodesto"
+      ],
+      "status": "proposto"
+     },
+     {
+      "id": "modesto-2027-01-02",
+      "data": "2027-01-02",
+      "diaSemana": "sab",
+      "hora": 9,
+      "formato": "reels",
+      "nomeFormato": "Reels",
+      "pilar": "Bastidores da operação",
+      "tema": "Bastidores da operação",
+      "legenda": "Olha isso 👀: Bastidores da operação. Chama a Modesto no WhatsApp e garanta o seu pedido.",
+      "hashtags": [
+       "#atacado",
+       "#distribuidora",
+       "#varejo",
+       "#revenda",
+       "#atacarejo",
+       "#distribuidoramodesto"
+      ],
+      "status": "proposto"
+     },
+     {
+      "id": "modesto-2027-01-04",
+      "data": "2027-01-04",
+      "diaSemana": "seg",
+      "hora": 20,
+      "formato": "reels",
+      "nomeFormato": "Reels",
+      "pilar": "Tendência",
+      "tema": "Antes e depois da gôndola do cliente",
+      "legenda": "Olha isso 👀: Antes e depois da gôndola do cliente. Chama a Modesto no WhatsApp e garanta o seu pedido.",
+      "hashtags": [
+       "#atacado",
+       "#distribuidora",
+       "#varejo",
+       "#revenda",
+       "#atacarejo",
+       "#distribuidoramodesto"
+      ],
+      "status": "proposto"
+     },
+     {
+      "id": "modesto-2027-01-07",
+      "data": "2027-01-07",
+      "diaSemana": "qui",
+      "hora": 9,
+      "formato": "carrossel",
+      "nomeFormato": "Carrossel",
+      "pilar": "Oferta e combo",
+      "tema": "Oferta e combo",
+      "legenda": "Salva esse post 📌: Oferta e combo. Chama a Modesto no WhatsApp e garanta o seu pedido.",
+      "hashtags": [
+       "#atacado",
+       "#distribuidora",
+       "#varejo",
+       "#revenda",
+       "#atacarejo",
+       "#distribuidoramodesto"
+      ],
+      "status": "proposto"
+     },
+     {
+      "id": "modesto-2027-01-08",
+      "data": "2027-01-08",
+      "diaSemana": "sex",
+      "hora": 20,
+      "formato": "carrossel",
+      "nomeFormato": "Carrossel",
+      "pilar": "Prova social (cliente)",
+      "tema": "Prova social (cliente)",
+      "legenda": "Salva esse post 📌: Prova social (cliente). Chama a Modesto no WhatsApp e garanta o seu pedido.",
+      "hashtags": [
+       "#atacado",
+       "#distribuidora",
+       "#varejo",
+       "#revenda",
+       "#atacarejo",
+       "#distribuidoramodesto"
+      ],
+      "status": "proposto"
+     },
+     {
+      "id": "modesto-2027-01-09",
+      "data": "2027-01-09",
+      "diaSemana": "sab",
+      "hora": 9,
+      "formato": "reels",
+      "nomeFormato": "Reels",
+      "pilar": "Tendência",
+      "tema": "Bastidores do estoque em Reels de 15s",
+      "legenda": "Olha isso 👀: Bastidores do estoque em Reels de 15s. Chama a Modesto no WhatsApp e garanta o seu pedido.",
+      "hashtags": [
+       "#atacado",
+       "#distribuidora",
+       "#varejo",
+       "#revenda",
+       "#atacarejo",
+       "#distribuidoramodesto"
+      ],
+      "status": "proposto"
+     },
+     {
+      "id": "modesto-2027-01-11",
+      "data": "2027-01-11",
+      "diaSemana": "seg",
+      "hora": 20,
+      "formato": "reels",
+      "nomeFormato": "Reels",
+      "pilar": "Bastidores da operação",
+      "tema": "Bastidores da operação",
+      "legenda": "Olha isso 👀: Bastidores da operação. Chama a Modesto no WhatsApp e garanta o seu pedido.",
+      "hashtags": [
+       "#atacado",
+       "#distribuidora",
+       "#varejo",
+       "#revenda",
+       "#atacarejo",
+       "#distribuidoramodesto"
+      ],
+      "status": "proposto"
+     },
+     {
+      "id": "modesto-2027-01-14",
+      "data": "2027-01-14",
+      "diaSemana": "qui",
+      "hora": 9,
+      "formato": "reels",
+      "nomeFormato": "Reels",
+      "pilar": "Dica para o varejista",
+      "tema": "Dica para o varejista",
+      "legenda": "Olha isso 👀: Dica para o varejista. Chama a Modesto no WhatsApp e garanta o seu pedido.",
+      "hashtags": [
+       "#atacado",
+       "#distribuidora",
+       "#varejo",
+       "#revenda",
+       "#atacarejo",
+       "#distribuidoramodesto"
+      ],
+      "status": "proposto"
+     },
+     {
+      "id": "modesto-2027-01-15",
+      "data": "2027-01-15",
+      "diaSemana": "sex",
+      "hora": 20,
+      "formato": "reels",
+      "nomeFormato": "Reels",
+      "pilar": "Tendência",
+      "tema": "Lista de preços da semana em Stories com enquete",
+      "legenda": "Olha isso 👀: Lista de preços da semana em Stories com enquete. Chama a Modesto no WhatsApp e garanta o seu pedido.",
+      "hashtags": [
+       "#atacado",
+       "#distribuidora",
+       "#varejo",
+       "#revenda",
+       "#atacarejo",
+       "#distribuidoramodesto"
+      ],
+      "status": "proposto"
+     },
+     {
+      "id": "modesto-2027-01-16",
+      "data": "2027-01-16",
+      "diaSemana": "sab",
+      "hora": 9,
+      "formato": "carrossel",
+      "nomeFormato": "Carrossel",
+      "pilar": "Prova social (cliente)",
+      "tema": "Prova social (cliente)",
+      "legenda": "Salva esse post 📌: Prova social (cliente). Chama a Modesto no WhatsApp e garanta o seu pedido.",
+      "hashtags": [
+       "#atacado",
+       "#distribuidora",
+       "#varejo",
+       "#revenda",
+       "#atacarejo",
+       "#distribuidoramodesto"
+      ],
+      "status": "proposto"
+     },
+     {
+      "id": "modesto-2027-01-18",
+      "data": "2027-01-18",
+      "diaSemana": "seg",
+      "hora": 20,
+      "formato": "carrossel",
+      "nomeFormato": "Carrossel",
+      "pilar": "Produto da semana",
+      "tema": "Produto da semana",
+      "legenda": "Salva esse post 📌: Produto da semana. Chama a Modesto no WhatsApp e garanta o seu pedido.",
+      "hashtags": [
+       "#atacado",
+       "#distribuidora",
+       "#varejo",
+       "#revenda",
+       "#atacarejo",
+       "#distribuidoramodesto"
+      ],
+      "status": "proposto"
+     },
+     {
+      "id": "modesto-2027-01-21",
+      "data": "2027-01-21",
+      "diaSemana": "qui",
+      "hora": 9,
+      "formato": "carrossel",
+      "nomeFormato": "Carrossel",
+      "pilar": "Tendência",
+      "tema": "Carrossel \"quanto rende cada caixa\" para o varejista",
+      "legenda": "Salva esse post 📌: Carrossel \"quanto rende cada caixa\" para o varejista. Chama a Modesto no WhatsApp e garanta o seu pedido.",
+      "hashtags": [
+       "#atacado",
+       "#distribuidora",
+       "#varejo",
+       "#revenda",
+       "#atacarejo",
+       "#distribuidoramodesto"
+      ],
+      "status": "proposto"
+     },
+     {
+      "id": "modesto-2027-01-22",
+      "data": "2027-01-22",
+      "diaSemana": "sex",
+      "hora": 20,
+      "formato": "reels",
+      "nomeFormato": "Reels",
+      "pilar": "Dica para o varejista",
+      "tema": "Dica para o varejista",
+      "legenda": "Olha isso 👀: Dica para o varejista. Chama a Modesto no WhatsApp e garanta o seu pedido.",
+      "hashtags": [
+       "#atacado",
+       "#distribuidora",
+       "#varejo",
+       "#revenda",
+       "#atacarejo",
+       "#distribuidoramodesto"
+      ],
+      "status": "proposto"
+     },
+     {
+      "id": "modesto-2027-01-23",
+      "data": "2027-01-23",
+      "diaSemana": "sab",
+      "hora": 9,
+      "formato": "reels",
+      "nomeFormato": "Reels",
+      "pilar": "Oferta e combo",
+      "tema": "Oferta e combo",
+      "legenda": "Olha isso 👀: Oferta e combo. Chama a Modesto no WhatsApp e garanta o seu pedido.",
+      "hashtags": [
+       "#atacado",
+       "#distribuidora",
+       "#varejo",
+       "#revenda",
+       "#atacarejo",
+       "#distribuidoramodesto"
+      ],
+      "status": "proposto"
+     },
+     {
+      "id": "modesto-2027-01-25",
+      "data": "2027-01-25",
+      "diaSemana": "seg",
+      "hora": 20,
+      "formato": "reels",
+      "nomeFormato": "Reels",
+      "pilar": "Tendência",
+      "tema": "Reels com áudio em alta mostrando a rota de entrega",
+      "legenda": "Olha isso 👀: Reels com áudio em alta mostrando a rota de entrega. Chama a Modesto no WhatsApp e garanta o seu pedido.",
+      "hashtags": [
+       "#atacado",
+       "#distribuidora",
+       "#varejo",
+       "#revenda",
+       "#atacarejo",
+       "#distribuidoramodesto"
+      ],
+      "status": "proposto"
+     },
+     {
+      "id": "modesto-2027-01-28",
+      "data": "2027-01-28",
+      "diaSemana": "qui",
+      "hora": 9,
+      "formato": "carrossel",
+      "nomeFormato": "Carrossel",
+      "pilar": "Produto da semana",
+      "tema": "Produto da semana",
+      "legenda": "Salva esse post 📌: Produto da semana. Chama a Modesto no WhatsApp e garanta o seu pedido.",
+      "hashtags": [
+       "#atacado",
+       "#distribuidora",
+       "#varejo",
+       "#revenda",
+       "#atacarejo",
+       "#distribuidoramodesto"
+      ],
+      "status": "proposto"
+     },
+     {
+      "id": "modesto-2027-01-29",
+      "data": "2027-01-29",
+      "diaSemana": "sex",
+      "hora": 20,
+      "formato": "carrossel",
+      "nomeFormato": "Carrossel",
+      "pilar": "Bastidores da operação",
+      "tema": "Bastidores da operação",
+      "legenda": "Salva esse post 📌: Bastidores da operação. Chama a Modesto no WhatsApp e garanta o seu pedido.",
+      "hashtags": [
+       "#atacado",
+       "#distribuidora",
+       "#varejo",
+       "#revenda",
+       "#atacarejo",
+       "#distribuidoramodesto"
+      ],
+      "status": "proposto"
+     },
+     {
+      "id": "modesto-2027-01-30",
+      "data": "2027-01-30",
+      "diaSemana": "sab",
+      "hora": 9,
+      "formato": "reels",
+      "nomeFormato": "Reels",
+      "pilar": "Tendência",
+      "tema": "Antes e depois da gôndola do cliente",
+      "legenda": "Olha isso 👀: Antes e depois da gôndola do cliente. Chama a Modesto no WhatsApp e garanta o seu pedido.",
+      "hashtags": [
+       "#atacado",
+       "#distribuidora",
+       "#varejo",
+       "#revenda",
+       "#atacarejo",
+       "#distribuidoramodesto"
+      ],
+      "status": "proposto"
+     }
+    ]
+   }
+  },
+  {
+   "id": "perimetral",
+   "handle": "perimetralseguranca",
+   "nome": "Perimetral Segurança",
+   "segmento": "seguranca",
+   "descricaoSegmento": "Segurança patrimonial e eletrônica",
+   "cor": "#6a4ce2",
+   "pilares": [
+    "Antes e depois (instalação)",
+    "Dica de segurança",
+    "Tecnologia explicada",
+    "Caso de cliente",
+    "Equipe e certificações"
+   ],
+   "metas": {
+    "seguidoresMes": 200,
+    "alcanceMes": 30000,
+    "engajamentoPct": 4,
+    "postsSemana": 3
+   },
+   "concorrentes": {
+    "propria": {
+     "handle": "perimetralseguranca",
+     "engajamentoPct": 1.3,
+     "postsSemana": 2.5,
+     "seguidores": 3801
+    },
+    "mediaSetor": 3.8,
+    "posicao": 6,
+    "total": 6,
+    "mixSetorPct": {
+     "reels": 34,
+     "foto": 33,
+     "carrossel": 33
+    },
+    "lista": [
+     {
+      "handle": "monitoramento24h",
+      "nome": "Monitoramento  H",
+      "seguidores": 19330,
+      "postsSemana": 1.8,
+      "engajamentoPct": 4.6,
+      "engajamentoMedioPost": 896,
+      "formatoTop": {
+       "formato": "reels",
+       "nome": "Reels",
+       "engajamentoPct": 6.4,
+       "n": 12
+      },
+      "mixFormatos": {
+       "reels": 12,
+       "foto": 7,
+       "carrossel": 4
+      },
+      "destaques": [
+       {
+        "data": "2026-10-20",
+        "formato": "reels",
+        "tema": "Dica: iluminação e segurança",
+        "curtidas": 5945,
+        "comentarios": 394,
+        "url": "https://www.instagram.com/monitoramento24h/",
+        "vezesMediana": 11.8
+       },
+       {
+        "data": "2026-09-25",
+        "formato": "foto",
+        "tema": "Instalação em condomínio",
+        "curtidas": 1301,
+        "comentarios": 103,
+        "url": "https://www.instagram.com/monitoramento24h/",
+        "vezesMediana": 2.6
+       }
+      ],
+      "temasDestaque": [
+       "Dica: iluminação e segurança",
+       "Instalação em condomínio"
+      ]
+     },
+     {
+      "handle": "alarmesprotect",
+      "nome": "Alarmesprotect",
+      "seguidores": 3218,
+      "postsSemana": 5.1,
+      "engajamentoPct": 3.9,
+      "engajamentoMedioPost": 124,
+      "formatoTop": {
+       "formato": "reels",
+       "nome": "Reels",
+       "engajamentoPct": 4.8,
+       "n": 21
+      },
+      "mixFormatos": {
+       "foto": 26,
+       "carrossel": 19,
+       "reels": 21
+      },
+      "destaques": [
+       {
+        "data": "2026-11-02",
+        "formato": "carrossel",
+        "tema": "Instalação em condomínio",
+        "curtidas": 678,
+        "comentarios": 40,
+        "url": "https://www.instagram.com/alarmesprotect/",
+        "vezesMediana": 7.4
+       },
+       {
+        "data": "2026-11-02",
+        "formato": "reels",
+        "tema": "Controle de acesso",
+        "curtidas": 441,
+        "comentarios": 20,
+        "url": "https://www.instagram.com/alarmesprotect/",
+        "vezesMediana": 4.8
+       },
+       {
+        "data": "2026-11-29",
+        "formato": "foto",
+        "tema": "Câmera com IA explicada",
+        "curtidas": 308,
+        "comentarios": 27,
+        "url": "https://www.instagram.com/alarmesprotect/",
+        "vezesMediana": 3.5
+       }
+      ],
+      "temasDestaque": [
+       "Instalação em condomínio",
+       "Controle de acesso",
+       "Câmera com IA explicada"
+      ]
+     },
+     {
+      "handle": "segurancatotal",
+      "nome": "Segurancatotal",
+      "seguidores": 11485,
+      "postsSemana": 3.4,
+      "engajamentoPct": 3.8,
+      "engajamentoMedioPost": 435,
+      "formatoTop": {
+       "formato": "carrossel",
+       "nome": "Carrossel",
+       "engajamentoPct": 4.6,
+       "n": 21
+      },
+      "mixFormatos": {
+       "carrossel": 21,
+       "reels": 11,
+       "foto": 12
+      },
+      "destaques": [
+       {
+        "data": "2026-10-11",
+        "formato": "carrossel",
+        "tema": "Dica: iluminação e segurança",
+        "curtidas": 2640,
+        "comentarios": 141,
+        "url": "https://www.instagram.com/segurancatotal/",
+        "vezesMediana": 9.2
+       },
+       {
+        "data": "2026-10-30",
+        "formato": "carrossel",
+        "tema": "Casa segura nas férias",
+        "curtidas": 2240,
+        "comentarios": 141,
+        "url": "https://www.instagram.com/segurancatotal/",
+        "vezesMediana": 7.9
+       }
+      ],
+      "temasDestaque": [
+       "Dica: iluminação e segurança",
+       "Casa segura nas férias"
+      ]
+     },
+     {
+      "handle": "vigiatech",
+      "nome": "Vigiatech",
+      "seguidores": 3471,
+      "postsSemana": 2.7,
+      "engajamentoPct": 3.5,
+      "engajamentoMedioPost": 122,
+      "formatoTop": {
+       "formato": "reels",
+       "nome": "Reels",
+       "engajamentoPct": 4.1,
+       "n": 14
+      },
+      "mixFormatos": {
+       "foto": 8,
+       "reels": 14,
+       "carrossel": 13
+      },
+      "destaques": [
+       {
+        "data": "2026-10-08",
+        "formato": "carrossel",
+        "tema": "Câmera com IA explicada",
+        "curtidas": 619,
+        "comentarios": 46,
+        "url": "https://www.instagram.com/vigiatech/",
+        "vezesMediana": 7.2
+       }
+      ],
+      "temasDestaque": [
+       "Câmera com IA explicada"
+      ]
+     },
+     {
+      "handle": "cercaeletricabr",
+      "nome": "Cercaeletricabr",
+      "seguidores": 7047,
+      "postsSemana": 5.7,
+      "engajamentoPct": 3.2,
+      "engajamentoMedioPost": 224,
+      "formatoTop": {
+       "formato": "reels",
+       "nome": "Reels",
+       "engajamentoPct": 4.7,
+       "n": 23
+      },
+      "mixFormatos": {
+       "reels": 23,
+       "carrossel": 23,
+       "foto": 27
+      },
+      "destaques": [
+       {
+        "data": "2026-11-18",
+        "formato": "foto",
+        "tema": "Dica: iluminação e segurança",
+        "curtidas": 561,
+        "comentarios": 52,
+        "url": "https://www.instagram.com/cercaeletricabr/",
+        "vezesMediana": 3.1
+       }
+      ],
+      "temasDestaque": [
+       "Dica: iluminação e segurança"
+      ]
+     }
+    ],
+    "alertas": [
+     {
+      "nivel": "info",
+      "concorrente": "monitoramento24h",
+      "texto": "@monitoramento24h: reels \"Dica: iluminação e segurança\" teve 11.8x o engajamento normal da conta.",
+      "url": "https://www.instagram.com/monitoramento24h/"
+     },
+     {
+      "nivel": "info",
+      "concorrente": "alarmesprotect",
+      "texto": "@alarmesprotect: carrossel \"Instalação em condomínio\" teve 7.4x o engajamento normal da conta.",
+      "url": "https://www.instagram.com/alarmesprotect/"
+     },
+     {
+      "nivel": "info",
+      "concorrente": "segurancatotal",
+      "texto": "@segurancatotal: carrossel \"Dica: iluminação e segurança\" teve 9.2x o engajamento normal da conta.",
+      "url": "https://www.instagram.com/segurancatotal/"
+     },
+     {
+      "nivel": "info",
+      "concorrente": "vigiatech",
+      "texto": "@vigiatech: carrossel \"Câmera com IA explicada\" teve 7.2x o engajamento normal da conta.",
+      "url": "https://www.instagram.com/vigiatech/"
+     },
+     {
+      "nivel": "info",
+      "concorrente": "cercaeletricabr",
+      "texto": "@cercaeletricabr: foto \"Dica: iluminação e segurança\" teve 3.1x o engajamento normal da conta.",
+      "url": "https://www.instagram.com/cercaeletricabr/"
+     }
+    ],
+    "licoes": [
+     "O concorrente mais engajado (@monitoramento24h) aposta em reels (6.4% por post).",
+     "Temas que mais estouraram no setor: \"Dica: iluminação e segurança\", \"Instalação em condomínio\", \"Controle de acesso\".",
+     "Sua taxa (1.3%) está abaixo da média do grupo (3.8%): priorize os formatos e temas acima."
+    ]
+   },
+   "hashtagsSemente": [
+    "segurancaeletronica",
+    "cftv",
+    "cercaeletrica",
+    "alarme",
+    "monitoramento"
+   ],
+   "perfil": {
+    "handle": "perimetralseguranca",
+    "nome": "Perimetral Segurança",
+    "seguidores": 3801
+   },
+   "fonte": "simulado",
+   "kpis": {
+    "resumo": {
+     "seguidores": {
+      "valor": 3801,
+      "variacaoPct": 7.5
+     },
+     "novosSeguidores": {
+      "valor": 265,
+      "anterior": 205,
+      "meta": 200
+     },
+     "alcance": {
+      "valor": 19940,
+      "variacaoPct": 19,
+      "meta": 30000
+     },
+     "impressoes": {
+      "valor": 30672,
+      "variacaoPct": 15.9
+     },
+     "engajamentoPct": {
+      "valor": 5.4,
+      "variacaoPct": -13.2,
+      "meta": 4
+     },
+     "visitasPerfil": {
+      "valor": 905,
+      "variacaoPct": 13.1
+     },
+     "cliquesSite": {
+      "valor": 159
+     },
+     "salvos": {
+      "valor": 126
+     },
+     "compartilhamentos": {
+      "valor": 100
+     },
+     "postsPublicados": {
+      "valor": 13,
+      "metaSemana": 3,
+      "meta": 13
+     }
+    },
+    "porFormato": [
+     {
+      "chave": "reels",
+      "valor": 5.7,
+      "n": 11,
+      "alcanceMedio": 1495
+     },
+     {
+      "chave": "carrossel",
+      "valor": 5.6,
+      "n": 10,
+      "alcanceMedio": 1234
+     },
+     {
+      "chave": "foto",
+      "valor": 5.2,
+      "n": 11,
+      "alcanceMedio": 907
+     }
+    ],
+    "porDia": [
+     {
+      "chave": "sex",
+      "valor": 1818,
+      "n": 5
+     },
+     {
+      "chave": "qua",
+      "valor": 1474,
+      "n": 5
+     },
+     {
+      "chave": "qui",
+      "valor": 1429,
+      "n": 2
+     },
+     {
+      "chave": "ter",
+      "valor": 1213,
+      "n": 6
+     },
+     {
+      "chave": "sab",
+      "valor": 1082,
+      "n": 5
+     },
+     {
+      "chave": "seg",
+      "valor": 956,
+      "n": 3
+     },
+     {
+      "chave": "dom",
+      "valor": 650,
+      "n": 6
+     }
+    ],
+    "porHora": [
+     {
+      "chave": "18",
+      "valor": 1720,
+      "n": 6
+     },
+     {
+      "chave": "8",
+      "valor": 1520,
+      "n": 3
+     },
+     {
+      "chave": "9",
+      "valor": 1244,
+      "n": 3
+     },
+     {
+      "chave": "17",
+      "valor": 1036,
+      "n": 3
+     },
+     {
+      "chave": "20",
+      "valor": 994,
+      "n": 3
+     },
+     {
+      "chave": "13",
+      "valor": 979,
+      "n": 8
+     },
+     {
+      "chave": "12",
+      "valor": 743,
+      "n": 3
+     }
+    ],
+    "mapaDiaHora": [
+     {
+      "dia": "dom",
+      "faixa": "10-13",
+      "total": 2339,
+      "n": 4,
+      "media": 585
+     },
+     {
+      "dia": "seg",
+      "faixa": "06-09",
+      "total": 1973,
+      "n": 2,
+      "media": 987
+     },
+     {
+      "dia": "qua",
+      "faixa": "18-21",
+      "total": 1224,
+      "n": 1,
+      "media": 1224
+     },
+     {
+      "dia": "sex",
+      "faixa": "18-21",
+      "total": 6604,
+      "n": 3,
+      "media": 2201
+     },
+     {
+      "dia": "qui",
+      "faixa": "06-09",
+      "total": 2857,
+      "n": 2,
+      "media": 1429
+     },
+     {
+      "dia": "sex",
+      "faixa": "14-17",
+      "total": 600,
+      "n": 1,
+      "media": 600
+     },
+     {
+      "dia": "ter",
+      "faixa": "10-13",
+      "total": 1277,
+      "n": 2,
+      "media": 639
+     },
+     {
+      "dia": "sab",
+      "faixa": "18-21",
+      "total": 1216,
+      "n": 1,
+      "media": 1216
+     },
+     {
+      "dia": "qua",
+      "faixa": "06-09",
+      "total": 3461,
+      "n": 2,
+      "media": 1731
+     },
+     {
+      "dia": "sab",
+      "faixa": "10-13",
+      "total": 3058,
+      "n": 3,
+      "media": 1019
+     },
+     {
+      "dia": "ter",
+      "faixa": "18-21",
+      "total": 3269,
+      "n": 2,
+      "media": 1635
+     },
+     {
+      "dia": "sex",
+      "faixa": "10-13",
+      "total": 1884,
+      "n": 1,
+      "media": 1884
+     },
+     {
+      "dia": "ter",
+      "faixa": "14-17",
+      "total": 2730,
+      "n": 2,
+      "media": 1365
+     },
+     {
+      "dia": "qua",
+      "faixa": "10-13",
+      "total": 2686,
+      "n": 2,
+      "media": 1343
+     },
+     {
+      "dia": "sab",
+      "faixa": "14-17",
+      "total": 1134,
+      "n": 1,
+      "media": 1134
+     },
+     {
+      "dia": "seg",
+      "faixa": "18-21",
+      "total": 894,
+      "n": 1,
+      "media": 894
+     },
+     {
+      "dia": "dom",
+      "faixa": "18-21",
+      "total": 1558,
+      "n": 2,
+      "media": 779
+     }
+    ],
+    "ranking": [
+     {
+      "id": "perimetral-12",
+      "data": "2026-11-14T12:57:00.000Z",
+      "diaSemana": "sab",
+      "hora": 12,
+      "formato": "carrossel",
+      "tema": "Câmera com IA explicada",
+      "alcance": 1035,
+      "impressoes": 1492,
+      "curtidas": 53,
+      "comentarios": 4,
+      "salvos": 24,
+      "compartilhamentos": 4,
+      "posicao": 1,
+      "engajamento": 85,
+      "taxaPct": 8.2,
+      "motivo": "muitos salvamentos"
+     },
+     {
+      "id": "perimetral-10",
+      "data": "2026-10-20T18:43:00.000Z",
+      "diaSemana": "ter",
+      "hora": 18,
+      "formato": "reels",
+      "tema": "Casa segura nas férias",
+      "alcance": 1805,
+      "impressoes": 2633,
+      "curtidas": 97,
+      "comentarios": 7,
+      "salvos": 14,
+      "compartilhamentos": 24,
+      "posicao": 2,
+      "engajamento": 142,
+      "taxaPct": 7.9,
+      "motivo": "formato forte (Reels), horário bom (18h), muitos salvamentos, muito compartilhado"
+     },
+     {
+      "id": "perimetral-8",
+      "data": "2026-10-07T08:59:00.000Z",
+      "diaSemana": "qua",
+      "hora": 8,
+      "formato": "carrossel",
+      "tema": "Dica: iluminação e segurança",
+      "alcance": 1147,
+      "impressoes": 1585,
+      "curtidas": 57,
+      "comentarios": 6,
+      "salvos": 19,
+      "compartilhamentos": 4,
+      "posicao": 3,
+      "engajamento": 86,
+      "taxaPct": 7.5,
+      "motivo": "horário bom (8h), muitos salvamentos"
+     },
+     {
+      "id": "perimetral-5",
+      "data": "2026-11-05T09:16:00.000Z",
+      "diaSemana": "qui",
+      "hora": 9,
+      "formato": "carrossel",
+      "tema": "Dica: iluminação e segurança",
+      "alcance": 1098,
+      "impressoes": 1328,
+      "curtidas": 53,
+      "comentarios": 6,
+      "salvos": 16,
+      "compartilhamentos": 2,
+      "posicao": 4,
+      "engajamento": 77,
+      "taxaPct": 7,
+      "motivo": "horário bom (9h), muitos salvamentos"
+     },
+     {
+      "id": "perimetral-22",
+      "data": "2026-11-11T13:29:00.000Z",
+      "diaSemana": "qua",
+      "hora": 13,
+      "formato": "reels",
+      "tema": "Alarme monitorado 24h",
+      "alcance": 1627,
+      "impressoes": 2474,
+      "curtidas": 82,
+      "comentarios": 8,
+      "salvos": 7,
+      "compartilhamentos": 14,
+      "posicao": 5,
+      "engajamento": 111,
+      "taxaPct": 6.8,
+      "motivo": "formato forte (Reels), muito compartilhado"
+     },
+     {
+      "id": "perimetral-27",
+      "data": "2026-10-31T13:25:00.000Z",
+      "diaSemana": "sab",
+      "hora": 13,
+      "formato": "foto",
+      "tema": "Certificação da equipe",
+      "alcance": 838,
+      "impressoes": 1039,
+      "curtidas": 43,
+      "comentarios": 4,
+      "salvos": 7,
+      "compartilhamentos": 3,
+      "posicao": 6,
+      "engajamento": 57,
+      "taxaPct": 6.8,
+      "motivo": "na média da conta"
+     },
+     {
+      "id": "perimetral-18",
+      "data": "2026-12-09T13:03:00.000Z",
+      "diaSemana": "qua",
+      "hora": 13,
+      "formato": "carrossel",
+      "tema": "Certificação da equipe",
+      "alcance": 1059,
+      "impressoes": 1312,
+      "curtidas": 44,
+      "comentarios": 3,
+      "salvos": 20,
+      "compartilhamentos": 3,
+      "posicao": 7,
+      "engajamento": 70,
+      "taxaPct": 6.6,
+      "motivo": "muitos salvamentos"
+     },
+     {
+      "id": "perimetral-4",
+      "data": "2026-11-06T18:31:00.000Z",
+      "diaSemana": "sex",
+      "hora": 18,
+      "formato": "foto",
+      "tema": "Dica: iluminação e segurança",
+      "alcance": 2593,
+      "impressoes": 3350,
+      "curtidas": 125,
+      "comentarios": 14,
+      "salvos": 15,
+      "compartilhamentos": 12,
+      "posicao": 8,
+      "engajamento": 166,
+      "taxaPct": 6.4,
+      "motivo": "horário bom (18h), muitos salvamentos, muito compartilhado"
+     },
+     {
+      "id": "perimetral-1",
+      "data": "2026-11-29T18:12:00.000Z",
+      "diaSemana": "dom",
+      "hora": 18,
+      "formato": "foto",
+      "tema": "Alarme monitorado 24h",
+      "alcance": 687,
+      "impressoes": 988,
+      "curtidas": 33,
+      "comentarios": 4,
+      "salvos": 2,
+      "compartilhamentos": 2,
+      "posicao": 9,
+      "engajamento": 41,
+      "taxaPct": 6,
+      "motivo": "horário bom (18h)"
+     },
+     {
+      "id": "perimetral-29",
+      "data": "2026-09-24T09:58:00.000Z",
+      "diaSemana": "qui",
+      "hora": 9,
+      "formato": "reels",
+      "tema": "Certificação da equipe",
+      "alcance": 1759,
+      "impressoes": 2588,
+      "curtidas": 76,
+      "comentarios": 4,
+      "salvos": 6,
+      "compartilhamentos": 16,
+      "posicao": 10,
+      "engajamento": 102,
+      "taxaPct": 5.8,
+      "motivo": "formato forte (Reels), horário bom (9h), muito compartilhado"
+     },
+     {
+      "id": "perimetral-20",
+      "data": "2026-09-27T13:17:00.000Z",
+      "diaSemana": "dom",
+      "hora": 13,
+      "formato": "foto",
+      "tema": "Certificação da equipe",
+      "alcance": 453,
+      "impressoes": 717,
+      "curtidas": 20,
+      "comentarios": 1,
+      "salvos": 3,
+      "compartilhamentos": 2,
+      "posicao": 11,
+      "engajamento": 26,
+      "taxaPct": 5.7,
+      "motivo": "na média da conta"
+     },
+     {
+      "id": "perimetral-16",
+      "data": "2026-11-03T17:05:00.000Z",
+      "diaSemana": "ter",
+      "hora": 17,
+      "formato": "reels",
+      "tema": "Certificação da equipe",
+      "alcance": 1373,
+      "impressoes": 1762,
+      "curtidas": 53,
+      "comentarios": 5,
+      "salvos": 9,
+      "compartilhamentos": 11,
+      "posicao": 12,
+      "engajamento": 78,
+      "taxaPct": 5.7,
+      "motivo": "formato forte (Reels), muito compartilhado"
+     },
+     {
+      "id": "perimetral-19",
+      "data": "2026-10-03T20:15:00.000Z",
+      "diaSemana": "sab",
+      "hora": 20,
+      "formato": "reels",
+      "tema": "Certificação da equipe",
+      "alcance": 1216,
+      "impressoes": 1578,
+      "curtidas": 48,
+      "comentarios": 4,
+      "salvos": 4,
+      "compartilhamentos": 11,
+      "posicao": 13,
+      "engajamento": 67,
+      "taxaPct": 5.5,
+      "motivo": "formato forte (Reels), muito compartilhado"
+     },
+     {
+      "id": "perimetral-26",
+      "data": "2026-09-14T09:32:00.000Z",
+      "diaSemana": "seg",
+      "hora": 9,
+      "formato": "reels",
+      "tema": "Antes e depois: cerca elétrica",
+      "alcance": 875,
+      "impressoes": 1299,
+      "curtidas": 30,
+      "comentarios": 4,
+      "salvos": 4,
+      "compartilhamentos": 10,
+      "posicao": 14,
+      "engajamento": 48,
+      "taxaPct": 5.5,
+      "motivo": "formato forte (Reels), horário bom (9h)"
+     },
+     {
+      "id": "perimetral-6",
+      "data": "2026-11-10T15:47:00.000Z",
+      "diaSemana": "ter",
+      "hora": 15,
+      "formato": "reels",
+      "tema": "Alarme monitorado 24h",
+      "alcance": 1357,
+      "impressoes": 1715,
+      "curtidas": 50,
+      "comentarios": 4,
+      "salvos": 3,
+      "compartilhamentos": 17,
+      "posicao": 15,
+      "engajamento": 74,
+      "taxaPct": 5.5,
+      "motivo": "formato forte (Reels), muito compartilhado"
+     },
+     {
+      "id": "perimetral-31",
+      "data": "2026-09-18T18:23:00.000Z",
+      "diaSemana": "sex",
+      "hora": 18,
+      "formato": "foto",
+      "tema": "Antes e depois: cerca elétrica",
+      "alcance": 575,
+      "impressoes": 766,
+      "curtidas": 25,
+      "comentarios": 2,
+      "salvos": 3,
+      "compartilhamentos": 1,
+      "posicao": 16,
+      "engajamento": 31,
+      "taxaPct": 5.4,
+      "motivo": "horário bom (18h)"
+     },
+     {
+      "id": "perimetral-3",
+      "data": "2026-11-30T08:51:00.000Z",
+      "diaSemana": "seg",
+      "hora": 8,
+      "formato": "reels",
+      "tema": "Câmera com IA explicada",
+      "alcance": 1098,
+      "impressoes": 1582,
+      "curtidas": 42,
+      "comentarios": 3,
+      "salvos": 4,
+      "compartilhamentos": 9,
+      "posicao": 17,
+      "engajamento": 58,
+      "taxaPct": 5.3,
+      "motivo": "formato forte (Reels), horário bom (8h)"
+     },
+     {
+      "id": "perimetral-32",
+      "data": "2026-11-23T20:51:00.000Z",
+      "diaSemana": "seg",
+      "hora": 20,
+      "formato": "foto",
+      "tema": "Instalação em condomínio",
+      "alcance": 894,
+      "impressoes": 1103,
+      "curtidas": 35,
+      "comentarios": 2,
+      "salvos": 6,
+      "compartilhamentos": 3,
+      "posicao": 18,
+      "engajamento": 46,
+      "taxaPct": 5.1,
+      "motivo": "abaixo da média da conta"
+     },
+     {
+      "id": "perimetral-2",
+      "data": "2026-11-22T12:51:00.000Z",
+      "diaSemana": "dom",
+      "hora": 12,
+      "formato": "carrossel",
+      "tema": "Instalação em condomínio",
+      "alcance": 496,
+      "impressoes": 766,
+      "curtidas": 18,
+      "comentarios": 1,
+      "salvos": 5,
+      "compartilhamentos": 1,
+      "posicao": 19,
+      "engajamento": 25,
+      "taxaPct": 5,
+      "motivo": "abaixo da média da conta"
+     },
+     {
+      "id": "perimetral-11",
+      "data": "2026-09-16T18:12:00.000Z",
+      "diaSemana": "qua",
+      "hora": 18,
+      "formato": "foto",
+      "tema": "Controle de acesso",
+      "alcance": 1224,
+      "impressoes": 1851,
+      "curtidas": 50,
+      "comentarios": 2,
+      "salvos": 7,
+      "compartilhamentos": 2,
+      "posicao": 20,
+      "engajamento": 61,
+      "taxaPct": 5,
+      "motivo": "horário bom (18h)"
+     },
+     {
+      "id": "perimetral-21",
+      "data": "2026-10-17T11:52:00.000Z",
+      "diaSemana": "sab",
+      "hora": 11,
+      "formato": "carrossel",
+      "tema": "Dica: iluminação e segurança",
+      "alcance": 1185,
+      "impressoes": 1757,
+      "curtidas": 39,
+      "comentarios": 2,
+      "salvos": 16,
+      "compartilhamentos": 2,
+      "posicao": 21,
+      "engajamento": 59,
+      "taxaPct": 5,
+      "motivo": "muitos salvamentos"
+     },
+     {
+      "id": "perimetral-25",
+      "data": "2026-11-11T08:24:00.000Z",
+      "diaSemana": "qua",
+      "hora": 8,
+      "formato": "reels",
+      "tema": "Certificação da equipe",
+      "alcance": 2314,
+      "impressoes": 3633,
+      "curtidas": 77,
+      "comentarios": 5,
+      "salvos": 8,
+      "compartilhamentos": 25,
+      "posicao": 22,
+      "engajamento": 115,
+      "taxaPct": 5,
+      "motivo": "formato forte (Reels), horário bom (8h), muito compartilhado"
+     },
+     {
+      "id": "perimetral-15",
+      "data": "2026-11-14T17:10:00.000Z",
+      "diaSemana": "sab",
+      "hora": 17,
+      "formato": "reels",
+      "tema": "Dica: iluminação e segurança",
+      "alcance": 1134,
+      "impressoes": 1565,
+      "curtidas": 37,
+      "comentarios": 3,
+      "salvos": 4,
+      "compartilhamentos": 12,
+      "posicao": 23,
+      "engajamento": 56,
+      "taxaPct": 4.9,
+      "motivo": "formato forte (Reels), muito compartilhado"
+     },
+     {
+      "id": "perimetral-14",
+      "data": "2026-10-23T13:39:00.000Z",
+      "diaSemana": "sex",
+      "hora": 13,
+      "formato": "reels",
+      "tema": "Antes e depois: cerca elétrica",
+      "alcance": 1884,
+      "impressoes": 2381,
+      "curtidas": 66,
+      "comentarios": 6,
+      "salvos": 4,
+      "compartilhamentos": 16,
+      "posicao": 24,
+      "engajamento": 92,
+      "taxaPct": 4.9,
+      "motivo": "formato forte (Reels), muito compartilhado"
+     },
+     {
+      "id": "perimetral-24",
+      "data": "2026-10-06T13:18:00.000Z",
+      "diaSemana": "ter",
+      "hora": 13,
+      "formato": "carrossel",
+      "tema": "Controle de acesso",
+      "alcance": 728,
+      "impressoes": 1102,
+      "curtidas": 25,
+      "comentarios": 1,
+      "salvos": 8,
+      "compartilhamentos": 1,
+      "posicao": 25,
+      "engajamento": 35,
+      "taxaPct": 4.8,
+      "motivo": "abaixo da média da conta"
+     },
+     {
+      "id": "perimetral-30",
+      "data": "2026-12-06T20:26:00.000Z",
+      "diaSemana": "dom",
+      "hora": 20,
+      "formato": "foto",
+      "tema": "Controle de acesso",
+      "alcance": 871,
+      "impressoes": 1157,
+      "curtidas": 29,
+      "comentarios": 3,
+      "salvos": 4,
+      "compartilhamentos": 2,
+      "posicao": 26,
+      "engajamento": 38,
+      "taxaPct": 4.4,
+      "motivo": "abaixo da média da conta"
+     },
+     {
+      "id": "perimetral-23",
+      "data": "2026-09-13T12:49:00.000Z",
+      "diaSemana": "dom",
+      "hora": 12,
+      "formato": "foto",
+      "tema": "Câmera com IA explicada",
+      "alcance": 697,
+      "impressoes": 854,
+      "curtidas": 25,
+      "comentarios": 2,
+      "salvos": 2,
+      "compartilhamentos": 1,
+      "posicao": 27,
+      "engajamento": 30,
+      "taxaPct": 4.3,
+      "motivo": "abaixo da média da conta"
+     },
+     {
+      "id": "perimetral-7",
+      "data": "2026-09-29T13:25:00.000Z",
+      "diaSemana": "ter",
+      "hora": 13,
+      "formato": "foto",
+      "tema": "Casa segura nas férias",
+      "alcance": 549,
+      "impressoes": 841,
+      "curtidas": 19,
+      "comentarios": 1,
+      "salvos": 2,
+      "compartilhamentos": 1,
+      "posicao": 28,
+      "engajamento": 23,
+      "taxaPct": 4.2,
+      "motivo": "abaixo da média da conta"
+     },
+     {
+      "id": "perimetral-17",
+      "data": "2026-09-20T13:42:00.000Z",
+      "diaSemana": "dom",
+      "hora": 13,
+      "formato": "carrossel",
+      "tema": "Instalação em condomínio",
+      "alcance": 693,
+      "impressoes": 1058,
+      "curtidas": 19,
+      "comentarios": 1,
+      "salvos": 7,
+      "compartilhamentos": 1,
+      "posicao": 29,
+      "engajamento": 28,
+      "taxaPct": 4,
+      "motivo": "abaixo da média da conta"
+     },
+     {
+      "id": "perimetral-28",
+      "data": "2026-12-04T18:06:00.000Z",
+      "diaSemana": "sex",
+      "hora": 18,
+      "formato": "carrossel",
+      "tema": "Instalação em condomínio",
+      "alcance": 3436,
+      "impressoes": 5254,
+      "curtidas": 93,
+      "comentarios": 8,
+      "salvos": 29,
+      "compartilhamentos": 5,
+      "posicao": 30,
+      "engajamento": 135,
+      "taxaPct": 3.9,
+      "motivo": "horário bom (18h), muitos salvamentos"
+     },
+     {
+      "id": "perimetral-13",
+      "data": "2026-09-25T17:26:00.000Z",
+      "diaSemana": "sex",
+      "hora": 17,
+      "formato": "foto",
+      "tema": "Antes e depois: cerca elétrica",
+      "alcance": 600,
+      "impressoes": 864,
+      "curtidas": 18,
+      "comentarios": 1,
+      "salvos": 2,
+      "compartilhamentos": 1,
+      "posicao": 31,
+      "engajamento": 22,
+      "taxaPct": 3.7,
+      "motivo": "abaixo da média da conta"
+     },
+     {
+      "id": "perimetral-9",
+      "data": "2026-12-01T19:59:00.000Z",
+      "diaSemana": "ter",
+      "hora": 19,
+      "formato": "carrossel",
+      "tema": "Casa segura nas férias",
+      "alcance": 1464,
+      "impressoes": 2058,
+      "curtidas": 37,
+      "comentarios": 3,
+      "salvos": 10,
+      "compartilhamentos": 3,
+      "posicao": 32,
+      "engajamento": 53,
+      "taxaPct": 3.6,
+      "motivo": "abaixo da média da conta"
+     }
+    ],
+    "alertas": [],
+    "vitorias": [
+     "Reels é o formato que mais engaja (5.7%).",
+     "Alcance subiu 19% em relação aos 30 dias anteriores.",
+     "Melhor post: \"Câmera com IA explicada\" com 8.2% de engajamento."
+    ],
+    "serieDiaria": [
+     {
+      "data": "2026-09-11",
+      "seguidores": 3104,
+      "alcance": 660,
+      "impressoes": 945,
+      "visitasPerfil": 39,
+      "cliquesSite": 3
+     },
+     {
+      "data": "2026-09-12",
+      "seguidores": 3115,
+      "alcance": 397,
+      "impressoes": 549,
+      "visitasPerfil": 26,
+      "cliquesSite": 3
+     },
+     {
+      "data": "2026-09-13",
+      "seguidores": 3117,
+      "alcance": 412,
+      "impressoes": 627,
+      "visitasPerfil": 25,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-09-14",
+      "seguidores": 3127,
+      "alcance": 330,
+      "impressoes": 445,
+      "visitasPerfil": 11,
+      "cliquesSite": 3
+     },
+     {
+      "data": "2026-09-15",
+      "seguidores": 3134,
+      "alcance": 376,
+      "impressoes": 589,
+      "visitasPerfil": 20,
+      "cliquesSite": 2
+     },
+     {
+      "data": "2026-09-16",
+      "seguidores": 3145,
+      "alcance": 638,
+      "impressoes": 996,
+      "visitasPerfil": 39,
+      "cliquesSite": 6
+     },
+     {
+      "data": "2026-09-17",
+      "seguidores": 3157,
+      "alcance": 549,
+      "impressoes": 872,
+      "visitasPerfil": 27,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-09-18",
+      "seguidores": 3159,
+      "alcance": 442,
+      "impressoes": 708,
+      "visitasPerfil": 26,
+      "cliquesSite": 3
+     },
+     {
+      "data": "2026-09-19",
+      "seguidores": 3169,
+      "alcance": 455,
+      "impressoes": 679,
+      "visitasPerfil": 15,
+      "cliquesSite": 2
+     },
+     {
+      "data": "2026-09-20",
+      "seguidores": 3169,
+      "alcance": 467,
+      "impressoes": 762,
+      "visitasPerfil": 19,
+      "cliquesSite": 2
+     },
+     {
+      "data": "2026-09-21",
+      "seguidores": 3178,
+      "alcance": 353,
+      "impressoes": 628,
+      "visitasPerfil": 15,
+      "cliquesSite": 3
+     },
+     {
+      "data": "2026-09-22",
+      "seguidores": 3186,
+      "alcance": 477,
+      "impressoes": 732,
+      "visitasPerfil": 23,
+      "cliquesSite": 2
+     },
+     {
+      "data": "2026-09-23",
+      "seguidores": 3189,
+      "alcance": 518,
+      "impressoes": 704,
+      "visitasPerfil": 26,
+      "cliquesSite": 6
+     },
+     {
+      "data": "2026-09-24",
+      "seguidores": 3196,
+      "alcance": 759,
+      "impressoes": 1281,
+      "visitasPerfil": 31,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-09-25",
+      "seguidores": 3206,
+      "alcance": 393,
+      "impressoes": 565,
+      "visitasPerfil": 15,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-09-26",
+      "seguidores": 3213,
+      "alcance": 335,
+      "impressoes": 494,
+      "visitasPerfil": 19,
+      "cliquesSite": 3
+     },
+     {
+      "data": "2026-09-27",
+      "seguidores": 3213,
+      "alcance": 415,
+      "impressoes": 737,
+      "visitasPerfil": 13,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-09-28",
+      "seguidores": 3223,
+      "alcance": 288,
+      "impressoes": 456,
+      "visitasPerfil": 9,
+      "cliquesSite": 1
+     },
+     {
+      "data": "2026-09-29",
+      "seguidores": 3234,
+      "alcance": 481,
+      "impressoes": 803,
+      "visitasPerfil": 16,
+      "cliquesSite": 6
+     },
+     {
+      "data": "2026-09-30",
+      "seguidores": 3242,
+      "alcance": 627,
+      "impressoes": 994,
+      "visitasPerfil": 19,
+      "cliquesSite": 6
+     },
+     {
+      "data": "2026-10-01",
+      "seguidores": 3251,
+      "alcance": 489,
+      "impressoes": 780,
+      "visitasPerfil": 33,
+      "cliquesSite": 3
+     },
+     {
+      "data": "2026-10-02",
+      "seguidores": 3252,
+      "alcance": 541,
+      "impressoes": 889,
+      "visitasPerfil": 23,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-10-03",
+      "seguidores": 3255,
+      "alcance": 341,
+      "impressoes": 521,
+      "visitasPerfil": 23,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-10-04",
+      "seguidores": 3261,
+      "alcance": 388,
+      "impressoes": 675,
+      "visitasPerfil": 21,
+      "cliquesSite": 3
+     },
+     {
+      "data": "2026-10-05",
+      "seguidores": 3273,
+      "alcance": 436,
+      "impressoes": 709,
+      "visitasPerfil": 17,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-10-06",
+      "seguidores": 3277,
+      "alcance": 571,
+      "impressoes": 864,
+      "visitasPerfil": 35,
+      "cliquesSite": 7
+     },
+     {
+      "data": "2026-10-07",
+      "seguidores": 3287,
+      "alcance": 681,
+      "impressoes": 1039,
+      "visitasPerfil": 36,
+      "cliquesSite": 5
+     },
+     {
+      "data": "2026-10-08",
+      "seguidores": 3293,
+      "alcance": 725,
+      "impressoes": 1074,
+      "visitasPerfil": 23,
+      "cliquesSite": 8
+     },
+     {
+      "data": "2026-10-09",
+      "seguidores": 3298,
+      "alcance": 461,
+      "impressoes": 634,
+      "visitasPerfil": 31,
+      "cliquesSite": 3
+     },
+     {
+      "data": "2026-10-10",
+      "seguidores": 3314,
+      "alcance": 327,
+      "impressoes": 529,
+      "visitasPerfil": 13,
+      "cliquesSite": 3
+     },
+     {
+      "data": "2026-10-11",
+      "seguidores": 3317,
+      "alcance": 240,
+      "impressoes": 388,
+      "visitasPerfil": 11,
+      "cliquesSite": 3
+     },
+     {
+      "data": "2026-10-12",
+      "seguidores": 3320,
+      "alcance": 701,
+      "impressoes": 1035,
+      "visitasPerfil": 33,
+      "cliquesSite": 6
+     },
+     {
+      "data": "2026-10-13",
+      "seguidores": 3330,
+      "alcance": 589,
+      "impressoes": 912,
+      "visitasPerfil": 39,
+      "cliquesSite": 2
+     },
+     {
+      "data": "2026-10-14",
+      "seguidores": 3337,
+      "alcance": 745,
+      "impressoes": 1128,
+      "visitasPerfil": 26,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-10-15",
+      "seguidores": 3351,
+      "alcance": 721,
+      "impressoes": 1122,
+      "visitasPerfil": 44,
+      "cliquesSite": 8
+     },
+     {
+      "data": "2026-10-16",
+      "seguidores": 3351,
+      "alcance": 583,
+      "impressoes": 1033,
+      "visitasPerfil": 22,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-10-17",
+      "seguidores": 3352,
+      "alcance": 312,
+      "impressoes": 481,
+      "visitasPerfil": 10,
+      "cliquesSite": 2
+     },
+     {
+      "data": "2026-10-18",
+      "seguidores": 3351,
+      "alcance": 295,
+      "impressoes": 445,
+      "visitasPerfil": 16,
+      "cliquesSite": 2
+     },
+     {
+      "data": "2026-10-19",
+      "seguidores": 3362,
+      "alcance": 422,
+      "impressoes": 679,
+      "visitasPerfil": 16,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-10-20",
+      "seguidores": 3369,
+      "alcance": 587,
+      "impressoes": 791,
+      "visitasPerfil": 30,
+      "cliquesSite": 6
+     },
+     {
+      "data": "2026-10-21",
+      "seguidores": 3380,
+      "alcance": 566,
+      "impressoes": 941,
+      "visitasPerfil": 33,
+      "cliquesSite": 7
+     },
+     {
+      "data": "2026-10-22",
+      "seguidores": 3382,
+      "alcance": 613,
+      "impressoes": 886,
+      "visitasPerfil": 27,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-10-23",
+      "seguidores": 3393,
+      "alcance": 561,
+      "impressoes": 999,
+      "visitasPerfil": 22,
+      "cliquesSite": 6
+     },
+     {
+      "data": "2026-10-24",
+      "seguidores": 3396,
+      "alcance": 564,
+      "impressoes": 941,
+      "visitasPerfil": 37,
+      "cliquesSite": 5
+     },
+     {
+      "data": "2026-10-25",
+      "seguidores": 3396,
+      "alcance": 254,
+      "impressoes": 417,
+      "visitasPerfil": 15,
+      "cliquesSite": 1
+     },
+     {
+      "data": "2026-10-26",
+      "seguidores": 3403,
+      "alcance": 725,
+      "impressoes": 1108,
+      "visitasPerfil": 35,
+      "cliquesSite": 7
+     },
+     {
+      "data": "2026-10-27",
+      "seguidores": 3412,
+      "alcance": 763,
+      "impressoes": 1194,
+      "visitasPerfil": 24,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-10-28",
+      "seguidores": 3414,
+      "alcance": 641,
+      "impressoes": 1092,
+      "visitasPerfil": 33,
+      "cliquesSite": 7
+     },
+     {
+      "data": "2026-10-29",
+      "seguidores": 3423,
+      "alcance": 530,
+      "impressoes": 865,
+      "visitasPerfil": 17,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-10-30",
+      "seguidores": 3435,
+      "alcance": 776,
+      "impressoes": 1073,
+      "visitasPerfil": 33,
+      "cliquesSite": 5
+     },
+     {
+      "data": "2026-10-31",
+      "seguidores": 3452,
+      "alcance": 647,
+      "impressoes": 1052,
+      "visitasPerfil": 41,
+      "cliquesSite": 5
+     },
+     {
+      "data": "2026-11-01",
+      "seguidores": 3458,
+      "alcance": 281,
+      "impressoes": 429,
+      "visitasPerfil": 13,
+      "cliquesSite": 3
+     },
+     {
+      "data": "2026-11-02",
+      "seguidores": 3474,
+      "alcance": 501,
+      "impressoes": 888,
+      "visitasPerfil": 18,
+      "cliquesSite": 3
+     },
+     {
+      "data": "2026-11-03",
+      "seguidores": 3488,
+      "alcance": 436,
+      "impressoes": 681,
+      "visitasPerfil": 28,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-11-04",
+      "seguidores": 3504,
+      "alcance": 616,
+      "impressoes": 1079,
+      "visitasPerfil": 25,
+      "cliquesSite": 7
+     },
+     {
+      "data": "2026-11-05",
+      "seguidores": 3505,
+      "alcance": 891,
+      "impressoes": 1541,
+      "visitasPerfil": 54,
+      "cliquesSite": 10
+     },
+     {
+      "data": "2026-11-06",
+      "seguidores": 3508,
+      "alcance": 740,
+      "impressoes": 1039,
+      "visitasPerfil": 36,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-11-07",
+      "seguidores": 3516,
+      "alcance": 507,
+      "impressoes": 839,
+      "visitasPerfil": 21,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-11-08",
+      "seguidores": 3519,
+      "alcance": 465,
+      "impressoes": 621,
+      "visitasPerfil": 23,
+      "cliquesSite": 2
+     },
+     {
+      "data": "2026-11-09",
+      "seguidores": 3522,
+      "alcance": 480,
+      "impressoes": 758,
+      "visitasPerfil": 18,
+      "cliquesSite": 3
+     },
+     {
+      "data": "2026-11-10",
+      "seguidores": 3536,
+      "alcance": 481,
+      "impressoes": 729,
+      "visitasPerfil": 27,
+      "cliquesSite": 5
+     },
+     {
+      "data": "2026-11-11",
+      "seguidores": 3545,
+      "alcance": 807,
+      "impressoes": 1198,
+      "visitasPerfil": 45,
+      "cliquesSite": 9
+     },
+     {
+      "data": "2026-11-12",
+      "seguidores": 3558,
+      "alcance": 582,
+      "impressoes": 788,
+      "visitasPerfil": 26,
+      "cliquesSite": 7
+     },
+     {
+      "data": "2026-11-13",
+      "seguidores": 3572,
+      "alcance": 768,
+      "impressoes": 1346,
+      "visitasPerfil": 34,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-11-14",
+      "seguidores": 3580,
+      "alcance": 664,
+      "impressoes": 1071,
+      "visitasPerfil": 27,
+      "cliquesSite": 7
+     },
+     {
+      "data": "2026-11-15",
+      "seguidores": 3585,
+      "alcance": 481,
+      "impressoes": 669,
+      "visitasPerfil": 29,
+      "cliquesSite": 2
+     },
+     {
+      "data": "2026-11-16",
+      "seguidores": 3596,
+      "alcance": 501,
+      "impressoes": 897,
+      "visitasPerfil": 25,
+      "cliquesSite": 2
+     },
+     {
+      "data": "2026-11-17",
+      "seguidores": 3600,
+      "alcance": 578,
+      "impressoes": 1018,
+      "visitasPerfil": 26,
+      "cliquesSite": 6
+     },
+     {
+      "data": "2026-11-18",
+      "seguidores": 3615,
+      "alcance": 837,
+      "impressoes": 1470,
+      "visitasPerfil": 46,
+      "cliquesSite": 5
+     },
+     {
+      "data": "2026-11-19",
+      "seguidores": 3620,
+      "alcance": 596,
+      "impressoes": 1034,
+      "visitasPerfil": 29,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-11-20",
+      "seguidores": 3625,
+      "alcance": 382,
+      "impressoes": 571,
+      "visitasPerfil": 15,
+      "cliquesSite": 3
+     },
+     {
+      "data": "2026-11-21",
+      "seguidores": 3641,
+      "alcance": 692,
+      "impressoes": 1148,
+      "visitasPerfil": 46,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-11-22",
+      "seguidores": 3647,
+      "alcance": 278,
+      "impressoes": 401,
+      "visitasPerfil": 15,
+      "cliquesSite": 1
+     },
+     {
+      "data": "2026-11-23",
+      "seguidores": 3651,
+      "alcance": 411,
+      "impressoes": 604,
+      "visitasPerfil": 21,
+      "cliquesSite": 3
+     },
+     {
+      "data": "2026-11-24",
+      "seguidores": 3658,
+      "alcance": 944,
+      "impressoes": 1368,
+      "visitasPerfil": 44,
+      "cliquesSite": 6
+     },
+     {
+      "data": "2026-11-25",
+      "seguidores": 3674,
+      "alcance": 908,
+      "impressoes": 1551,
+      "visitasPerfil": 38,
+      "cliquesSite": 8
+     },
+     {
+      "data": "2026-11-26",
+      "seguidores": 3678,
+      "alcance": 874,
+      "impressoes": 1176,
+      "visitasPerfil": 32,
+      "cliquesSite": 10
+     },
+     {
+      "data": "2026-11-27",
+      "seguidores": 3684,
+      "alcance": 666,
+      "impressoes": 1173,
+      "visitasPerfil": 30,
+      "cliquesSite": 5
+     },
+     {
+      "data": "2026-11-28",
+      "seguidores": 3698,
+      "alcance": 481,
+      "impressoes": 781,
+      "visitasPerfil": 22,
+      "cliquesSite": 2
+     },
+     {
+      "data": "2026-11-29",
+      "seguidores": 3700,
+      "alcance": 485,
+      "impressoes": 789,
+      "visitasPerfil": 25,
+      "cliquesSite": 3
+     },
+     {
+      "data": "2026-11-30",
+      "seguidores": 3716,
+      "alcance": 497,
+      "impressoes": 810,
+      "visitasPerfil": 16,
+      "cliquesSite": 3
+     },
+     {
+      "data": "2026-12-01",
+      "seguidores": 3722,
+      "alcance": 878,
+      "impressoes": 1158,
+      "visitasPerfil": 43,
+      "cliquesSite": 10
+     },
+     {
+      "data": "2026-12-02",
+      "seguidores": 3725,
+      "alcance": 1025,
+      "impressoes": 1460,
+      "visitasPerfil": 33,
+      "cliquesSite": 6
+     },
+     {
+      "data": "2026-12-03",
+      "seguidores": 3740,
+      "alcance": 924,
+      "impressoes": 1335,
+      "visitasPerfil": 36,
+      "cliquesSite": 10
+     },
+     {
+      "data": "2026-12-04",
+      "seguidores": 3751,
+      "alcance": 620,
+      "impressoes": 836,
+      "visitasPerfil": 19,
+      "cliquesSite": 7
+     },
+     {
+      "data": "2026-12-05",
+      "seguidores": 3758,
+      "alcance": 767,
+      "impressoes": 1294,
+      "visitasPerfil": 25,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-12-06",
+      "seguidores": 3763,
+      "alcance": 461,
+      "impressoes": 657,
+      "visitasPerfil": 16,
+      "cliquesSite": 4
+     },
+     {
+      "data": "2026-12-07",
+      "seguidores": 3776,
+      "alcance": 856,
+      "impressoes": 1166,
+      "visitasPerfil": 38,
+      "cliquesSite": 7
+     },
+     {
+      "data": "2026-12-08",
+      "seguidores": 3791,
+      "alcance": 548,
+      "impressoes": 937,
+      "visitasPerfil": 21,
+      "cliquesSite": 6
+     },
+     {
+      "data": "2026-12-09",
+      "seguidores": 3801,
+      "alcance": 948,
+      "impressoes": 1237,
+      "visitasPerfil": 56,
+      "cliquesSite": 6
+     }
+    ]
+   },
+   "tendencias": {
+    "atualizadoEm": "2026-12-10T12:00:00.000Z",
+    "fonte": "base-curada",
+    "datas": [
+     {
+      "mes": 12,
+      "dia": 20,
+      "nome": "Festas: casa e comércio seguros",
+      "segmentos": [
+       "seguranca"
+      ],
+      "data": "2026-12-20",
+      "emDias": 10,
+      "ideiaPost": "Festas: casa e comércio seguros: post de utilidade com dica de segurança para a data"
+     },
+     {
+      "mes": 12,
+      "dia": 25,
+      "nome": "Natal",
+      "segmentos": [
+       "distribuicao",
+       "seguranca"
+      ],
+      "data": "2026-12-25",
+      "emDias": 15,
+      "ideiaPost": "Natal: post de utilidade com dica de segurança para a data"
+     },
+     {
+      "mes": 1,
+      "dia": 1,
+      "nome": "Ano Novo",
+      "segmentos": [
+       "distribuicao",
+       "seguranca"
+      ],
+      "data": "2027-01-01",
+      "emDias": 22,
+      "ideiaPost": "Ano Novo: post de utilidade com dica de segurança para a data"
+     },
+     {
+      "mes": 1,
+      "dia": 15,
+      "nome": "Volta das férias: casa vazia?",
+      "segmentos": [
+       "seguranca"
+      ],
+      "data": "2027-01-15",
+      "emDias": 36,
+      "ideiaPost": "Volta das férias: casa vazia?: post de utilidade com dica de segurança para a data"
+     }
+    ],
+    "temas": [
+     {
+      "tema": "Reels \"o que a câmera viu\" (casos reais, sem identificar pessoas)",
+      "formato": "reels",
+      "forca": "alta",
+      "porque": "Formato de maior retenção do segmento; cuidado com LGPD e imagem de terceiros.",
+      "ideiaPost": "Perimetral Segurança: \"o que a câmera viu\" (casos reais, sem identificar pessoas) — reels, gancho nos 2 primeiros segundos, CTA para o WhatsApp."
+     },
+     {
+      "tema": "Carrossel de checklist de segurança para férias",
+      "formato": "carrossel",
+      "forca": "alta",
+      "porque": "Checklists são os posts mais salvos; sazonal em julho e dezembro.",
+      "ideiaPost": "Perimetral Segurança: de checklist de segurança para férias — carrossel, gancho nos 2 primeiros segundos, CTA para o WhatsApp."
+     },
+     {
+      "tema": "Tecnologia explicada em 30s: câmera com IA, cerca, controle de acesso",
+      "formato": "reels",
+      "forca": "media",
+      "porque": "Reduz a objeção de preço mostrando o valor.",
+      "ideiaPost": "Perimetral Segurança: Tecnologia explicada em 30s: câmera com IA, cerca, controle de acesso — reels, gancho nos 2 primeiros segundos, CTA para o WhatsApp."
+     },
+     {
+      "tema": "Antes e depois da instalação",
+      "formato": "carrossel",
+      "forca": "media",
+      "porque": "Prova de qualidade; combina com depoimento do cliente.",
+      "ideiaPost": "Perimetral Segurança: Antes e depois da instalação — carrossel, gancho nos 2 primeiros segundos, CTA para o WhatsApp."
+     },
+     {
+      "tema": "Mitos e verdades sobre alarmes monitorados",
+      "formato": "carrossel",
+      "forca": "media",
+      "porque": "Gera comentários e perguntas, que alimentam o próximo conteúdo.",
+      "ideiaPost": "Perimetral Segurança: Mitos e verdades sobre alarmes monitorados — carrossel, gancho nos 2 primeiros segundos, CTA para o WhatsApp."
+     }
+    ],
+    "hashtags": [
+     "#segurancaeletronica",
+     "#cftv",
+     "#cercaeletrica",
+     "#alarmemonitorado",
+     "#monitoramento24h",
+     "#controledeacesso",
+     "#casasegura"
+    ]
+   },
+   "planejamento": {
+    "mes": 1,
+    "ano": 2027,
+    "geradoEm": "2026-12-10T13:06:47.991Z",
+    "baseadoEm": {
+     "melhorFormato": "reels",
+     "diasEscolhidos": [
+      "sex",
+      "qua",
+      "qui"
+     ],
+     "horas": [
+      18,
+      8
+     ]
+    },
+    "totalPosts": 13,
+    "posts": [
+     {
+      "id": "perimetral-2027-01-01",
+      "data": "2027-01-01",
+      "diaSemana": "sex",
+      "hora": 18,
+      "formato": "reels",
+      "nomeFormato": "Reels",
+      "pilar": "Data comemorativa",
+      "tema": "Ano Novo",
+      "legenda": "Olha isso 👀: Ano Novo. Fale com a Perimetral e proteja o que é seu.",
+      "hashtags": [
+       "#segurancaeletronica",
+       "#cftv",
+       "#cercaeletrica",
+       "#alarmemonitorado",
+       "#monitoramento24h",
+       "#perimetralseguranca"
+      ],
+      "status": "proposto"
+     },
+     {
+      "id": "perimetral-2027-01-06",
+      "data": "2027-01-06",
+      "diaSemana": "qua",
+      "hora": 8,
+      "formato": "reels",
+      "nomeFormato": "Reels",
+      "pilar": "Dica de segurança",
+      "tema": "Dica de segurança",
+      "legenda": "Olha isso 👀: Dica de segurança. Fale com a Perimetral e proteja o que é seu.",
+      "hashtags": [
+       "#segurancaeletronica",
+       "#cftv",
+       "#cercaeletrica",
+       "#alarmemonitorado",
+       "#monitoramento24h",
+       "#perimetralseguranca"
+      ],
+      "status": "proposto"
+     },
+     {
+      "id": "perimetral-2027-01-07",
+      "data": "2027-01-07",
+      "diaSemana": "qui",
+      "hora": 18,
+      "formato": "reels",
+      "nomeFormato": "Reels",
+      "pilar": "Tendência",
+      "tema": "Tecnologia explicada em 30s: câmera com IA, cerca, controle de acesso",
+      "legenda": "Olha isso 👀: Tecnologia explicada em 30s: câmera com IA, cerca, controle de acesso. Fale com a Perimetral e proteja o que é seu.",
+      "hashtags": [
+       "#segurancaeletronica",
+       "#cftv",
+       "#cercaeletrica",
+       "#alarmemonitorado",
+       "#monitoramento24h",
+       "#perimetralseguranca"
+      ],
+      "status": "proposto"
+     },
+     {
+      "id": "perimetral-2027-01-08",
+      "data": "2027-01-08",
+      "diaSemana": "sex",
+      "hora": 8,
+      "formato": "carrossel",
+      "nomeFormato": "Carrossel",
+      "pilar": "Caso de cliente",
+      "tema": "Caso de cliente",
+      "legenda": "Salva esse post 📌: Caso de cliente. Fale com a Perimetral e proteja o que é seu.",
+      "hashtags": [
+       "#segurancaeletronica",
+       "#cftv",
+       "#cercaeletrica",
+       "#alarmemonitorado",
+       "#monitoramento24h",
+       "#perimetralseguranca"
+      ],
+      "status": "proposto"
+     },
+     {
+      "id": "perimetral-2027-01-13",
+      "data": "2027-01-13",
+      "diaSemana": "qua",
+      "hora": 18,
+      "formato": "carrossel",
+      "nomeFormato": "Carrossel",
+      "pilar": "Equipe e certificações",
+      "tema": "Equipe e certificações",
+      "legenda": "Salva esse post 📌: Equipe e certificações. Fale com a Perimetral e proteja o que é seu.",
+      "hashtags": [
+       "#segurancaeletronica",
+       "#cftv",
+       "#cercaeletrica",
+       "#alarmemonitorado",
+       "#monitoramento24h",
+       "#perimetralseguranca"
+      ],
+      "status": "proposto"
+     },
+     {
+      "id": "perimetral-2027-01-14",
+      "data": "2027-01-14",
+      "diaSemana": "qui",
+      "hora": 8,
+      "formato": "reels",
+      "nomeFormato": "Reels",
+      "pilar": "Tendência",
+      "tema": "Reels \"o que a câmera viu\" (casos reais, sem identificar pessoas)",
+      "legenda": "Olha isso 👀: Reels \"o que a câmera viu\" (casos reais, sem identificar pessoas). Fale com a Perimetral e proteja o que é seu.",
+      "hashtags": [
+       "#segurancaeletronica",
+       "#cftv",
+       "#cercaeletrica",
+       "#alarmemonitorado",
+       "#monitoramento24h",
+       "#perimetralseguranca"
+      ],
+      "status": "proposto"
+     },
+     {
+      "id": "perimetral-2027-01-15",
+      "data": "2027-01-15",
+      "diaSemana": "sex",
+      "hora": 18,
+      "formato": "reels",
+      "nomeFormato": "Reels",
+      "pilar": "Data comemorativa",
+      "tema": "Volta das férias: casa vazia?",
+      "legenda": "Olha isso 👀: Volta das férias: casa vazia?. Fale com a Perimetral e proteja o que é seu.",
+      "hashtags": [
+       "#segurancaeletronica",
+       "#cftv",
+       "#cercaeletrica",
+       "#alarmemonitorado",
+       "#monitoramento24h",
+       "#perimetralseguranca"
+      ],
+      "status": "proposto"
+     },
+     {
+      "id": "perimetral-2027-01-20",
+      "data": "2027-01-20",
+      "diaSemana": "qua",
+      "hora": 8,
+      "formato": "reels",
+      "nomeFormato": "Reels",
+      "pilar": "Tecnologia explicada",
+      "tema": "Tecnologia explicada",
+      "legenda": "Olha isso 👀: Tecnologia explicada. Fale com a Perimetral e proteja o que é seu.",
+      "hashtags": [
+       "#segurancaeletronica",
+       "#cftv",
+       "#cercaeletrica",
+       "#alarmemonitorado",
+       "#monitoramento24h",
+       "#perimetralseguranca"
+      ],
+      "status": "proposto"
+     },
+     {
+      "id": "perimetral-2027-01-21",
+      "data": "2027-01-21",
+      "diaSemana": "qui",
+      "hora": 18,
+      "formato": "carrossel",
+      "nomeFormato": "Carrossel",
+      "pilar": "Tendência",
+      "tema": "Antes e depois da instalação",
+      "legenda": "Salva esse post 📌: Antes e depois da instalação. Fale com a Perimetral e proteja o que é seu.",
+      "hashtags": [
+       "#segurancaeletronica",
+       "#cftv",
+       "#cercaeletrica",
+       "#alarmemonitorado",
+       "#monitoramento24h",
+       "#perimetralseguranca"
+      ],
+      "status": "proposto"
+     },
+     {
+      "id": "perimetral-2027-01-22",
+      "data": "2027-01-22",
+      "diaSemana": "sex",
+      "hora": 8,
+      "formato": "carrossel",
+      "nomeFormato": "Carrossel",
+      "pilar": "Equipe e certificações",
+      "tema": "Equipe e certificações",
+      "legenda": "Salva esse post 📌: Equipe e certificações. Fale com a Perimetral e proteja o que é seu.",
+      "hashtags": [
+       "#segurancaeletronica",
+       "#cftv",
+       "#cercaeletrica",
+       "#alarmemonitorado",
+       "#monitoramento24h",
+       "#perimetralseguranca"
+      ],
+      "status": "proposto"
+     },
+     {
+      "id": "perimetral-2027-01-27",
+      "data": "2027-01-27",
+      "diaSemana": "qua",
+      "hora": 18,
+      "formato": "carrossel",
+      "nomeFormato": "Carrossel",
+      "pilar": "Antes e depois (instalação)",
+      "tema": "Antes e depois (instalação)",
+      "legenda": "Salva esse post 📌: Antes e depois (instalação). Fale com a Perimetral e proteja o que é seu.",
+      "hashtags": [
+       "#segurancaeletronica",
+       "#cftv",
+       "#cercaeletrica",
+       "#alarmemonitorado",
+       "#monitoramento24h",
+       "#perimetralseguranca"
+      ],
+      "status": "proposto"
+     },
+     {
+      "id": "perimetral-2027-01-28",
+      "data": "2027-01-28",
+      "diaSemana": "qui",
+      "hora": 8,
+      "formato": "carrossel",
+      "nomeFormato": "Carrossel",
+      "pilar": "Tendência",
+      "tema": "Carrossel de checklist de segurança para férias",
+      "legenda": "Salva esse post 📌: Carrossel de checklist de segurança para férias. Fale com a Perimetral e proteja o que é seu.",
+      "hashtags": [
+       "#segurancaeletronica",
+       "#cftv",
+       "#cercaeletrica",
+       "#alarmemonitorado",
+       "#monitoramento24h",
+       "#perimetralseguranca"
+      ],
+      "status": "proposto"
+     },
+     {
+      "id": "perimetral-2027-01-29",
+      "data": "2027-01-29",
+      "diaSemana": "sex",
+      "hora": 18,
+      "formato": "reels",
+      "nomeFormato": "Reels",
+      "pilar": "Tecnologia explicada",
+      "tema": "Tecnologia explicada",
+      "legenda": "Olha isso 👀: Tecnologia explicada. Fale com a Perimetral e proteja o que é seu.",
+      "hashtags": [
+       "#segurancaeletronica",
+       "#cftv",
+       "#cercaeletrica",
+       "#alarmemonitorado",
+       "#monitoramento24h",
+       "#perimetralseguranca"
+      ],
+      "status": "proposto"
+     }
+    ]
+   }
+  }
+ ]
+}

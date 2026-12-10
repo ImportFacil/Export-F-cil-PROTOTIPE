@@ -1,0 +1,39 @@
+{
+  "fuso": "America/Sao_Paulo",
+  "emailRelatorios": "",
+  "contas": [
+    {
+      "id": "modesto",
+      "handle": "distribuidoramodesto",
+      "nome": "Distribuidora Modesto",
+      "segmento": "distribuicao",
+      "descricaoSegmento": "Distribuição e atacado para o varejo",
+      "cor": "#257de0",
+      "pilares": ["Produto da semana", "Bastidores da operação", "Dica para o varejista", "Oferta e combo", "Prova social (cliente)"],
+      "metas": { "seguidoresMes": 300, "alcanceMes": 45000, "engajamentoPct": 3.5, "postsSemana": 4 },
+      "concorrentes": [
+        "atacadaoexemplo", "distribuidorasul", "casadoatacado", "megadistribuidora", "centralbebidas"
+      ],
+      "hashtagsSemente": ["atacado", "distribuidora", "varejo", "revenda", "atacarejo"]
+    },
+    {
+      "id": "perimetral",
+      "handle": "perimetralseguranca",
+      "nome": "Perimetral Segurança",
+      "segmento": "seguranca",
+      "descricaoSegmento": "Segurança patrimonial e eletrônica",
+      "cor": "#6a4ce2",
+      "pilares": ["Antes e depois (instalação)", "Dica de segurança", "Tecnologia explicada", "Caso de cliente", "Equipe e certificações"],
+      "metas": { "seguidoresMes": 200, "alcanceMes": 30000, "engajamentoPct": 4.0, "postsSemana": 3 },
+      "concorrentes": [
+        "segurancatotal", "alarmesprotect", "vigiatech", "cercaeletricabr", "monitoramento24h"
+      ],
+      "hashtagsSemente": ["segurancaeletronica", "cftv", "cercaeletrica", "alarme", "monitoramento"]
+    }
+  ],
+  "limiares": {
+    "outlierVezesMediana": 2.5,
+    "quedaAlcanceAlertaPct": -20,
+    "diasHistorico": 90
+  }
+}

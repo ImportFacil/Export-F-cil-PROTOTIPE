@@ -1,0 +1,381 @@
+{
+ "mes": 1,
+ "ano": 2027,
+ "geradoEm": "2026-12-10T13:06:47.990Z",
+ "baseadoEm": {
+  "melhorFormato": "reels",
+  "diasEscolhidos": [
+   "qui",
+   "seg",
+   "sex",
+   "sab"
+  ],
+  "horas": [
+   20,
+   9
+  ]
+ },
+ "totalPosts": 18,
+ "posts": [
+  {
+   "id": "modesto-2027-01-01",
+   "data": "2027-01-01",
+   "diaSemana": "sex",
+   "hora": 20,
+   "formato": "reels",
+   "nomeFormato": "Reels",
+   "pilar": "Data comemorativa",
+   "tema": "Ano Novo",
+   "legenda": "Olha isso 👀: Ano Novo. Chama a Modesto no WhatsApp e garanta o seu pedido.",
+   "hashtags": [
+    "#atacado",
+    "#distribuidora",
+    "#varejo",
+    "#revenda",
+    "#atacarejo",
+    "#distribuidoramodesto"
+   ],
+   "status": "proposto"
+  },
+  {
+   "id": "modesto-2027-01-02",
+   "data": "2027-01-02",
+   "diaSemana": "sab",
+   "hora": 9,
+   "formato": "reels",
+   "nomeFormato": "Reels",
+   "pilar": "Bastidores da operação",
+   "tema": "Bastidores da operação",
+   "legenda": "Olha isso 👀: Bastidores da operação. Chama a Modesto no WhatsApp e garanta o seu pedido.",
+   "hashtags": [
+    "#atacado",
+    "#distribuidora",
+    "#varejo",
+    "#revenda",
+    "#atacarejo",
+    "#distribuidoramodesto"
+   ],
+   "status": "proposto"
+  },
+  {
+   "id": "modesto-2027-01-04",
+   "data": "2027-01-04",
+   "diaSemana": "seg",
+   "hora": 20,
+   "formato": "reels",
+   "nomeFormato": "Reels",
+   "pilar": "Tendência",
+   "tema": "Antes e depois da gôndola do cliente",
+   "legenda": "Olha isso 👀: Antes e depois da gôndola do cliente. Chama a Modesto no WhatsApp e garanta o seu pedido.",
+   "hashtags": [
+    "#atacado",
+    "#distribuidora",
+    "#varejo",
+    "#revenda",
+    "#atacarejo",
+    "#distribuidoramodesto"
+   ],
+   "status": "proposto"
+  },
+  {
+   "id": "modesto-2027-01-07",
+   "data": "2027-01-07",
+   "diaSemana": "qui",
+   "hora": 9,
+   "formato": "carrossel",
+   "nomeFormato": "Carrossel",
+   "pilar": "Oferta e combo",
+   "tema": "Oferta e combo",
+   "legenda": "Salva esse post 📌: Oferta e combo. Chama a Modesto no WhatsApp e garanta o seu pedido.",
+   "hashtags": [
+    "#atacado",
+    "#distribuidora",
+    "#varejo",
+    "#revenda",
+    "#atacarejo",
+    "#distribuidoramodesto"
+   ],
+   "status": "proposto"
+  },
+  {
+   "id": "modesto-2027-01-08",
+   "data": "2027-01-08",
+   "diaSemana": "sex",
+   "hora": 20,
+   "formato": "carrossel",
+   "nomeFormato": "Carrossel",
+   "pilar": "Prova social (cliente)",
+   "tema": "Prova social (cliente)",
+   "legenda": "Salva esse post 📌: Prova social (cliente). Chama a Modesto no WhatsApp e garanta o seu pedido.",
+   "hashtags": [
+    "#atacado",
+    "#distribuidora",
+    "#varejo",
+    "#revenda",
+    "#atacarejo",
+    "#distribuidoramodesto"
+   ],
+   "status": "proposto"
+  },
+  {
+   "id": "modesto-2027-01-09",
+   "data": "2027-01-09",
+   "diaSemana": "sab",
+   "hora": 9,
+   "formato": "reels",
+   "nomeFormato": "Reels",
+   "pilar": "Tendência",
+   "tema": "Bastidores do estoque em Reels de 15s",
+   "legenda": "Olha isso 👀: Bastidores do estoque em Reels de 15s. Chama a Modesto no WhatsApp e garanta o seu pedido.",
+   "hashtags": [
+    "#atacado",
+    "#distribuidora",
+    "#varejo",
+    "#revenda",
+    "#atacarejo",
+    "#distribuidoramodesto"
+   ],
+   "status": "proposto"
+  },
+  {
+   "id": "modesto-2027-01-11",
+   "data": "2027-01-11",
+   "diaSemana": "seg",
+   "hora": 20,
+   "formato": "reels",
+   "nomeFormato": "Reels",
+   "pilar": "Bastidores da operação",
+   "tema": "Bastidores da operação",
+   "legenda": "Olha isso 👀: Bastidores da operação. Chama a Modesto no WhatsApp e garanta o seu pedido.",
+   "hashtags": [
+    "#atacado",
+    "#distribuidora",
+    "#varejo",
+    "#revenda",
+    "#atacarejo",
+    "#distribuidoramodesto"
+   ],
+   "status": "proposto"
+  },
+  {
+   "id": "modesto-2027-01-14",
+   "data": "2027-01-14",
+   "diaSemana": "qui",
+   "hora": 9,
+   "formato": "reels",
+   "nomeFormato": "Reels",
+   "pilar": "Dica para o varejista",
+   "tema": "Dica para o varejista",
+   "legenda": "Olha isso 👀: Dica para o varejista. Chama a Modesto no WhatsApp e garanta o seu pedido.",
+   "hashtags": [
+    "#atacado",
+    "#distribuidora",
+    "#varejo",
+    "#revenda",
+    "#atacarejo",
+    "#distribuidoramodesto"
+   ],
+   "status": "proposto"
+  },
+  {
+   "id": "modesto-2027-01-15",
+   "data": "2027-01-15",
+   "diaSemana": "sex",
+   "hora": 20,
+   "formato": "reels",
+   "nomeFormato": "Reels",
+   "pilar": "Tendência",
+   "tema": "Lista de preços da semana em Stories com enquete",
+   "legenda": "Olha isso 👀: Lista de preços da semana em Stories com enquete. Chama a Modesto no WhatsApp e garanta o seu pedido.",
+   "hashtags": [
+    "#atacado",
+    "#distribuidora",
+    "#varejo",
+    "#revenda",
+    "#atacarejo",
+    "#distribuidoramodesto"
+   ],
+   "status": "proposto"
+  },
+  {
+   "id": "modesto-2027-01-16",
+   "data": "2027-01-16",
+   "diaSemana": "sab",
+   "hora": 9,
+   "formato": "carrossel",
+   "nomeFormato": "Carrossel",
+   "pilar": "Prova social (cliente)",
+   "tema": "Prova social (cliente)",
+   "legenda": "Salva esse post 📌: Prova social (cliente). Chama a Modesto no WhatsApp e garanta o seu pedido.",
+   "hashtags": [
+    "#atacado",
+    "#distribuidora",
+    "#varejo",
+    "#revenda",
+    "#atacarejo",
+    "#distribuidoramodesto"
+   ],
+   "status": "proposto"
+  },
+  {
+   "id": "modesto-2027-01-18",
+   "data": "2027-01-18",
+   "diaSemana": "seg",
+   "hora": 20,
+   "formato": "carrossel",
+   "nomeFormato": "Carrossel",
+   "pilar": "Produto da semana",
+   "tema": "Produto da semana",
+   "legenda": "Salva esse post 📌: Produto da semana. Chama a Modesto no WhatsApp e garanta o seu pedido.",
+   "hashtags": [
+    "#atacado",
+    "#distribuidora",
+    "#varejo",
+    "#revenda",
+    "#atacarejo",
+    "#distribuidoramodesto"
+   ],
+   "status": "proposto"
+  },
+  {
+   "id": "modesto-2027-01-21",
+   "data": "2027-01-21",
+   "diaSemana": "qui",
+   "hora": 9,
+   "formato": "carrossel",
+   "nomeFormato": "Carrossel",
+   "pilar": "Tendência",
+   "tema": "Carrossel \"quanto rende cada caixa\" para o varejista",
+   "legenda": "Salva esse post 📌: Carrossel \"quanto rende cada caixa\" para o varejista. Chama a Modesto no WhatsApp e garanta o seu pedido.",
+   "hashtags": [
+    "#atacado",
+    "#distribuidora",
+    "#varejo",
+    "#revenda",
+    "#atacarejo",
+    "#distribuidoramodesto"
+   ],
+   "status": "proposto"
+  },
+  {
+   "id": "modesto-2027-01-22",
+   "data": "2027-01-22",
+   "diaSemana": "sex",
+   "hora": 20,
+   "formato": "reels",
+   "nomeFormato": "Reels",
+   "pilar": "Dica para o varejista",
+   "tema": "Dica para o varejista",
+   "legenda": "Olha isso 👀: Dica para o varejista. Chama a Modesto no WhatsApp e garanta o seu pedido.",
+   "hashtags": [
+    "#atacado",
+    "#distribuidora",
+    "#varejo",
+    "#revenda",
+    "#atacarejo",
+    "#distribuidoramodesto"
+   ],
+   "status": "proposto"
+  },
+  {
+   "id": "modesto-2027-01-23",
+   "data": "2027-01-23",
+   "diaSemana": "sab",
+   "hora": 9,
+   "formato": "reels",
+   "nomeFormato": "Reels",
+   "pilar": "Oferta e combo",
+   "tema": "Oferta e combo",
+   "legenda": "Olha isso 👀: Oferta e combo. Chama a Modesto no WhatsApp e garanta o seu pedido.",
+   "hashtags": [
+    "#atacado",
+    "#distribuidora",
+    "#varejo",
+    "#revenda",
+    "#atacarejo",
+    "#distribuidoramodesto"
+   ],
+   "status": "proposto"
+  },
+  {
+   "id": "modesto-2027-01-25",
+   "data": "2027-01-25",
+   "diaSemana": "seg",
+   "hora": 20,
+   "formato": "reels",
+   "nomeFormato": "Reels",
+   "pilar": "Tendência",
+   "tema": "Reels com áudio em alta mostrando a rota de entrega",
+   "legenda": "Olha isso 👀: Reels com áudio em alta mostrando a rota de entrega. Chama a Modesto no WhatsApp e garanta o seu pedido.",
+   "hashtags": [
+    "#atacado",
+    "#distribuidora",
+    "#varejo",
+    "#revenda",
+    "#atacarejo",
+    "#distribuidoramodesto"
+   ],
+   "status": "proposto"
+  },
+  {
+   "id": "modesto-2027-01-28",
+   "data": "2027-01-28",
+   "diaSemana": "qui",
+   "hora": 9,
+   "formato": "carrossel",
+   "nomeFormato": "Carrossel",
+   "pilar": "Produto da semana",
+   "tema": "Produto da semana",
+   "legenda": "Salva esse post 📌: Produto da semana. Chama a Modesto no WhatsApp e garanta o seu pedido.",
+   "hashtags": [
+    "#atacado",
+    "#distribuidora",
+    "#varejo",
+    "#revenda",
+    "#atacarejo",
+    "#distribuidoramodesto"
+   ],
+   "status": "proposto"
+  },
+  {
+   "id": "modesto-2027-01-29",
+   "data": "2027-01-29",
+   "diaSemana": "sex",
+   "hora": 20,
+   "formato": "carrossel",
+   "nomeFormato": "Carrossel",
+   "pilar": "Bastidores da operação",
+   "tema": "Bastidores da operação",
+   "legenda": "Salva esse post 📌: Bastidores da operação. Chama a Modesto no WhatsApp e garanta o seu pedido.",
+   "hashtags": [
+    "#atacado",
+    "#distribuidora",
+    "#varejo",
+    "#revenda",
+    "#atacarejo",
+    "#distribuidoramodesto"
+   ],
+   "status": "proposto"
+  },
+  {
+   "id": "modesto-2027-01-30",
+   "data": "2027-01-30",
+   "diaSemana": "sab",
+   "hora": 9,
+   "formato": "reels",
+   "nomeFormato": "Reels",
+   "pilar": "Tendência",
+   "tema": "Antes e depois da gôndola do cliente",
+   "legenda": "Olha isso 👀: Antes e depois da gôndola do cliente. Chama a Modesto no WhatsApp e garanta o seu pedido.",
+   "hashtags": [
+    "#atacado",
+    "#distribuidora",
+    "#varejo",
+    "#revenda",
+    "#atacarejo",
+    "#distribuidoramodesto"
+   ],
+   "status": "proposto"
+  }
+ ]
+}

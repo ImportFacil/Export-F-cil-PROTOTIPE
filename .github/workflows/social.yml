@@ -1,0 +1,84 @@
+# Agente de Instagram (social/): coleta diária, resumo semanal, planejamento mensal e relatório mensal.
+# Enquanto não houver META_TOKEN e IG_USER_ID_* nos segredos, roda com a fonte simulada e marca isso no painel.
+name: Radar Social
+
+on:
+  schedule:
+    - cron: "23 10 * * *"   # diário, 7h23 em Brasília: coleta e atualiza o painel
+    - cron: "41 11 * * 1"   # segunda-feira, 8h41: resumo semanal
+    - cron: "37 12 25 * *"  # dia 25, 9h37: planejamento do mês seguinte
+    - cron: "19 12 1 * *"   # dia 1º, 9h19: relatório mensal
+  workflow_dispatch:
+    inputs:
+      tarefa:
+        description: "coletar | relatorio semanal | relatorio mensal | planejar | tudo"
+        default: tudo
+  push:
+    branches: [main]
+    paths:
+      - social/agente/**
+      - .github/workflows/social.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radar-social
+  cancel-in-progress: false
+
+jobs:
+  rodar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      META_TOKEN: ${{ secrets.META_TOKEN }}
+      IG_USER_ID_MODESTO: ${{ secrets.IG_USER_ID_MODESTO }}
+      IG_USER_ID_PERIMETRAL: ${{ secrets.IG_USER_ID_PERIMETRAL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Escolher a tarefa pelo horário
+        id: tarefa
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then t="${{ inputs.tarefa }}";
+          elif [ "${{ github.event_name }}" = "push" ]; then t="tudo";
+          else case "${{ github.event.schedule }}" in
+            "41 11 * * 1") t="relatorio semanal";;
+            "37 12 25 * *") t="planejar";;
+            "19 12 1 * *") t="relatorio mensal";;
+            *) t="coletar";; esac; fi
+          echo "tarefa=$t" >> "$GITHUB_OUTPUT"
+      - name: Testes do agente
+        run: node --test social/agente/test/*.test.mjs
+      - name: Coletar (sempre, para o painel ficar atual)
+        run: node social/agente/cli.mjs coletar
+      - name: Rodar a tarefa do dia
+        if: steps.tarefa.outputs.tarefa != 'coletar'
+        run: node social/agente/cli.mjs ${{ steps.tarefa.outputs.tarefa }}
+      - name: Enviar o resumo por e-mail
+        # Precisa dos segredos SMTP_SERVIDOR, SMTP_USUARIO, SMTP_SENHA e EMAIL_RELATORIOS. Sem eles, o relatório fica só no repositório e no painel.
+        if: contains(steps.tarefa.outputs.tarefa, 'relatorio') && env.SMTP_SERVIDOR != ''
+        env:
+          SMTP_SERVIDOR: ${{ secrets.SMTP_SERVIDOR }}
+        uses: dawidd6/action-send-mail@v4
+        with:
+          server_address: ${{ secrets.SMTP_SERVIDOR }}
+          server_port: 465
+          username: ${{ secrets.SMTP_USUARIO }}
+          password: ${{ secrets.SMTP_SENHA }}
+          subject: "Radar Social — ${{ steps.tarefa.outputs.tarefa }}"
+          to: ${{ secrets.EMAIL_RELATORIOS }}
+          from: Radar Social
+          convert_markdown: true
+          html_body: file://social/relatorios/ultimo-${{ contains(steps.tarefa.outputs.tarefa, 'mensal') && 'mensal' || 'semanal' }}.md
+      - name: Gravar no repositório, se mudou
+        run: |
+          git add social/dados social/relatorios
+          if git diff --cached --quiet; then echo "Sem mudanças."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Radar Social: ${{ steps.tarefa.outputs.tarefa }} ($(date -u +%Y-%m-%d))"
+          git pull --rebase origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}
