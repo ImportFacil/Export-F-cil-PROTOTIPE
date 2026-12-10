@@ -73,10 +73,10 @@
 
             <div class="flex flex-wrap justify-between items-center gap-3">
               <div class="flex items-center gap-x-2">
-                <input type="checkbox" class="shrink-0 size-4 bg-transparent border-line-3 rounded-sm shadow-2xs text-primary focus:ring-0 focus:ring-offset-0 checked:bg-primary-checked checked:border-primary-checked" id="lembrar" checked>
+                <input type="checkbox" class="shrink-0 size-4 bg-transparent border-line-3 rounded-sm shadow-2xs text-primary focus:ring-0 focus:ring-offset-0 checked:bg-primary-checked checked:border-primary-checked" id="lembrar">
                 <label for="lembrar" class="texto-13 text-muted-foreground-1">Lembrar de mim neste aparelho</label>
               </div>
-              <a class="texto-13 text-muted-foreground-1 underline underline-offset-4 hover:text-primary-hover focus:outline-hidden focus:text-primary-focus" href="mailto:novosnegocios@distribuidoramodesto.com.br?subject=Radar%20Social%3A%20senha">Esqueceu a senha?</a>
+              <a class="texto-13 text-muted-foreground-1 underline underline-offset-4 hover:text-primary-hover focus:outline-hidden focus:text-primary-focus" href="mailto:novosnegocios@distribuidoramodesto.com.br?subject=Insta%20Painel%3A%20senha">Esqueceu a senha?</a>
             </div>
             <p id="erro" class="hidden py-2 px-3 text-sm rounded-lg bg-red-100 text-red-800 dark:bg-red-500/10 dark:text-red-400" role="alert"></p>
           </div>
@@ -149,7 +149,20 @@ async function carregar() {
 const botaoConta = (a, onclick) => Object.assign(document.createElement('button'), { type: 'button', className: 'p-3 flex flex-col items-center gap-y-2 rounded-xl bg-layer border border-layer-line text-layer-foreground shadow-2xs hover:bg-layer-hover focus:outline-hidden',
   innerHTML: `<img src="${a.logo}" alt="" class="size-12 rounded-xl object-cover"><span class="text-sm font-medium text-center">${a.nome}</span><span class="text-xs text-muted-foreground-1">@${a.handle}</span>`, onclick });
 const mostrarErro = (t) => { const e = $('#erro'); e.textContent = t; e.classList.remove('hidden'); };
-async function hash(texto) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto)); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join(''); }
+const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+async function hash(texto) { return hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto))); }
+async function pbkdf2(texto, salHex, iteracoes) {
+  const chave = await crypto.subtle.importKey('raw', new TextEncoder().encode(texto), 'PBKDF2', false, ['deriveBits']);
+  const sal = new Uint8Array(salHex.match(/../g).map((x) => parseInt(x, 16)));
+  return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: sal, iterations: iteracoes }, chave, 256));
+}
+// Confere a senha contra o código gravado: "pbkdf2:<iterações>:<sal>:<hash>" (novo, com sal) ou SHA-256 simples (antigo, 64 hex).
+async function senhaConfere(email, senha, codigo) {
+  if (!codigo) return false;
+  const m = /^pbkdf2:(\d+):([0-9a-f]+):([0-9a-f]{64})$/i.exec(codigo);
+  if (m) return (await pbkdf2(`${email}|${senha}`, m[2], Number(m[1]))) === m[3].toLowerCase();
+  return /^[0-9a-f]{64}$/i.test(codigo) && (await hash(`${email}|${senha}`)) === codigo.toLowerCase();
+}
 
 // Abre a sessão de um painel. "contas" guarda as contas da pessoa, para o botão "Trocar de conta" no painel.
 function entrar({ contaId, email, nome, contas, lembrar }) {
@@ -174,10 +187,12 @@ $('#form').onsubmit = async (e) => {
   const email = $('#email').value.trim().toLowerCase(), senha = $('#senha').value, lembrar = $('#lembrar').checked;
   if (!email || !senha) { mostrarErro('Informe e-mail e senha.'); return; }
   if (!crypto.subtle) { mostrarErro('O login precisa de uma página segura (https).'); return; }
-  const codigo = await hash(`${email}|${senha}`);
+  $('#entrar').disabled = true;
   // 1) acesso da própria conta (um e-mail por conta); 2) acesso de uma pessoa (e-mail próprio, uma ou mais contas)
-  const conta = acessos?.contas.find((a) => a.email.toLowerCase() === email && a.senhaHash === codigo);
-  const usuario = acessos?.usuarios?.find((u) => u.email.toLowerCase() === email && u.senhaHash === codigo);
+  let conta = null, usuario = null;
+  for (const a of acessos?.contas ?? []) if (a.email.toLowerCase() === email && await senhaConfere(email, senha, a.senhaHash)) { conta = a; break; }
+  if (!conta) for (const u of acessos?.usuarios ?? []) if (u.email.toLowerCase() === email && await senhaConfere(email, senha, u.senhaHash)) { usuario = u; break; }
+  $('#entrar').disabled = false;
   if (!conta && !usuario) { mostrarErro('E-mail ou senha incorretos.'); $('#senha').value = ''; $('#senha').focus(); return; }
   if (conta) { entrar({ contaId: conta.id, email, nome: conta.nome, lembrar }); return; }
   const contas = (usuario.contas ?? []).filter((id) => acessos.contas.some((c) => c.id === id));

@@ -8,7 +8,7 @@
 //   node social/agente/cli.mjs publicar           publica no Instagram os posts aprovados, agendados e no horário (precisa de META_TOKEN e IG_USER_ID_*)
 //   node social/agente/cli.mjs relatorio semanal  escreve relatorios/AAAA-MM-DD-semanal.md
 //   node social/agente/cli.mjs relatorio mensal   escreve relatorios/AAAA-MM-mensal.md (mês que fechou)
-//   node social/agente/cli.mjs senha <conta|e-mail> <nova>  troca ou cria a senha de acesso ao painel (grava só o hash no config.json)
+//   node social/agente/cli.mjs senha <conta|e-mail> [nova]  troca ou cria a senha de acesso ao painel (sem a senha no comando, pede no terminal; grava só o hash)
 //   node social/agente/cli.mjs senha <conta|e-mail> --hash=<sha256>  grava um hash gerado em painel/definir-senha.html
 //   node social/agente/cli.mjs tudo               coletar + planejar + agenda + relatórios
 //
@@ -28,7 +28,9 @@ import { gerarIcs, googleDisponivel, sincronizarGoogleAgenda } from './integraco
 import { elegiveis, motivoInelegivel, publicacaoDisponivel, publicarPost, limiteDisponivel } from './integracoes/instagram-publicar.mjs';
 import { relatorioSemanal, relatorioMensal } from './relatorios.mjs';
 import { isoLocal, chaveMes, mesSeguinte, mesAnterior } from './util.mjs';
-import { createHash } from 'node:crypto';
+import { createHash, pbkdf2Sync, randomBytes } from 'node:crypto';
+import { createInterface } from 'node:readline/promises';
+import { Writable } from 'node:stream';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DADOS = join(raiz, 'dados');
@@ -76,7 +78,8 @@ async function coletar() {
   }
   const painel = {
     geradoEm: hoje.toISOString(), fonte: contas.every((c) => c.fonte === 'instagram-graph') ? 'instagram-graph' : contas.some((c) => c.fonte === 'instagram-graph') ? 'misto' : 'simulado',
-    urlPainel: URL_PAINEL, emailRelatorios: config.emailRelatorios, grupo: config.grupo, fluxo: config.publicacao.fluxo, agenda: config.agenda, referenciasObs: referencias?.observacao ?? null,
+    // O endereço de e-mail fica só no config.json; o painel (público) recebe apenas se há envio ou não.
+    urlPainel: URL_PAINEL, relatoriosPorEmail: Boolean(config.emailRelatorios), grupo: config.grupo, fluxo: config.publicacao.fluxo, agenda: config.agenda, publicacao: { janelaPublicacaoMin: config.publicacao.janelaPublicacaoMin }, referenciasObs: referencias?.observacao ?? null,
     contas,
   };
   await mkdir(DADOS, { recursive: true });
@@ -96,19 +99,36 @@ async function gravarPainel(painel) {
   });
 }
 
-const hashSenha = (email, senha) => createHash('sha256').update(`${email.toLowerCase()}|${senha}`).digest('hex');
+// Código de senha: PBKDF2-SHA-256 com sal aleatório ("pbkdf2:<iterações>:<sal>:<hash>"). O SHA-256 simples antigo
+// (64 hex) continua aceito pelo login até cada senha ser redefinida; o painel/definir-senha.html gera o formato novo.
+export const PBKDF2_ITERACOES = 600000;
+export const SENHA_MINIMA = 12;
+export const HASH_VALIDO = /^([0-9a-f]{64}|pbkdf2:\d{4,8}:[0-9a-f]{16,64}:[0-9a-f]{64})$/i;
+const hashSenha = (email, senha) => { const sal = randomBytes(16).toString('hex'); return `pbkdf2:${PBKDF2_ITERACOES}:${sal}:${pbkdf2Sync(`${email.toLowerCase()}|${senha}`, Buffer.from(sal, 'hex'), PBKDF2_ITERACOES, 32, 'sha256').toString('hex')}`; };
+const sha256Antigo = (email, senha) => createHash('sha256').update(`${email.toLowerCase()}|${senha}`).digest('hex');
+// Pergunta a senha no terminal sem ecoar (não fica no histórico do shell, como ficaria um argumento).
+async function perguntarSenha(rotulo) {
+  const mudo = new Writable({ write(_c, _e, cb) { cb(); } });
+  const rl = createInterface({ input: process.stdin, output: mudo, terminal: true });
+  process.stderr.write(rotulo);
+  try { return await rl.question(''); } finally { rl.close(); process.stderr.write('\n'); }
+}
 const gravarConfig = () => writeFile(join(raiz, 'agente', 'config.json'), JSON.stringify({ ...config, contas: config.contas.map(({ filiais, ...c }) => c) }, null, 2) + '\n');
 
 // senha <conta|e-mail> <nova senha>            troca (ou cria, para um e-mail) a senha e grava só o hash
 // senha <conta|e-mail> --hash=<sha256>         grava um hash gerado fora (painel/definir-senha.html), sem a senha passar por aqui
 // Opções para um e-mail novo: --contas=modesto,perimetral  --nome="Nome da pessoa"
 async function senha([alvo, ...resto]) {
-  const nova = resto.filter((r) => !r.startsWith('--')).join(' ');
+  let nova = resto.filter((r) => !r.startsWith('--')).join(' ');
   const hashPronto = opcoes.hash ? String(opcoes.hash).toLowerCase() : null;
-  if (!alvo || (!hashPronto && nova.length < 8) || (hashPronto && !/^[0-9a-f]{64}$/.test(hashPronto))) {
-    console.error('Uso: cli.mjs senha <modesto|perimetral|e-mail> <nova senha com 8+ caracteres> | --hash=<sha256 de "e-mail|senha"> [--contas=modesto,perimetral (obrigatório para pessoa nova)] [--nome="..."]');
-    process.exit(1);
-  }
+  const uso = () => { console.error(`Uso: cli.mjs senha <modesto|perimetral|e-mail> [nova senha] | --hash=<código de painel/definir-senha.html> [--contas=modesto,perimetral (obrigatório para pessoa nova)] [--nome="..."]\nSem a senha no comando, ela é pedida no terminal (recomendado: não fica no histórico). Mínimo: ${SENHA_MINIMA} caracteres.`); process.exit(1); };
+  if (!alvo || (hashPronto && !HASH_VALIDO.test(hashPronto))) uso();
+  if (!hashPronto && !nova) {
+    if (!process.stdin.isTTY) uso();
+    nova = await perguntarSenha(`Nova senha de ${alvo} (não aparece ao digitar): `);
+    if (nova !== await perguntarSenha('Repita a senha: ')) { console.error('As duas senhas não são iguais.'); process.exit(1); }
+  } else if (!hashPronto) console.error('Aviso: a senha passada como argumento fica no histórico do terminal; prefira rodar sem ela e digitar quando pedir.');
+  if (!hashPronto && nova.length < SENHA_MINIMA) { console.error(`Use uma senha com ${SENHA_MINIMA} ou mais caracteres.`); process.exit(1); }
   const quando = `Senha trocada em ${isoLocal(new Date())}`;
   // Um e-mail que é o acesso de uma conta (ex.: modesto@radarsocial.app) troca a senha dessa conta, não cria uma pessoa.
   const contaPeloEmail = alvo.includes('@') ? config.contas.find((c) => c.acesso?.email?.toLowerCase() === alvo.toLowerCase()) : null;
@@ -197,7 +217,8 @@ async function publicar() {
   let publicados = 0;
   for (const conta of config.contas) {
     if (!publicacaoDisponivel(conta)) { console.log(`@${conta.handle}: sem META_TOKEN/IG_USER_ID, nada publicado.`); continue; }
-    let cota = await limiteDisponivel(conta).catch(() => 50);
+    const limitePadrao = config.publicacao?.limiteDiarioMeta ?? 50;
+    let cota = await limiteDisponivel(conta).catch((e) => { console.error(`@${conta.handle}: não consegui consultar a cota diária da Meta (${e.message}); assumindo ${limitePadrao}.`); return limitePadrao; });
     for (const mes of [mesAtual(), proximoMes()]) {
       const plano = await lerPlano(conta.id, mes);
       if (!plano) continue;
@@ -211,6 +232,18 @@ async function publicar() {
     }
   }
   console.log(`publicar: ${publicados} post(s) publicado(s)`);
+  if (publicados) await atualizarPlanosNoPainel(); // o painel mostra "publicado" na hora, sem esperar a coleta do dia seguinte
+}
+
+// Reescreve só os planejamentos dentro de painel.json / painel-<conta>.json, a partir dos planos no disco.
+async function atualizarPlanosNoPainel() {
+  const painel = await lerJson(join(DADOS, 'painel.json'));
+  if (!painel) return;
+  for (const c of painel.contas) {
+    c.planejamentos = (await Promise.all([mesAtual(), proximoMes()].map((m) => lerPlano(c.id, m)))).filter(Boolean);
+    c.planejamento = c.planejamentos[0] ?? null;
+  }
+  await gravarPainel(painel);
 }
 
 async function relatorio(painel, tipo) {
