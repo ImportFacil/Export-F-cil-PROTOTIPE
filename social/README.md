@@ -139,8 +139,7 @@ gráficos, contraste no modo escuro e telas densas no celular.
 ## Pontos a confirmar
 
 - Modesto: @modestodistribuidora confirmado, 16,2 mil seguidores (a fonte simulada termina nesse número até o token da Meta
-  entrar). Perimetral: o único número público encontrado é um snapshot antigo (1.777 seguidores, 428 posts, por volta de 2020),
-  marcado como "a confirmar" em `config.json` → `perfilPublico`; informe o número atual para ajustar a base.
+  entrar). Perimetral: 1.855 seguidores, informado pela equipe em 10/12/2026 (`config.json` → `perfilPublico`).
 - Logos em `painel/assets/img/` (Modesto: só o ícone com o "M"; Perimetral: símbolo e logo em laranja). O painel usa as cores
   de marca (`cor` para a interface, `corMarca` para a cor original; o laranja da Perimetral fica mais escuro nos botões para
   manter contraste com texto branco).

@@ -25,16 +25,16 @@ Seguidores: **16.200** (+422 em 30 dias) · Alcance 30d: **91.975** (▲ 7,2%) �
 
 ## @perimetralseguranca — Perimetral Segurança
 
-Seguidores: **1.777** (+168 em 30 dias) · Alcance 30d: **10.745** (▲ 19,1%) · Engajamento sobre alcance: **5,4%** (▼ 0,8 p.p.)
+Seguidores: **1.855** (+169 em 30 dias) · Alcance 30d: **11.220** (▲ 19,1%) · Engajamento sobre alcance: **5,4%** (▼ 0,8 p.p.)
 
 ### 3 vitórias
 - Reels é o formato que mais engaja (5,7%).
 - Alcance subiu 19,1% em relação aos 30 dias anteriores.
-- Melhor post dos últimos 90 dias: "Cerca elétrica explicada", com 8,3% de engajamento.
+- Melhor post dos últimos 90 dias: "Cerca elétrica explicada", com 8,1% de engajamento.
 
 ### 3 alertas
 - Engajamento caiu de 6,2% para 5,4% (13,0% a menos).
-- +168 seguidores em 30 dias; meta de +200.
+- +169 seguidores em 30 dias; meta de +200.
 
 ### Radar da concorrência
 - @abcsegurancapatrimonial: reels "Condomínio seguro nas férias" teve 9,9× o engajamento habitual da conta.
