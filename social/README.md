@@ -98,6 +98,18 @@ node social/agente/cli.mjs senha modesto "nova senha"
 E-mails de acesso: `modesto@radarsocial.app` e `perimetral@radarsocial.app` (trocáveis no `config.json`). As senhas iniciais
 foram passadas à equipe em 10/12/2026 e não ficam no repositório.
 
+**Acesso por pessoa.** Além do e-mail de cada conta, `config.json` → `usuarios` cadastra pessoas com e-mail e senha próprios e a
+lista de contas que podem abrir. Quem tem mais de uma conta escolhe o painel ao entrar e troca pelo botão **Trocar de conta**;
+cada painel continua separado. Para a senha não passar pelo chat nem pelo repositório, a pessoa gera o código em
+`painel/definir-senha.html` (SHA-256 de `e-mail|senha`, calculado no navegador) e manda só o código:
+
+```bash
+node social/agente/cli.mjs senha pessoa@empresa.com.br --hash=<código> --contas=modesto,perimetral --nome="Nome"
+```
+
+Como `dados/acessos.json` é publicado com o site, o e-mail cadastrado fica visível e um código de senha curta pode ser
+adivinhado: use e-mail da empresa e senha longa (12+ caracteres).
+
 **Limite importante:** o painel é um site estático. O login separa os ambientes e evita acesso casual, mas os arquivos de dados
 continuam publicados no endereço do site para quem souber a URL. Para proteção de verdade, o próximo passo é colocar o site
 atrás de uma autenticação de hospedagem (por exemplo Cloudflare Access ou um pequeno backend), sem mudar o painel.

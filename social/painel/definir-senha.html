@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="relative min-h-full" data-theme="theme-default" data-brand="blue" data-font="sans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Definir senha — Radar Social</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="assets/img/modesto-icone.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.min.css">
+<script>
+(function () { const html = document.documentElement; const t = localStorage.getItem('hs_theme');
+  const dark = t === 'dark' || ((t === 'auto' || !t) && matchMedia('(prefers-color-scheme: dark)').matches);
+  html.classList.toggle('dark', dark); html.classList.toggle('light', !dark); })();
+</script>
+<style>.texto-13{font-size:13px}</style>
+</head>
+<body class="bg-background font-sans">
+
+<!-- ========== CABEÇALHO ========== -->
+<header class="flex flex-wrap md:justify-start md:flex-nowrap z-50 bg-navbar border-b border-navbar-line">
+  <div class="max-w-340 flex justify-center basis-full items-center w-full mx-auto py-3 px-4 sm:px-6 lg:px-8">
+    <a class="flex-none rounded-md text-xl inline-flex items-center gap-x-2 font-semibold text-foreground focus:outline-hidden focus:opacity-80" href="login.html" aria-label="Radar Social">
+      <img src="assets/img/modesto-icone.png" alt="" class="size-8 rounded-lg"><img src="assets/img/perimetral-icone.png" alt="" class="size-8 rounded-lg -ms-3 ring-2 ring-navbar">Radar Social
+    </a>
+  </div>
+</header>
+<!-- ========== FIM DO CABEÇALHO ========== -->
+
+<!-- ========== CONTEÚDO ========== -->
+<main id="content" class="pb-23 sm:pb-16">
+  <div class="py-10 lg:py-20 w-full max-w-340 px-4 sm:px-6 lg:px-8 mx-auto">
+    <div class="w-full max-w-sm mx-auto">
+      <div class="space-y-10">
+        <form id="form" class="space-y-8" novalidate>
+          <div class="text-center">
+            <h2 class="font-medium text-xl text-foreground">Definir a sua senha</h2>
+            <p class="mt-1 text-sm text-muted-foreground-1">Digite o e-mail de acesso e a senha que você quer usar. Esta página gera só um código (SHA-256 de <code class="text-xs">e-mail|senha</code>) no seu navegador: a senha não sai do aparelho e nada é enviado a lugar nenhum.</p>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <label for="email" class="sr-only">E-mail</label>
+              <input id="email" name="email" type="email" autocomplete="username" class="py-3 px-4 block w-full bg-layer border-layer-line rounded-lg sm:text-sm text-foreground placeholder:text-muted-foreground focus:border-primary-focus focus:ring-primary-focus disabled:opacity-50 disabled:pointer-events-none" placeholder="E-mail de acesso" required>
+            </div>
+            <div>
+              <label for="senha" class="sr-only">Senha</label>
+              <div class="relative">
+                <input id="senha" name="senha" type="password" autocomplete="new-password" class="py-3 px-4 block w-full bg-layer border-layer-line rounded-lg sm:text-sm text-foreground placeholder:text-muted-foreground focus:border-primary-focus focus:ring-primary-focus disabled:opacity-50 disabled:pointer-events-none" placeholder="Senha (12 ou mais caracteres)" required>
+                <button type="button" data-hs-toggle-password='{ "target": "#senha" }' class="absolute inset-y-0 inset-e-0 flex items-center z-20 px-3 cursor-pointer text-muted-foreground rounded-e-md focus:outline-hidden focus:text-primary-focus" aria-label="Mostrar ou ocultar a senha">
+                  <svg class="shrink-0 size-3.5" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path class="hs-password-active:hidden" d="M13.359 11.238C15.06 9.72 16 8 16 8s-3-5.5-8-5.5a7.028 7.028 0 0 0-2.79.588l.77.771A5.944 5.944 0 0 1 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.134 13.134 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755-.165.165-.337.328-.517.486l.708.709z"/>
+                    <path class="hs-password-active:hidden" d="M11.297 9.176a3.5 3.5 0 0 0-4.474-4.474l.823.823a2.5 2.5 0 0 1 2.829 2.829l.822.822zm-2.943 1.299.822.822a3.5 3.5 0 0 1-4.474-4.474l.823.823a2.5 2.5 0 0 0 2.829 2.829z"/>
+                    <path class="hs-password-active:hidden" d="M3.35 5.47c-.18.16-.353.322-.518.487A13.134 13.134 0 0 0 1.172 8l.195.288c.335.48.83 1.12 1.465 1.755C4.121 11.332 5.881 12.5 8 12.5c.716 0 1.39-.133 2.02-.36l.77.772A7.029 7.029 0 0 1 8 13.5C3 13.5 0 8 0 8s.939-1.721 2.641-3.238l.708.709zm10.296 8.884-12-12 .708-.708 12 12-.708.708z"/>
+                    <path class="hidden hs-password-active:block" d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/>
+                    <path class="hidden hs-password-active:block" d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div>
+              <label for="confirmar" class="sr-only">Confirmar a senha</label>
+              <input id="confirmar" name="confirmar" type="password" autocomplete="new-password" class="py-3 px-4 block w-full bg-layer border-layer-line rounded-lg sm:text-sm text-foreground placeholder:text-muted-foreground focus:border-primary-focus focus:ring-primary-focus disabled:opacity-50 disabled:pointer-events-none" placeholder="Repita a senha" required>
+            </div>
+            <p id="erro" class="hidden py-2 px-3 text-sm rounded-lg bg-red-100 text-red-800 dark:bg-red-500/10 dark:text-red-400" role="alert"></p>
+          </div>
+
+          <div class="space-y-4">
+            <button type="submit" class="py-3 px-4 w-full inline-flex justify-center items-center gap-x-2 sm:text-sm font-medium rounded-lg bg-primary border border-primary-line text-primary-foreground hover:bg-primary-hover disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden focus:bg-primary-focus">Gerar código</button>
+          </div>
+        </form>
+
+        <div id="resultado" class="hidden space-y-4">
+          <div class="w-28 h-px mx-auto bg-surface-2"></div>
+          <div class="text-center">
+            <h3 class="font-medium text-foreground">Seu código</h3>
+            <p class="mt-1 text-sm text-muted-foreground-1">Envie só este código ao responsável pelo Radar Social (ou use o comando abaixo). Ele pode ficar no repositório; a senha, não.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-layer border border-layer-line">
+            <code id="codigo" class="block text-xs text-foreground break-all select-all"></code>
+          </div>
+          <button type="button" id="copiar" class="py-2 px-3 w-full inline-flex justify-center items-center gap-x-2 text-sm font-medium rounded-lg bg-surface border border-surface-line text-foreground hover:bg-layer focus:outline-hidden">Copiar código</button>
+          <div class="p-3 rounded-lg bg-layer border border-layer-line">
+            <p class="text-xs text-muted-foreground-1 mb-1">Comando para quem mantém o agente:</p>
+            <code id="comando" class="block text-xs text-foreground break-all select-all"></code>
+          </div>
+          <p class="text-xs text-muted-foreground-1 text-center">O código fica público junto com o site, por isso uma senha curta ou óbvia pode ser adivinhada. Prefira uma frase longa.</p>
+        </div>
+
+        <div class="text-center">
+          <a class="texto-13 text-muted-foreground-1 underline underline-offset-4 hover:text-primary-hover focus:outline-hidden focus:text-primary-focus" href="login.html">Voltar para o login</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<!-- ========== FIM DO CONTEÚDO ========== -->
+
+<!-- ========== RODAPÉ ========== -->
+<footer class="mt-auto h-23 sm:h-16 absolute bottom-0 inset-x-0 bg-footer border-t border-footer-line">
+  <div class="w-full max-w-5xl py-6 mx-auto px-4 sm:px-6 lg:px-8">
+    <ul class="flex flex-wrap justify-center items-center whitespace-nowrap gap-3">
+      <li class="inline-flex items-center relative text-xs text-muted-foreground-1 pe-3.5 last:pe-0 last:after:hidden after:absolute after:top-1/2 after:inset-e-0 after:inline-block after:size-1 after:bg-surface-3 after:rounded-full after:-translate-y-1/2">© 2026 Grupo Modesto · Radar Social</li>
+      <li class="inline-flex items-center relative text-xs text-muted-foreground-1 pe-3.5 last:pe-0 last:after:hidden after:absolute after:top-1/2 after:inset-e-0 after:inline-block after:size-1 after:bg-surface-3 after:rounded-full after:-translate-y-1/2"><a class="text-xs text-muted-foreground-1 underline-offset-4 hover:underline hover:text-foreground" href="https://modestodistribuidora.com.br/" target="_blank" rel="noopener">modestodistribuidora.com.br</a></li>
+      <li class="inline-flex items-center relative text-xs text-muted-foreground-1 pe-3.5 last:pe-0 last:after:hidden after:absolute after:top-1/2 after:inset-e-0 after:inline-block after:size-1 after:bg-surface-3 after:rounded-full after:-translate-y-1/2">
+        <button type="button" id="tema-escuro" class="flex items-center gap-x-1.5 text-sm text-muted-foreground-1 hover:text-foreground focus:outline-hidden focus:text-foreground" aria-label="Alternar modo claro e escuro">
+          <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span id="tema-rotulo">Modo escuro</span>
+        </button>
+      </li>
+    </ul>
+  </div>
+</footer>
+<!-- ========== FIM DO RODAPÉ ========== -->
+
+<script src="assets/js/preline.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+const modo = () => document.documentElement.classList.contains('dark');
+const rotuloTema = () => { $('#tema-rotulo').textContent = modo() ? 'Modo claro' : 'Modo escuro'; };
+$('#tema-escuro').onclick = () => { const dark = !modo(); localStorage.setItem('hs_theme', dark ? 'dark' : 'light'); document.documentElement.classList.toggle('dark', dark); document.documentElement.classList.toggle('light', !dark); rotuloTema(); };
+rotuloTema();
+
+const mostrarErro = (t) => { const e = $('#erro'); e.textContent = t; e.classList.remove('hidden'); };
+async function hash(texto) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto)); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join(''); }
+
+// Mesma regra do login.html e do cli.mjs: SHA-256 de "e-mail em minúsculas|senha".
+$('#form').onsubmit = async (e) => {
+  e.preventDefault(); $('#erro').classList.add('hidden'); $('#resultado').classList.add('hidden');
+  const email = $('#email').value.trim().toLowerCase(), senha = $('#senha').value, confirmar = $('#confirmar').value;
+  if (!email || !email.includes('@')) { mostrarErro('Informe o e-mail de acesso.'); return; }
+  if (senha.length < 12) { mostrarErro('Use uma senha com 12 ou mais caracteres.'); return; }
+  if (senha !== confirmar) { mostrarErro('As duas senhas não são iguais.'); return; }
+  if (!crypto.subtle) { mostrarErro('Esta página precisa de um endereço seguro (https) para gerar o código.'); return; }
+  const codigo = await hash(`${email}|${senha}`);
+  $('#codigo').textContent = codigo;
+  $('#comando').textContent = `node social/agente/cli.mjs senha ${email} --hash=${codigo}`;
+  $('#resultado').classList.remove('hidden');
+  $('#senha').value = ''; $('#confirmar').value = '';
+};
+$('#copiar').onclick = async () => { try { await navigator.clipboard.writeText($('#codigo').textContent); $('#copiar').textContent = 'Copiado'; setTimeout(() => { $('#copiar').textContent = 'Copiar código'; }, 2000); } catch { mostrarErro('Não consegui copiar; selecione o código e copie à mão.'); } };
+</script>
+</body>
+</html>

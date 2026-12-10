@@ -66,7 +66,7 @@
     </nav>
     <!-- Rodapé: fonte dos dados e aparência -->
     <div class="p-4 border-t border-sidebar-divider">
-      <div id="usuario" class="mb-3 flex items-center justify-between gap-x-2 text-xs text-muted-foreground-1"><span id="usuario-nome" class="min-w-0 truncate"></span><button type="button" id="sair" class="shrink-0 py-1 px-2 inline-flex items-center gap-x-1 font-medium rounded-lg bg-surface border border-surface-line text-foreground hover:bg-layer">Sair</button></div>
+      <div id="usuario" class="mb-3 flex items-center justify-between gap-x-2 text-xs text-muted-foreground-1"><span id="usuario-nome" class="min-w-0 truncate"></span><span class="shrink-0 inline-flex gap-x-1"><a id="trocar-conta" href="login.html?trocar" class="hidden py-1 px-2 inline-flex items-center gap-x-1 font-medium rounded-lg bg-surface border border-surface-line text-foreground hover:bg-layer">Trocar de conta</a><button type="button" id="sair" class="py-1 px-2 inline-flex items-center gap-x-1 font-medium rounded-lg bg-surface border border-surface-line text-foreground hover:bg-layer">Sair</button></span></div>
       <div id="fonte" class="text-xs text-muted-foreground-1">carregando…</div>
       <p class="mt-3 text-xs text-muted-foreground-1">Aparência</p>
       <div id="tema" class="mt-1 p-0.5 grid grid-cols-3 gap-0.5 bg-surface border border-surface-line rounded-lg" role="group" aria-label="Modo de cores">
@@ -191,6 +191,7 @@ async function carregar() {
     h('div', { class: 'mt-2' }, `Atualizado em ${new Date(painel.geradoEm).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}`),
     painel.emailRelatorios ? h('div', { class: 'mt-1', title: `Relatórios enviados para ${painel.emailRelatorios}` }, 'Relatórios por e-mail ✓') : null);
   $('#usuario-nome').textContent = SESSAO.email ?? SESSAO.nome ?? ''; $('#usuario-nome').title = `Sessão de ${SESSAO.nome ?? ''} aberta em ${new Date(SESSAO.em).toLocaleString('pt-BR')}`; $('#sair').onclick = sair;
+  if (SESSAO.contas?.length > 1) $('#trocar-conta').classList.remove('hidden'); // acesso de pessoa com mais de uma conta
   const nav = $('#nav-contas');
   const SETA = (cls, d) => h('span', { class: `${cls} ms-auto size-4`, html: `<svg class="size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>` });
   for (const c of painel.contas) {

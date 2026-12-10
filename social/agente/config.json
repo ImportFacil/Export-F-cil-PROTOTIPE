@@ -183,7 +183,7 @@
       "metas": {
         "seguidoresMes": 200,
         "alcanceMes": 30000,
-        "engajamentoPct": 4.0,
+        "engajamentoPct": 4,
         "postsSemana": 3
       },
       "concorrentes": [
@@ -269,6 +269,18 @@
         "senhaHash": "6eb121a9fc6e8795d1fe62aceeebc39765e583e8d3d3998e75c2585b679aae96",
         "observacao": "Senha inicial definida em 10/12/2026; troque com: node social/agente/cli.mjs senha <conta> <nova senha>"
       }
+    }
+  ],
+  "usuarios": [
+    {
+      "nome": "De Martin",
+      "email": "novosnegocios@distribuidoramodesto.com.br",
+      "senhaHash": "",
+      "contas": [
+        "modesto",
+        "perimetral"
+      ],
+      "observacao": "Aguardando o código da senha (painel/definir-senha.html); com senhaHash vazio o login não entra"
     }
   ],
   "concorrentesObs": "Lista montada por busca na web em 2026-12-10 (perfis públicos do Instagram, foco no Sudeste). Confirmar cada @ no Instagram antes de ativar a coleta real; a Graph API falha em perfis que não sejam profissionais.",
