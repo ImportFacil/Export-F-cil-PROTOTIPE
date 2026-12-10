@@ -12,6 +12,7 @@ MARCA={'modesto':{'cor':hexrgb('#a02226'),'handle':'@modestodistribuidora','icon
 ROT={'cftv':'CFTV','alarme':'Alarmes','acesso':'Controle de acesso','automatizador':'Automatizadores','perimetro':'Proteção perimetral','cerca':'Cerca elétrica','institucional':'Modesto','rede':'Rede e informática'}
 W,H=864,1080
 FUNDO_BRANCO=True  # padrão: a foto original do produto, com o fundo branco, sobre um cartão branco na peça
+FUNDO_CINZA=True   # padrão: todo o espaço da imagem em cinza claro (texto escuro, CTA na cor da marca) em vez da cor da marca
 cache={}
 def baixar(u):
     if u not in cache:
@@ -35,7 +36,8 @@ def recortar(im):
     return im.crop(bb) if bb else im
 def fundo(cor):
     base=Image.new('RGB',(W,H)); d=ImageDraw.Draw(base)
-    topo=mix(cor,(255,255,255),0.08); fim=mix(cor,(0,0,0),0.45)
+    if FUNDO_CINZA: topo=(246,247,249); fim=(226,229,234)
+    else: topo=mix(cor,(255,255,255),0.08); fim=mix(cor,(0,0,0),0.45)
     for y in range(H): d.line([(0,y),(W,y)],fill=mix(topo,fim,y/H))
     glow=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(glow).ellipse([W*0.25,H*0.12,W*1.05,H*0.72],fill=(255,255,255,46))
     return Image.alpha_composite(base.convert('RGBA'),glow.filter(ImageFilter.GaussianBlur(90)))
@@ -55,7 +57,7 @@ def compor(conta,x,destino,limpa=False):
         src.thumbnail((W-96,int(H*(0.50 if retrato else 0.58))))
         card=Image.new('RGBA',src.size,(0,0,0,0)); msk=Image.new('L',src.size,0); ImageDraw.Draw(msk).rounded_rectangle([0,0,src.size[0]-1,src.size[1]-1],28,fill=255)
         card.paste(src,(0,0)); card.putalpha(msk)
-        sh=Image.new('RGBA',(src.size[0]+80,src.size[1]+80),(0,0,0,0)); ImageDraw.Draw(sh).rounded_rectangle([40,56,src.size[0]+40,src.size[1]+56],28,fill=(0,0,0,120)); sh=sh.filter(ImageFilter.GaussianBlur(22))
+        sh=Image.new('RGBA',(src.size[0]+80,src.size[1]+80),(0,0,0,0)); ImageDraw.Draw(sh).rounded_rectangle([40,56,src.size[0]+40,src.size[1]+56],28,fill=(0,0,0,70)); sh=sh.filter(ImageFilter.GaussianBlur(22))
         px=(W-src.size[0])//2; py=int(H*(0.43 if retrato else 0.48))-src.size[1]//2
         img.alpha_composite(sh,(px-40,py-40)); img.alpha_composite(card,(px,py))
     elif FUNDO_BRANCO:
@@ -73,7 +75,7 @@ def compor(conta,x,destino,limpa=False):
         cw,ch=int(W*0.80),int(H*0.46); foto.thumbnail((cw-48,ch-48))
         card=Image.new('RGBA',(cw,ch),(255,255,255,255)); card.paste(foto,((cw-foto.size[0])//2,(ch-foto.size[1])//2))
         msk=Image.new('L',(cw,ch),0); ImageDraw.Draw(msk).rounded_rectangle([0,0,cw-1,ch-1],32,fill=255); card.putalpha(msk)
-        sh=Image.new('RGBA',(cw+80,ch+80),(0,0,0,0)); ImageDraw.Draw(sh).rounded_rectangle([40,56,cw+40,ch+56],32,fill=(0,0,0,110)); sh=sh.filter(ImageFilter.GaussianBlur(24))
+        sh=Image.new('RGBA',(cw+80,ch+80),(0,0,0,0)); ImageDraw.Draw(sh).rounded_rectangle([40,56,cw+40,ch+56],32,fill=(0,0,0,70)); sh=sh.filter(ImageFilter.GaussianBlur(24))
         px_=(W-cw)//2; py_=int(H*0.46)-ch//2
         img.alpha_composite(sh,(px_-40,py_-40)); img.alpha_composite(card,(px_,py_))
     else:
@@ -83,15 +85,19 @@ def compor(conta,x,destino,limpa=False):
         img.alpha_composite(sh,(px-80,py+prod.size[1]-70)); img.alpha_composite(prod,(px,py))
     if limpa:
         img.convert('RGB').resize((720,900),Image.LANCZOS).save(destino,'JPEG',quality=86,optimize=True); return
-    faixa=Image.new('RGBA',(W,H),(0,0,0,0)); fd=ImageDraw.Draw(faixa)
-    for y in range(int(H*0.68),H): fd.line([(0,y),(W,y)],fill=(0,0,0,int(175*(max(0.0,(y-H*0.68)/(H*0.32)))**0.8)))
-    img.alpha_composite(faixa); d=ImageDraw.Draw(img)
+    if not FUNDO_CINZA:
+        faixa=Image.new('RGBA',(W,H),(0,0,0,0)); fd=ImageDraw.Draw(faixa)
+        for y in range(int(H*0.68),H): fd.line([(0,y),(W,y)],fill=(0,0,0,int(175*(max(0.0,(y-H*0.68)/(H*0.32)))**0.8)))
+        img.alpha_composite(faixa)
+    d=ImageDraw.Draw(img)
+    cor_titulo=(31,41,55) if FUNDO_CINZA else (255,255,255); cor_handle=(75,85,99) if FUNDO_CINZA else (255,255,255)
     ft=F('Bold',52); linhas=quebrar(d,x['titulo'],ft,W-96)[:2]; y=H-96-len(linhas)*62-70
-    for l in linhas: d.text((48,y),l,font=ft,fill=(255,255,255)); y+=62
+    for l in linhas: d.text((48,y),l,font=ft,fill=cor_titulo); y+=62
     ic=Image.open(m['icone']).convert('RGBA').resize((44,44)); img.alpha_composite(ic,(48,y+20)); d=ImageDraw.Draw(img)
-    d.text((102,y+28),m['handle'],font=F('SemiBold',24),fill=(255,255,255,235))
+    d.text((102,y+28),m['handle'],font=F('SemiBold',24),fill=cor_handle)
     f2=F('SemiBold',24); cta=m['cta']; tw=d.textlength(cta,font=f2)
-    d.rounded_rectangle([W-48-tw-36,y+18,W-48,y+66],24,fill=(255,255,255)); d.text((W-48-tw-18,y+29),cta,font=f2,fill=mix(m['cor'],(0,0,0),0.25))
+    if FUNDO_CINZA: d.rounded_rectangle([W-48-tw-36,y+18,W-48,y+66],24,fill=m['cor']); d.text((W-48-tw-18,y+29),cta,font=f2,fill=(255,255,255))
+    else: d.rounded_rectangle([W-48-tw-36,y+18,W-48,y+66],24,fill=(255,255,255)); d.text((W-48-tw-18,y+29),cta,font=f2,fill=mix(m['cor'],(0,0,0),0.25))
     img.convert('RGB').resize((720,900),Image.LANCZOS).save(destino,'JPEG',quality=86,optimize=True)
 for conta in ['modesto','perimetral']:
     for x in r[conta]:

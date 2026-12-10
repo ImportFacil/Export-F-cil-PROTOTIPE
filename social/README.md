@@ -66,7 +66,7 @@ que não exista lá não terá efeito: nesses casos o painel usa estilo inline (
    site da Modesto, gravadas em `dados/referencias.json`: 130 produtos do catálogo (CFTV, alarmes, controle de acesso,
    automatizadores, concertinas, cercas elétricas) e os banners de campanha (JFL, automatizador DR Pulse, Perimetral, Natal 2026),
    ligados a cada tema de post. Cada referência é composta como peça de feed na identidade da marca (fundo na cor, a foto
-   original do produto com o fundo branco sobre um cartão branco, título, @ da conta e CTA; `FUNDO_BRANCO = True` é o padrão) e salva em `social/referencias/`, com uma versão "limpa" para o cartão
+   original do produto com o fundo branco sobre um cartão branco, todo o espaço da imagem em cinza claro, título, @ da conta e CTA na cor da marca; `FUNDO_BRANCO = True` e `FUNDO_CINZA = True` são o padrão) e salva em `social/referencias/`, com uma versão "limpa" para o cartão
    grande; o endereço original de cada imagem fica em `imagemOriginal`. Script de composição: `social/agente/compor-referencias.py`.
 7. **Aprovação, agenda e publicação** — no painel a equipe aprova o post, escolhe a arte, ajusta legenda e horário e marca
    como agendado. O botão **Exportar aprovações** gera `aprovacoes-<conta>-AAAA-MM.json`; salvo em `social/dados/` e
