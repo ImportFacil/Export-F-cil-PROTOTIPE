@@ -44,10 +44,29 @@ export async function limiteDisponivel(conta, { env = process.env } = {}) {
   return uso ? (uso.config?.quota_total ?? 50) - (uso.quota_usage ?? 0) : 50;
 }
 
+export const legendaCompleta = (post) => `${post.legenda}\n\n${post.hashtags.join(' ')}`;
+
+// Antes de publicar, confere na própria conta se o post já saiu (mesma legenda, publicado perto do horário marcado).
+// Protege contra a publicação em dobro quando a rodada anterior publicou mas não conseguiu gravar o status no repositório.
+export async function jaPublicado(conta, post, { env = process.env, graphFn = graph } = {}) {
+  const igId = env[`IG_USER_ID_${conta.id.toUpperCase()}`];
+  const marcado = new Date(post.publicacao.agendarPara).getTime();
+  const desde = Math.floor(marcado / 1000) - 6 * 3600;
+  const r = await graphFn(`${igId}/media`, { fields: 'id,caption,timestamp,permalink', since: desde, limit: 50 }, { token: env.META_TOKEN });
+  const legenda = legendaCompleta(post).trim();
+  return (r.data ?? []).find((m) => (m.caption ?? '').trim() === legenda) ?? null;
+}
+
 export async function publicarPost(conta, post, { env = process.env } = {}) {
   const token = env.META_TOKEN, igId = env[`IG_USER_ID_${conta.id.toUpperCase()}`];
   const arte = arteDoPost(post);
-  const legenda = `${post.legenda}\n\n${post.hashtags.join(' ')}`;
+  const legenda = legendaCompleta(post);
+  const existente = await jaPublicado(conta, post, { env }).catch(() => null);
+  if (existente) {
+    post.status = 'publicado';
+    post.publicacao = { ...post.publicacao, publicadoEm: existente.timestamp ?? new Date().toISOString(), idMidia: existente.id, permalink: existente.permalink ?? null, observacao: 'já estava publicado; registro recuperado da Meta' };
+    return post;
+  }
   let criacao;
   if (post.formato === 'reels') {
     ({ id: criacao } = await graph(`${igId}/media`, { media_type: 'REELS', video_url: arte.url, caption: legenda, share_to_feed: 'true' }, { token, metodo: 'POST' }));

@@ -430,7 +430,7 @@ const fluxo = () => painel.fluxo ?? Object.keys(STATUS);
 const baixar = (nome, conteudo, tipo) => { const a = h('a', { href: URL.createObjectURL(new Blob([conteudo], { type: tipo })), download: nome }); document.body.append(a); a.click(); a.remove(); };
 // .ics gerado no navegador com as decisões atuais (o agente também grava dados/agenda-<conta>-AAAA-MM.ics).
 function icsDoPlano(c, plano, dec) {
-  const esc = (t) => String(t ?? '').replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+  const esc = (t) => String(t ?? '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
   const compacto = (iso) => iso.slice(0, 19).replace(/[-:]/g, '');
   const mais = (iso) => { const d = new Date(iso.slice(0, 19) + 'Z'); d.setUTCMinutes(d.getUTCMinutes() + (painel.agenda?.duracaoMin ?? 30)); return d.toISOString().slice(0, 19).replace(/[-:]/g, ''); };
   const bytes = (s) => new TextEncoder().encode(s).length;

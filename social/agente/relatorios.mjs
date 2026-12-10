@@ -27,11 +27,13 @@ export function relatorioSemanal(painel, data = new Date()) {
 }
 
 export function relatorioMensal(painel, data = new Date()) {
-  // Roda no dia 1º e cobre os 30 dias anteriores: o título é o mês que fechou.
+  // Cobre os 30 dias anteriores à data. No dia 1º isso é o mês que fechou e o título leva o nome do mês;
+  // em qualquer outro dia o título diz a janela real, para não rotular 30 dias quaisquer como um mês.
   const mes = mesAnterior(data);
   const fim = new Date(data); fim.setDate(fim.getDate() - 1);
   const ini = new Date(data); ini.setDate(ini.getDate() - 30);
-  const linhas = [`# Relatório mensal de Instagram — ${nomeMes(mes)}`, '', `Janela: ${dataBR(isoLocal(ini))} a ${dataBR(isoLocal(fim))} (30 dias), comparada aos 30 dias anteriores. Formatos, melhor horário e top 5 consideram os últimos 90 dias.`, ''];
+  const titulo = data.getDate() === 1 ? nomeMes(mes) : `30 dias até ${dataBR(isoLocal(fim))}`;
+  const linhas = [`# Relatório mensal de Instagram — ${titulo}`, '', `Janela: ${dataBR(isoLocal(ini))} a ${dataBR(isoLocal(fim))} (30 dias), comparada aos 30 dias anteriores. Formatos, melhor horário e top 5 consideram os últimos 90 dias.`, ''];
   for (const c of painel.contas) {
     const r = c.kpis.resumo;
     linhas.push(`## @${c.handle} — ${c.nome}`, '');
@@ -54,7 +56,6 @@ export function relatorioMensal(painel, data = new Date()) {
     for (const x of cc.lista) linhas.push(`| @${x.handle} | ${fmtNum(x.seguidores)} | ${fmtDec(x.postsSemana)} | ${fmtPct(x.engajamentoPct)} | ${x.formatoTop?.nome ?? '—'} |`);
     if (cc.semDados?.length) linhas.push('', `Sem dados nesta rodada: ${cc.semDados.map((x) => `@${x.handle}`).join(', ')} (perfil privado, não profissional ou erro da API).`);
     linhas.push('', ...cc.licoes.map((l) => `- ${l}`), '');
-    const proximo = `${mes.getFullYear()}-${String(mes.getMonth() + 2).padStart(2, '0')}`; // mês seguinte ao de geração
     const datasProx = c.tendencias.datas.filter((d) => d.data.startsWith(isoLocal(new Date(data.getFullYear(), data.getMonth(), 1)).slice(0, 7)) || d.data > isoLocal(data));
     linhas.push('### Tendências para as próximas semanas', ...datasProx.slice(0, 4).map((d) => `- ${dataBR(d.data)}: ${d.nome} (${emDiasTexto(d.emDias)})`), ...c.tendencias.temas.slice(0, 3).map((t) => `- ${t.tema} (força ${t.forca === 'media' ? 'média' : t.forca})`), '');
   }

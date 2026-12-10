@@ -9,7 +9,7 @@ on:
     - cron: "41 11 * * 1"      # segunda-feira, 8h41: resumo semanal
     - cron: "37 12 25 * *"     # dia 25, 9h37: planejamento do mês seguinte + artes + agenda
     - cron: "19 12 1 * *"      # dia 1º, 9h19: relatório mensal
-    - cron: "13 10-23 * * *"   # a cada hora, das 7h às 20h em Brasília: publica os posts aprovados que chegaram no horário
+    - cron: "13 * * * *"       # a cada hora, o dia inteiro: publica os posts aprovados que chegaram no horário (a janela é de 90 min)
   workflow_dispatch:
     inputs:
       tarefa:
@@ -29,7 +29,7 @@ permissions:
 
 concurrency:
   # A publicação horária tem fila própria, para não cancelar a coleta ou um relatório pendente.
-  group: radar-social-${{ github.event.schedule == '13 10-23 * * *' && 'publicar' || 'principal' }}
+  group: radar-social-${{ github.event.schedule == '13 * * * *' && 'publicar' || 'principal' }}
   cancel-in-progress: false
 
 jobs:
@@ -60,7 +60,7 @@ jobs:
             "41 11 * * 1") t="relatorio semanal";;
             "37 12 25 * *") t="planejar";;
             "19 12 1 * *") t="relatorio mensal";;
-            "13 10-23 * * *") t="publicar";;
+            "13 * * * *") t="publicar";;
             *) t="coletar";; esac; fi
           echo "tarefa=$t" >> "$GITHUB_OUTPUT"
       - name: Publicar os posts aprovados (só quando há token; senão termina em segundos)

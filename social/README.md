@@ -32,9 +32,11 @@ node social/agente/cli.mjs tudo --simulado
 Depois abra `social/painel/index.html` servido por qualquer servidor estático a partir de `social/`
 (por exemplo `npx http-server social`), ou veja no GitHub Pages depois do push.
 
-Comandos: `coletar`, `planejar [mes ano]`, `agenda`, `publicar`, `relatorio semanal`, `relatorio mensal`, `tudo`.
+Comandos: `coletar`, `planejar [mes ano]`, `agenda`, `publicar`, `relatorio semanal`, `relatorio mensal`, `tudo`
+(em `tudo`, o relatório mensal só sai no dia 1º ou com `--mensal`; fora do dia 1º o arquivo recebe o sufixo `-parcial`).
 Opções: `--simulado` (ignora o token), `--hoje=AAAA-MM-DD` (fixa a data; útil em testes), `--refazer` (regenera um plano que já existe,
-preservando status, arte escolhida, URLs de arte e publicações por id de post). Sem `--refazer`, um plano existente nunca é descartado.
+preservando status, arte escolhida, URLs de arte e publicações por id de post; um post já aprovado, agendado ou publicado cuja data
+saiu do plano novo é mantido). Sem `--refazer`, um plano existente nunca é descartado.
 Testes: `node --test social/agente/test/*.test.mjs` (passam em qualquer fuso da máquina).
 
 O painel mostra o mês em curso e o seguinte (quando já planejado), com um seletor de mês no Cronograma.
@@ -78,7 +80,9 @@ Fluxo de status de cada post: `proposto → aprovado → arte escolhida → agen
 antiga nunca rebaixa um post, e um post publicado não muda). Nada é publicado sem passar por `agendado`, ter uma arte escolhida
 com URL pública em JPEG/PNG (MP4 para Reels; a Meta não aceita SVG), estar dentro da janela de 90 minutos do horário marcado e
 ainda não ter sido publicado. Carrossel usa a arte escolhida mais as outras opções que tiverem URL; o limite da Meta
-(50 publicações por dia) é consultado antes de cada lote.
+(50 publicações por dia) é consultado antes de cada lote. Antes de publicar, o agente procura na conta um post com a mesma
+legenda perto do horário marcado: se a rodada anterior publicou mas não conseguiu gravar o status, ele só registra, sem publicar
+de novo.
 
 No painel, as decisões ficam no navegador até serem enviadas ao agente; o contador do botão mostra só o que ainda diverge do que
 o agente já gravou. O modo escuro é opcional: Claro, Escuro ou Automático (segue o sistema), no rodapé da barra lateral e no
@@ -107,6 +111,9 @@ cada painel continua separado. Para a senha não passar pelo chat nem pelo repos
 node social/agente/cli.mjs senha pessoa@empresa.com.br --hash=<código> --contas=modesto,perimetral --nome="Nome"
 ```
 
+`--contas` é obrigatório para uma pessoa nova (sem ele o comando para e avisa). Se o e-mail for o de uma conta
+(`modesto@radarsocial.app`, por exemplo), o comando troca a senha dessa conta, igual a `senha modesto ...`.
+
 Como `dados/acessos.json` é publicado com o site, o e-mail cadastrado fica visível e um código de senha curta pode ser
 adivinhado: use e-mail da empresa e senha longa (12+ caracteres).
 
@@ -122,7 +129,7 @@ atrás de uma autenticação de hospedagem (por exemplo Cloudflare Access ou um 
 | Segunda, 8h41 | `relatorio semanal` (+ e-mail, se o SMTP estiver configurado) |
 | Dia 25, 9h37 | `planejar`: calendário do mês seguinte com as artes, depois `agenda` |
 | Dia 1º, 9h19 | `relatorio mensal` (+ e-mail) |
-| A cada hora, 7h às 20h | `publicar`: posts aprovados e agendados que chegaram no horário (só faz algo com `META_TOKEN`) |
+| A cada hora, o dia inteiro | `publicar`: posts aprovados e agendados que chegaram no horário (só faz algo com `META_TOKEN`); antes de publicar, confere na Meta se o post já saiu |
 | A cada push de `dados/aprovacoes-*.json` | `tudo`: aplica as decisões da equipe e atualiza a agenda |
 
 O workflow grava a saída no próprio repositório, como o `ncm.yml` faz com a tabela NCM. Também roda à mão em Actions

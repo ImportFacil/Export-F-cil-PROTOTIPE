@@ -97,5 +97,14 @@ export function mesclarPlanoAnterior(novo, anterior) {
     if (a.legenda) p.legenda = a.legenda;
     for (const arte of p.artes) { const ant = a.artes?.find((x) => x.opcao === arte.opcao); if (ant?.url) arte.url = ant.url; }
   }
+  // Um post que a equipe já aprovou, agendou ou que foi publicado nunca desaparece só porque o dia deixou de ser "bom":
+  // entra no plano novo como estava (os "dias bons" mudam conforme os dados chegam).
+  const novos = new Set(novo.posts.map((p) => p.id));
+  const mantidos = anterior.posts.filter((p) => !novos.has(p.id) && FLUXO.indexOf(p.status) > FLUXO.indexOf('proposto'));
+  if (mantidos.length) {
+    novo.posts.push(...mantidos.map((p) => ({ ...p, mantidoDoPlanoAnterior: true })));
+    novo.posts.sort((a, b) => a.data.localeCompare(b.data) || a.publicacao.agendarPara.localeCompare(b.publicacao.agendarPara));
+    novo.totalPosts = novo.posts.length;
+  }
   return novo;
 }
