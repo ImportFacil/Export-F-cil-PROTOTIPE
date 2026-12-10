@@ -84,11 +84,24 @@
           <div class="space-y-4">
             <button type="submit" id="entrar" class="py-3 px-4 w-full inline-flex justify-center items-center gap-x-2 sm:text-sm font-medium rounded-lg bg-primary border border-primary-line text-primary-foreground hover:bg-primary-hover disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden focus:bg-primary-focus">Entrar</button>
             <div class="text-center">
-              <p class="text-xs text-muted-foreground-1">Acesso individual por conta. Para criar ou trocar uma senha, peça ao responsável pelo Radar Social.</p>
+              <p class="text-xs text-muted-foreground-1">Acesso individual por conta ou por pessoa. Para criar ou trocar uma senha, gere o código em <a class="underline underline-offset-4 hover:text-foreground" href="definir-senha.html">definir senha</a> e envie ao responsável pelo Radar Social.</p>
             </div>
           </div>
         </form>
         <!-- Fim do login -->
+
+        <!-- Escolha do painel (quem tem acesso a mais de uma conta) -->
+        <div id="escolher" class="hidden space-y-8">
+          <div class="text-center">
+            <h2 class="font-medium text-xl text-foreground">Qual painel você quer abrir?</h2>
+            <p id="escolher-quem" class="mt-1 text-sm text-muted-foreground-1"></p>
+          </div>
+          <div id="escolher-contas" class="grid grid-cols-2 gap-3"></div>
+          <div class="text-center">
+            <button type="button" id="escolher-voltar" class="texto-13 text-muted-foreground-1 underline underline-offset-4 hover:text-primary-hover focus:outline-hidden focus:text-primary-focus">Entrar com outro e-mail</button>
+          </div>
+        </div>
+        <!-- Fim da escolha do painel -->
       </div>
     </div>
   </div>
@@ -119,9 +132,10 @@ const rotuloTema = () => { $('#tema-rotulo').textContent = modo() ? 'Modo claro'
 $('#tema-escuro').onclick = () => { const dark = !modo(); localStorage.setItem('hs_theme', dark ? 'dark' : 'light'); document.documentElement.classList.toggle('dark', dark); document.documentElement.classList.toggle('light', !dark); rotuloTema(); };
 rotuloTema();
 
-// Sessão já aberta? Vai direto para o painel.
-const sessao = JSON.parse(localStorage.getItem('radar.sessao') || sessionStorage.getItem('radar.sessao') || 'null');
-if (sessao?.conta && !location.search.includes('sair')) location.replace('index.html');
+// Sessão já aberta? Vai direto para o painel. "?trocar" deixa quem tem mais de uma conta escolher outro painel sem digitar a senha de novo.
+const sessao = (() => { try { return JSON.parse(localStorage.getItem('radar.sessao') || sessionStorage.getItem('radar.sessao') || 'null'); } catch { return null; } })();
+const trocar = location.search.includes('trocar') && sessao?.contas?.length > 1;
+if (sessao?.conta && !location.search.includes('sair') && !trocar) location.replace('index.html');
 if (location.search.includes('sair')) { localStorage.removeItem('radar.sessao'); sessionStorage.removeItem('radar.sessao'); }
 
 let acessos = null;
@@ -129,23 +143,47 @@ async function carregar() {
   for (const base of ['..', '.']) { try { const r = await fetch(`${base}/dados/acessos.json`); if (r.ok) { acessos = await r.json(); break; } } catch {} }
   if (!acessos) { mostrarErro('Não encontrei o cadastro de acessos (dados/acessos.json).'); return; }
   const grade = $('#contas');
-  for (const a of acessos.contas) grade.append(Object.assign(document.createElement('button'), { type: 'button', className: 'p-3 flex flex-col items-center gap-y-2 rounded-xl bg-layer border border-layer-line text-layer-foreground shadow-2xs hover:bg-layer-hover focus:outline-hidden',
-    innerHTML: `<img src="${a.logo}" alt="" class="size-12 rounded-xl object-cover"><span class="text-sm font-medium text-center">${a.nome}</span><span class="text-xs text-muted-foreground-1">@${a.handle}</span>`, onclick: () => { $('#email').value = a.email; $('#senha').focus(); } }));
+  for (const a of acessos.contas) grade.append(botaoConta(a, () => { $('#email').value = a.email; $('#senha').focus(); }));
+  if (trocar) escolherPainel({ email: sessao.email, nome: sessao.nome, contas: sessao.contas }, sessao.lembrar ?? !!localStorage.getItem('radar.sessao'));
 }
+const botaoConta = (a, onclick) => Object.assign(document.createElement('button'), { type: 'button', className: 'p-3 flex flex-col items-center gap-y-2 rounded-xl bg-layer border border-layer-line text-layer-foreground shadow-2xs hover:bg-layer-hover focus:outline-hidden',
+  innerHTML: `<img src="${a.logo}" alt="" class="size-12 rounded-xl object-cover"><span class="text-sm font-medium text-center">${a.nome}</span><span class="text-xs text-muted-foreground-1">@${a.handle}</span>`, onclick });
 const mostrarErro = (t) => { const e = $('#erro'); e.textContent = t; e.classList.remove('hidden'); };
 async function hash(texto) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto)); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join(''); }
 
+// Abre a sessão de um painel. "contas" guarda as contas da pessoa, para o botão "Trocar de conta" no painel.
+function entrar({ contaId, email, nome, contas, lembrar }) {
+  const dados = JSON.stringify({ conta: contaId, email, nome, contas, lembrar, em: new Date().toISOString() });
+  localStorage.removeItem('radar.sessao'); sessionStorage.removeItem('radar.sessao');
+  (lembrar ? localStorage : sessionStorage).setItem('radar.sessao', dados);
+  location.replace('index.html');
+}
+
+// Quem tem acesso a mais de uma conta escolhe o painel; cada um continua separado.
+function escolherPainel(usuario, lembrar) {
+  $('#form').classList.add('hidden'); $('#form').previousElementSibling.classList.add('hidden'); $('#contas').parentElement.classList.add('hidden');
+  $('#escolher').classList.remove('hidden');
+  $('#escolher-quem').textContent = `${usuario.nome || usuario.email} tem acesso a estes painéis. Cada um abre só com os próprios dados.`;
+  const grade = $('#escolher-contas'); grade.innerHTML = '';
+  for (const id of usuario.contas) { const a = acessos.contas.find((c) => c.id === id); if (a) grade.append(botaoConta(a, () => entrar({ contaId: a.id, email: usuario.email, nome: usuario.nome, contas: usuario.contas, lembrar }))); }
+  $('#escolher-voltar').onclick = () => { localStorage.removeItem('radar.sessao'); sessionStorage.removeItem('radar.sessao'); location.replace('login.html?sair'); };
+}
+
 $('#form').onsubmit = async (e) => {
   e.preventDefault(); $('#erro').classList.add('hidden');
-  const email = $('#email').value.trim().toLowerCase(), senha = $('#senha').value;
+  const email = $('#email').value.trim().toLowerCase(), senha = $('#senha').value, lembrar = $('#lembrar').checked;
   if (!email || !senha) { mostrarErro('Informe e-mail e senha.'); return; }
   if (!crypto.subtle) { mostrarErro('O login precisa de uma página segura (https).'); return; }
-  const conta = acessos?.contas.find((a) => a.email.toLowerCase() === email);
-  const ok = conta && (await hash(`${email}|${senha}`)) === conta.senhaHash;
-  if (!ok) { mostrarErro('E-mail ou senha incorretos.'); $('#senha').value = ''; $('#senha').focus(); return; }
-  const dados = JSON.stringify({ conta: conta.id, email, nome: conta.nome, em: new Date().toISOString() });
-  ($('#lembrar').checked ? localStorage : sessionStorage).setItem('radar.sessao', dados);
-  location.replace('index.html');
+  const codigo = await hash(`${email}|${senha}`);
+  // 1) acesso da própria conta (um e-mail por conta); 2) acesso de uma pessoa (e-mail próprio, uma ou mais contas)
+  const conta = acessos?.contas.find((a) => a.email.toLowerCase() === email && a.senhaHash === codigo);
+  const usuario = acessos?.usuarios?.find((u) => u.email.toLowerCase() === email && u.senhaHash === codigo);
+  if (!conta && !usuario) { mostrarErro('E-mail ou senha incorretos.'); $('#senha').value = ''; $('#senha').focus(); return; }
+  if (conta) { entrar({ contaId: conta.id, email, nome: conta.nome, lembrar }); return; }
+  const contas = (usuario.contas ?? []).filter((id) => acessos.contas.some((c) => c.id === id));
+  if (!contas.length) { mostrarErro('Este acesso não está ligado a nenhuma conta. Peça ao responsável pelo Radar Social.'); return; }
+  if (contas.length === 1) { entrar({ contaId: contas[0], email, nome: usuario.nome, contas, lembrar }); return; }
+  escolherPainel({ email, nome: usuario.nome, contas }, lembrar);
 };
 carregar();
 </script>

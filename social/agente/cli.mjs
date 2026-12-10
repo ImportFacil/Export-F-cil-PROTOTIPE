@@ -8,7 +8,8 @@
 //   node social/agente/cli.mjs publicar           publica no Instagram os posts aprovados, agendados e no horário (precisa de META_TOKEN e IG_USER_ID_*)
 //   node social/agente/cli.mjs relatorio semanal  escreve relatorios/AAAA-MM-DD-semanal.md
 //   node social/agente/cli.mjs relatorio mensal   escreve relatorios/AAAA-MM-mensal.md (mês que fechou)
-//   node social/agente/cli.mjs senha <conta> <nova>  troca a senha de acesso ao painel da conta (grava o hash no config.json)
+//   node social/agente/cli.mjs senha <conta|e-mail> <nova>  troca ou cria a senha de acesso ao painel (grava só o hash no config.json)
+//   node social/agente/cli.mjs senha <conta|e-mail> --hash=<sha256>  grava um hash gerado em painel/definir-senha.html
 //   node social/agente/cli.mjs tudo               coletar + planejar + agenda + relatórios
 //
 // Opções: --simulado força a fonte simulada; --hoje=AAAA-MM-DD fixa a data (testes); --refazer regenera o plano do mês.
@@ -88,19 +89,52 @@ async function coletar() {
 async function gravarPainel(painel) {
   await gravarJson(join(DADOS, 'painel.json'), painel);
   for (const c of painel.contas) await gravarJson(join(DADOS, `painel-${c.id}.json`), { ...painel, contas: [c] });
-  await gravarJson(join(DADOS, 'acessos.json'), { contas: config.contas.map((c) => ({ id: c.id, nome: c.nome, handle: c.handle, logo: c.logo?.icone ?? null, email: c.acesso?.email ?? '', senhaHash: c.acesso?.senhaHash ?? '' })) });
+  await gravarJson(join(DADOS, 'acessos.json'), {
+    contas: config.contas.map((c) => ({ id: c.id, nome: c.nome, handle: c.handle, logo: c.logo?.icone ?? null, email: c.acesso?.email ?? '', senhaHash: c.acesso?.senhaHash ?? '' })),
+    // Pessoas com acesso próprio (e-mail e senha individuais) a uma ou mais contas; quem tem mais de uma escolhe o painel ao entrar.
+    usuarios: (config.usuarios ?? []).map((u) => ({ nome: u.nome, email: u.email, senhaHash: u.senhaHash, contas: u.contas })),
+  });
 }
 
-async function senha([id, ...resto]) {
-  const nova = resto.join(' ');
-  const conta = config.contas.find((c) => c.id === id);
-  if (!conta || nova.length < 8) { console.error('Uso: cli.mjs senha <modesto|perimetral> <nova senha com 8+ caracteres>'); process.exit(1); }
-  conta.acesso = { ...(conta.acesso ?? {}), email: conta.acesso?.email ?? `${id}@radarsocial.app`, senhaHash: createHash('sha256').update(`${(conta.acesso?.email ?? `${id}@radarsocial.app`).toLowerCase()}|${nova}`).digest('hex'), observacao: `Senha trocada em ${isoLocal(new Date())}` };
-  await writeFile(join(raiz, 'agente', 'config.json'), JSON.stringify({ ...config, contas: config.contas.map(({ filiais, ...c }) => c) }, null, 2) + '\n');
+const hashSenha = (email, senha) => createHash('sha256').update(`${email.toLowerCase()}|${senha}`).digest('hex');
+const gravarConfig = () => writeFile(join(raiz, 'agente', 'config.json'), JSON.stringify({ ...config, contas: config.contas.map(({ filiais, ...c }) => c) }, null, 2) + '\n');
+
+// senha <conta|e-mail> <nova senha>            troca (ou cria, para um e-mail) a senha e grava só o hash
+// senha <conta|e-mail> --hash=<sha256>         grava um hash gerado fora (painel/definir-senha.html), sem a senha passar por aqui
+// Opções para um e-mail novo: --contas=modesto,perimetral  --nome="Nome da pessoa"
+async function senha([alvo, ...resto]) {
+  const nova = resto.filter((r) => !r.startsWith('--')).join(' ');
+  const hashPronto = opcoes.hash ? String(opcoes.hash).toLowerCase() : null;
+  if (!alvo || (!hashPronto && nova.length < 8) || (hashPronto && !/^[0-9a-f]{64}$/.test(hashPronto))) {
+    console.error('Uso: cli.mjs senha <modesto|perimetral|e-mail> <nova senha com 8+ caracteres> | --hash=<sha256 de "e-mail|senha"> [--contas=modesto,perimetral] [--nome="..."]');
+    process.exit(1);
+  }
+  const quando = `Senha trocada em ${isoLocal(new Date())}`;
+  if (alvo.includes('@')) {
+    const email = alvo.toLowerCase();
+    config.usuarios ??= [];
+    let u = config.usuarios.find((x) => x.email.toLowerCase() === email);
+    const contas = opcoes.contas ? String(opcoes.contas).split(',').map((c) => c.trim()).filter(Boolean) : u?.contas ?? config.contas.map((c) => c.id);
+    const invalida = contas.find((c) => !config.contas.some((x) => x.id === c));
+    if (invalida) { console.error(`Conta desconhecida: ${invalida} (use ${config.contas.map((c) => c.id).join(', ')})`); process.exit(1); }
+    if (!u) { u = { nome: opcoes.nome ?? email, email, contas, senhaHash: '' }; config.usuarios.push(u); }
+    Object.assign(u, { nome: opcoes.nome ?? u.nome, contas, senhaHash: hashPronto ?? hashSenha(email, nova), observacao: quando });
+    await gravarConfig();
+    const painel = await lerJson(join(DADOS, 'painel.json'));
+    if (painel) await gravarPainel(painel);
+    console.log(`Acesso de ${u.nome} <${email}> atualizado (contas: ${contas.join(', ')}).`);
+    return;
+  }
+  const conta = config.contas.find((c) => c.id === alvo);
+  if (!conta) { console.error(`Conta desconhecida: ${alvo} (use ${config.contas.map((c) => c.id).join(', ')} ou um e-mail)`); process.exit(1); }
+  const email = conta.acesso?.email ?? `${alvo}@radarsocial.app`;
+  conta.acesso = { ...(conta.acesso ?? {}), email, senhaHash: hashPronto ?? hashSenha(email, nova), observacao: quando };
+  await gravarConfig();
   const painel = await lerJson(join(DADOS, 'painel.json'));
   if (painel) await gravarPainel(painel);
-  console.log(`Senha de @${conta.handle} atualizada (e-mail de acesso: ${conta.acesso.email}).`);
+  console.log(`Senha de @${conta.handle} atualizada (e-mail de acesso: ${email}).`);
 }
+
 
 async function gravarArtes(c, plano) {
   let n = 0;
@@ -198,6 +232,6 @@ switch (comando) {
   case 'senha': await senha(resto); break;
   case 'tudo': { const p = await coletar(); await planejar(p, []); await agenda(); await relatorio(p, 'semanal'); await relatorio(p, 'mensal'); break; }
   default:
-    console.error('Uso: cli.mjs coletar | planejar [mes ano] | agenda | publicar | relatorio semanal|mensal | senha <conta> <nova> | tudo  [--simulado] [--hoje=AAAA-MM-DD] [--refazer]');
+    console.error('Uso: cli.mjs coletar | planejar [mes ano] | agenda | publicar | relatorio semanal|mensal | senha <conta|e-mail> <nova>|--hash=... | tudo  [--simulado] [--hoje=AAAA-MM-DD] [--refazer]');
     process.exit(1);
 }

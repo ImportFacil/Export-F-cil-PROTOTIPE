@@ -183,7 +183,7 @@
       "metas": {
         "seguidoresMes": 200,
         "alcanceMes": 30000,
-        "engajamentoPct": 4.0,
+        "engajamentoPct": 4,
         "postsSemana": 3
       },
       "concorrentes": [
@@ -271,6 +271,7 @@
       }
     }
   ],
+  "usuarios": [],
   "concorrentesObs": "Lista montada por busca na web em 2026-12-10 (perfis públicos do Instagram, foco no Sudeste). Confirmar cada @ no Instagram antes de ativar a coleta real; a Graph API falha em perfis que não sejam profissionais.",
   "artes": {
     "opcoesPorPost": 3,
