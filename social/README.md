@@ -17,10 +17,10 @@ Tudo em rotinas automáticas, com um painel próprio.
 | `agente/analise/` | `kpis.mjs`, `concorrentes.mjs`, `tendencias.mjs`, `planejamento.mjs` (calendário + aprovação) e `artes.mjs` (3 opções de arte por post, com prévia em SVG e briefing) |
 | `agente/integracoes/` | `agenda.mjs` (arquivo `.ics` e sincronização com o Google Agenda) e `instagram-publicar.mjs` (publicação pela Graph API só de posts aprovados e agendados) |
 | `agente/relatorios.mjs` | Resumo semanal (3 vitórias, 3 alertas, 3 ações) e relatório mensal (KPIs × meta, formatos, top 5, concorrência) |
-| `dados/` | Saída do agente: `painel.json`, `planejamento-<conta>-AAAA-MM.json`, `agenda-*.ics` e, vindos do painel, `aprovacoes-<conta>-AAAA-MM.json` |
+| `dados/` | Saída do agente: `painel.json` (tudo), `painel-<conta>.json` (um ambiente por conta), `acessos.json` (e-mail e hash de senha de cada conta), `planejamento-<conta>-AAAA-MM.json`, `agenda-*.ics` e, vindos do painel, `aprovacoes-<conta>-AAAA-MM.json` |
 | `artes/<conta>/AAAA-MM/` | Prévias das artes (`<post>-1.svg`, `-2`, `-3`), uma por opção |
 | `relatorios/` | Relatórios em Markdown, um por data, e `ultimo-semanal.md` / `ultimo-mensal.md` |
-| `painel/` | Painel estático (`index.html` + `assets/`), publicado no GitHub Pages. Visual do template **Finance Tracker** (Preline Pro, Tailwind CSS), barra lateral no modelo offcanvas com acordeão (uma sanfona por conta, seções como subitens) e o mês do **Calendar App** no cronograma |
+| `painel/` | Painel estático (`login.html` + `index.html` + `assets/`), publicado no GitHub Pages. Visual do template **Finance Tracker** (Preline Pro, Tailwind CSS), barra lateral no modelo offcanvas com acordeão (uma sanfona por conta, seções como subitens) e o mês do **Calendar App** no cronograma |
 | `../.github/workflows/social.yml` | As rotinas agendadas |
 
 ## Rodar
@@ -83,6 +83,24 @@ ainda não ter sido publicado. Carrossel usa a arte escolhida mais as outras op�
 No painel, as decisões ficam no navegador até serem enviadas ao agente; o contador do botão mostra só o que ainda diverge do que
 o agente já gravou. O modo escuro é opcional: Claro, Escuro ou Automático (segue o sistema), no rodapé da barra lateral e no
 cabeçalho do celular.
+
+## Acesso: um ambiente por conta
+
+O painel abre em `login.html`. Cada conta tem e-mail e senha próprios (`config.json` → `acesso`); depois de entrar, o painel carrega
+só `dados/painel-<conta>.json` e `relatorios/ultimo-*-<conta>.md`, o menu mostra apenas a própria conta e há o botão **Sair**.
+A senha é conferida no navegador por SHA-256 de `e-mail|senha` contra `dados/acessos.json`; "Lembrar de mim" guarda a sessão no
+aparelho. Para trocar uma senha:
+
+```bash
+node social/agente/cli.mjs senha modesto "nova senha"
+```
+
+E-mails de acesso: `modesto@radarsocial.app` e `perimetral@radarsocial.app` (trocáveis no `config.json`). As senhas iniciais
+foram passadas à equipe em 10/12/2026 e não ficam no repositório.
+
+**Limite importante:** o painel é um site estático. O login separa os ambientes e evita acesso casual, mas os arquivos de dados
+continuam publicados no endereço do site para quem souber a URL. Para proteção de verdade, o próximo passo é colocar o site
+atrás de uma autenticação de hospedagem (por exemplo Cloudflare Access ou um pequeno backend), sem mudar o painel.
 
 ## Rotinas (`social.yml`)
 

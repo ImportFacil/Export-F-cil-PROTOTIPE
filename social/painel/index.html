@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Radar Social — Instagram</title>
-<meta name="claude:search" content="Painel de acompanhamento de duas contas de Instagram gerado por um agente automático, no visual Preline/Tailwind. Mostra KPIs de alcance, seguidores e engajamento, ranking de posts, comparação com concorrentes, radar de tendências, galeria dos posts com mais e menos engajamento no formato de vitrine, cronograma editorial mensal com aprovação, escolha entre 3 artes por post, exportação para o Google Agenda e relatórios semanal e mensal. Barra lateral com as contas e seções, coluna de insights à direita. Também chamado de dashboard de redes sociais.">
+<meta name="claude:search" content="Painel de acompanhamento de contas de Instagram (Modesto Distribuidora e Perimetral Segurança, cada uma com login e ambiente próprios) gerado por um agente automático, no visual Preline/Tailwind. Mostra KPIs de alcance, seguidores e engajamento, ranking de posts, comparação com concorrentes, radar de tendências, galeria dos posts com mais e menos engajamento no formato de vitrine, cronograma editorial mensal com aprovação, escolha entre 3 artes por post, exportação para o Google Agenda e relatórios semanal e mensal. Barra lateral com as contas e seções, coluna de insights à direita. Também chamado de dashboard de redes sociais.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="assets/img/modesto-icone.png">
 <link rel="stylesheet" href="assets/css/main.min.css">
@@ -34,7 +34,7 @@
 <!-- Cabeçalho (só no celular) -->
 <header class="lg:hidden fixed top-0 inset-x-0 z-50 h-14 flex items-center justify-between gap-x-3 bg-navbar border-b border-navbar-line px-4">
   <div class="flex items-center gap-x-3">
-    <span class="inline-flex items-center gap-x-2 font-semibold text-foreground"><img src="assets/img/modesto-icone.png" alt="" class="size-7 rounded-lg">Radar Social</span>
+    <span class="inline-flex items-center gap-x-2 font-semibold text-foreground"><img src="assets/img/modesto-icone.png" alt="" class="marca-topo size-7 rounded-lg">Radar Social</span>
     <button type="button" class="inline-flex justify-center items-center size-10 text-navbar-nav-foreground rounded-lg hover:bg-navbar-nav-hover focus:outline-hidden" aria-controls="hs-sidebar-offcanvas" aria-label="Abrir navegação" data-hs-overlay="#hs-sidebar-offcanvas">
       <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/><path d="m8 9 3 3-3 3"/></svg>
     </button>
@@ -50,7 +50,7 @@
   <div class="relative flex flex-col h-full max-h-full">
     <!-- Cabeçalho -->
     <header class="p-4 flex justify-between items-center gap-x-2">
-      <a class="flex-none inline-flex items-center gap-x-2 font-semibold text-xl text-layer-foreground focus:outline-hidden focus:opacity-80" href="#visao" aria-label="Radar Social"><img src="assets/img/modesto-icone.png" alt="" class="size-8 rounded-lg">Radar Social</a>
+      <a class="flex-none inline-flex items-center gap-x-2 font-semibold text-xl text-layer-foreground focus:outline-hidden focus:opacity-80" href="#visao" aria-label="Radar Social"><img src="assets/img/modesto-icone.png" alt="" class="marca-topo size-8 rounded-lg">Radar Social</a>
       <div class="lg:hidden -me-2">
         <button type="button" class="flex justify-center items-center gap-x-3 size-6 bg-layer border border-layer-line text-sm text-muted-foreground-2 hover:bg-layer-hover rounded-full focus:outline-hidden focus:bg-layer-focus" data-hs-overlay="#hs-sidebar-offcanvas">
           <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
@@ -66,6 +66,7 @@
     </nav>
     <!-- Rodapé: fonte dos dados e aparência -->
     <div class="p-4 border-t border-sidebar-divider">
+      <div id="usuario" class="mb-3 flex items-center justify-between gap-x-2 text-xs text-muted-foreground-1"><span id="usuario-nome" class="min-w-0 truncate"></span><button type="button" id="sair" class="shrink-0 py-1 px-2 inline-flex items-center gap-x-1 font-medium rounded-lg bg-surface border border-surface-line text-foreground hover:bg-layer">Sair</button></div>
       <div id="fonte" class="text-xs text-muted-foreground-1">carregando…</div>
       <p class="mt-3 text-xs text-muted-foreground-1">Aparência</p>
       <div id="tema" class="mt-1 p-0.5 grid grid-cols-3 gap-0.5 bg-surface border border-surface-line rounded-lg" role="group" aria-label="Modo de cores">
@@ -143,7 +144,11 @@ const SECOES = [
   { id: 'cronograma', nome: 'Cronograma', icone: ICO('<rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>') },
   { id: 'relatorios', nome: 'Relatórios', icone: ICO('<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>') },
 ];
-let painel = null, contaId = ls.get('radar.conta', null), baseDados = '..';
+// Sessão: cada conta entra pelo login.html e só vê o próprio ambiente.
+const SESSAO = (() => { try { return JSON.parse(localStorage.getItem('radar.sessao') || sessionStorage.getItem('radar.sessao') || 'null'); } catch { return null; } })();
+if (!SESSAO?.conta) location.replace('login.html');
+const sair = () => { localStorage.removeItem('radar.sessao'); sessionStorage.removeItem('radar.sessao'); location.replace('login.html?sair'); };
+let painel = null, contaId = SESSAO?.conta ?? null, baseDados = '..';
 const ESTADO = { postAberto: null, graficos: [] };
 const secao = () => (location.hash || '#visao').slice(1).split('/')[0];
 const conta = () => painel.contas.find((c) => c.id === contaId) ?? painel.contas[0];
@@ -175,13 +180,17 @@ function corDaConta(cor) {
 function fecharMenuNoCelular() { if (!matchMedia('(min-width: 1024px)').matches) window.HSOverlay?.close?.($('#hs-sidebar-offcanvas')); }
 
 async function carregar() {
-  for (const base of ['..', '.']) { try { const r = await fetch(`${base}/dados/painel.json`); if (r.ok) { painel = await r.json(); baseDados = base; break; } } catch {} }
+  if (!SESSAO?.conta) return;
+  for (const base of ['..', '.']) { try { const r = await fetch(`${base}/dados/painel-${SESSAO.conta}.json`); if (r.ok) { painel = await r.json(); baseDados = base; break; } } catch {} }
+  if (!painel) for (const base of ['..', '.']) { try { const r = await fetch(`${base}/dados/painel.json`); if (r.ok) { painel = await r.json(); painel.contas = painel.contas.filter((c) => c.id === SESSAO.conta); baseDados = base; break; } } catch {} }
+  if (painel && !painel.contas.length) { sair(); return; }
   if (!painel) { $('#main').replaceChildren(vazio('Os dados ainda não chegaram', 'O agente ainda não gerou o painel. Ele roda todos os dias às 7h23; se acabou de ser instalado, peça ao técnico para rodar a coleta.', 'node social/agente/cli.mjs coletar')); return; }
   const simulado = painel.fonte === 'simulado';
   const fonte = $('#fonte'); fonte.replaceChildren(
     h('span', { class: `inline-flex items-center gap-x-1.5 py-1 px-2 rounded-full text-xs font-medium ${simulado ? 'bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-400' : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-400'}` }, `● ${simulado ? 'dados simulados' : painel.fonte === 'misto' ? 'parte oficial' : 'dados oficiais'}`),
     h('div', { class: 'mt-2' }, `Atualizado em ${new Date(painel.geradoEm).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}`),
     painel.emailRelatorios ? h('div', { class: 'mt-1', title: `Relatórios enviados para ${painel.emailRelatorios}` }, 'Relatórios por e-mail ✓') : null);
+  $('#usuario-nome').textContent = SESSAO.email ?? SESSAO.nome ?? ''; $('#usuario-nome').title = `Sessão de ${SESSAO.nome ?? ''} aberta em ${new Date(SESSAO.em).toLocaleString('pt-BR')}`; $('#sair').onclick = sair;
   const nav = $('#nav-contas');
   const SETA = (cls, d) => h('span', { class: `${cls} ms-auto size-4`, html: `<svg class="size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>` });
   for (const c of painel.contas) {
@@ -200,7 +209,7 @@ function render() {
   if (!painel) return;
   const c = conta();
   corDaConta(c.cor);
-  if (c.logo?.icone) $('link[rel="icon"]').href = c.logo.icone;
+  if (c.logo?.icone) { $('link[rel="icon"]').href = c.logo.icone; for (const img of document.querySelectorAll('img.marca-topo')) img.src = c.logo.icone; }
   for (const g of ESTADO.graficos) { try { g.destroy(); } catch {} } ESTADO.graficos = [];
   for (const a of document.querySelectorAll('#nav-contas a[data-secao]')) { const ativo = a.dataset.conta === c.id && a.dataset.secao === secao(); a.classList.toggle('bg-sidebar-nav-active', ativo); a.classList.toggle('font-medium', ativo); if (ativo) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
   for (const li of $('#nav-contas').children) li.querySelector('.hs-accordion-toggle')?.classList.toggle('bg-sidebar-nav-active', li.id === `conta-${c.id}`);
@@ -533,15 +542,14 @@ function cronograma(main, c) {
 // ---------- Relatórios ----------
 const relCache = {};
 async function relatorios(main, c) {
-  const tipo = ls.get('radar.relatorio', 'semanal'), completo = ls.get('radar.relatorioCompleto', false);
+  const tipo = ls.get('radar.relatorio', 'semanal');
   main.append(h('div', { class: 'flex flex-wrap items-center justify-between gap-3' },
-    h('nav', { class: 'p-0.5 inline-flex items-center gap-x-0.5 bg-surface border border-surface-line rounded-lg' }, ['semanal', 'mensal'].map((t) => h('button', { type: 'button', 'aria-pressed': t === tipo, class: `py-1.5 px-2.5 text-xs font-medium rounded-md ${t === tipo ? 'bg-layer text-foreground shadow-2xs' : 'text-muted-foreground-1 hover:text-foreground'}`, onclick: () => { ls.set('radar.relatorio', t); render(); } }, t === 'semanal' ? 'Resumo semanal' : 'Relatório mensal'))),
-    h('label', { class: 'inline-flex items-center gap-x-2 text-xs text-muted-foreground-1' }, h('input', { type: 'checkbox', checked: completo, class: 'size-3.5', onchange: (e) => { ls.set('radar.relatorioCompleto', e.target.checked); render(); } }), 'Mostrar as duas contas')));
+    h('nav', { class: 'p-0.5 inline-flex items-center gap-x-0.5 bg-surface border border-surface-line rounded-lg' }, ['semanal', 'mensal'].map((t) => h('button', { type: 'button', 'aria-pressed': t === tipo, class: `py-1.5 px-2.5 text-xs font-medium rounded-md ${t === tipo ? 'bg-layer text-foreground shadow-2xs' : 'text-muted-foreground-1 hover:text-foreground'}`, onclick: () => { ls.set('radar.relatorio', t); render(); } }, t === 'semanal' ? 'Resumo semanal' : 'Relatório mensal')))));
   const corpo = h('div', { class: 'md p-5 sm:p-6 bg-layer border border-layer-line rounded-xl text-foreground' }, 'Carregando…');
   main.append(corpo);
-  if (!relCache[tipo]) for (const base of ['../relatorios/', 'relatorios/']) { try { const r = await fetch(`${base}ultimo-${tipo}.md`); if (r.ok) { relCache[tipo] = await r.text(); break; } } catch {} }
+  if (!relCache[tipo]) for (const nome of [`ultimo-${tipo}-${c.id}.md`, `ultimo-${tipo}.md`]) { for (const base of ['../relatorios/', 'relatorios/']) { try { const r = await fetch(`${base}${nome}`); if (r.ok) { relCache[tipo] = await r.text(); break; } } catch {} } if (relCache[tipo]) break; }
   if (!relCache[tipo]) { corpo.replaceWith(vazio('Relatório ainda não gerado', tipo === 'semanal' ? 'O resumo semanal sai toda segunda-feira às 8h41.' : 'O relatório mensal sai no dia 1º às 9h19.', `node social/agente/cli.mjs relatorio ${tipo}`)); return; }
-  corpo.innerHTML = markdown(completo ? relCache[tipo] : apenasConta(relCache[tipo], c.handle));
+  corpo.innerHTML = markdown(apenasConta(relCache[tipo], c.handle));
 }
 // Mantém o cabeçalho do relatório e só a seção "## @handle" da conta ativa.
 function apenasConta(md, handle) {
