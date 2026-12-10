@@ -17,5 +17,15 @@
    "senhaHash": "6eb121a9fc6e8795d1fe62aceeebc39765e583e8d3d3998e75c2585b679aae96"
   }
  ],
- "usuarios": []
+ "usuarios": [
+  {
+   "nome": "De Martin",
+   "email": "novosnegocios@distribuidoramodesto.com.br",
+   "senhaHash": "",
+   "contas": [
+    "modesto",
+    "perimetral"
+   ]
+  }
+ ]
 }
