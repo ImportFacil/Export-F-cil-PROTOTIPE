@@ -5,14 +5,14 @@
  "baseadoEm": {
   "melhorFormato": "reels",
   "diasEscolhidos": [
+   "ter",
    "qui",
-   "seg",
-   "sex",
-   "sab"
+   "sab",
+   "sex"
   ],
   "horas": [
-   20,
-   9
+   13,
+   18
   ],
   "criterio": "formato por taxa de engajamento; dias e horários por alcance médio (90 dias)"
  },
@@ -22,7 +22,7 @@
    "id": "modesto-2027-01-01",
    "data": "2027-01-01",
    "diaSemana": "sex",
-   "hora": 20,
+   "hora": 13,
    "formato": "reels",
    "nomeFormato": "Reels",
    "pilar": "Data comemorativa",
@@ -34,7 +34,7 @@
     "#instalador",
     "#distribuidora",
     "#controledeacesso",
-    "#distribuidoramodesto"
+    "#modestodistribuidora"
    ],
    "status": "proposto",
    "aprovacao": {
@@ -45,7 +45,7 @@
    },
    "arteEscolhida": null,
    "publicacao": {
-    "agendarPara": "2027-01-01T20:00:00-03:00",
+    "agendarPara": "2027-01-01T13:00:00-03:00",
     "publicadoEm": null,
     "idMidia": null,
     "permalink": null
@@ -65,16 +65,16 @@
      "destaque": "Entrega rápida",
      "cta": "Peça na filial mais próxima",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1920",
      "formato": "reels",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-01-1.svg",
-     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Ano Novo\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Ano Novo\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
      "url": null
     },
     {
@@ -87,16 +87,16 @@
      "destaque": "Treinamento grátis",
      "cta": "Chame no WhatsApp",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1920",
      "formato": "reels",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-01-2.svg",
-     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Ano Novo\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Ano Novo\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
      "url": null
     },
     {
@@ -109,16 +109,16 @@
      "destaque": "18 filiais",
      "cta": "Garanta o seu kit",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1920",
      "formato": "reels",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-01-3.svg",
-     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Ano Novo\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Ano Novo\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
      "url": null
     }
    ]
@@ -127,7 +127,7 @@
    "id": "modesto-2027-01-02",
    "data": "2027-01-02",
    "diaSemana": "sab",
-   "hora": 9,
+   "hora": 18,
    "formato": "reels",
    "nomeFormato": "Reels",
    "pilar": "Dica técnica para o instalador",
@@ -139,7 +139,7 @@
     "#instalador",
     "#distribuidora",
     "#controledeacesso",
-    "#distribuidoramodesto"
+    "#modestodistribuidora"
    ],
    "status": "proposto",
    "aprovacao": {
@@ -150,7 +150,7 @@
    },
    "arteEscolhida": null,
    "publicacao": {
-    "agendarPara": "2027-01-02T09:00:00-03:00",
+    "agendarPara": "2027-01-02T18:00:00-03:00",
     "publicadoEm": null,
     "idMidia": null,
     "permalink": null
@@ -170,16 +170,16 @@
      "destaque": "Treinamento grátis",
      "cta": "Chame no WhatsApp",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1920",
      "formato": "reels",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-02-1.svg",
-     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Dica técnica para o instalador\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Dica técnica para o instalador\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
      "url": null
     },
     {
@@ -192,16 +192,16 @@
      "destaque": "18 filiais",
      "cta": "Garanta o seu kit",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1920",
      "formato": "reels",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-02-2.svg",
-     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Dica técnica para o instalador\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Dica técnica para o instalador\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
      "url": null
     },
     {
@@ -214,25 +214,25 @@
      "destaque": "+30 anos",
      "cta": "Inscreva-se no treinamento",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1920",
      "formato": "reels",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-02-3.svg",
-     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Dica técnica para o instalador\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Dica técnica para o instalador\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
      "url": null
     }
    ]
   },
   {
-   "id": "modesto-2027-01-04",
-   "data": "2027-01-04",
-   "diaSemana": "seg",
-   "hora": 20,
+   "id": "modesto-2027-01-05",
+   "data": "2027-01-05",
+   "diaSemana": "ter",
+   "hora": 13,
    "formato": "reels",
    "nomeFormato": "Reels",
    "pilar": "Tendência",
@@ -244,7 +244,7 @@
     "#instalador",
     "#distribuidora",
     "#controledeacesso",
-    "#distribuidoramodesto"
+    "#modestodistribuidora"
    ],
    "status": "proposto",
    "aprovacao": {
@@ -255,13 +255,13 @@
    },
    "arteEscolhida": null,
    "publicacao": {
-    "agendarPara": "2027-01-04T20:00:00-03:00",
+    "agendarPara": "2027-01-05T13:00:00-03:00",
     "publicadoEm": null,
     "idMidia": null,
     "permalink": null
    },
    "agenda": {
-    "uid": "modesto-2027-01-04@radar-social",
+    "uid": "modesto-2027-01-05@radar-social",
     "eventoId": null
    },
    "artes": [
@@ -272,19 +272,19 @@
      "descricao": "Bloco de cor da marca, título grande no topo e o produto (ou a instalação) ocupando o centro.",
      "titulo": "Unboxing e lançamento de fornecedor",
      "subtitulo": "Tendência · Modesto Distribuidora",
-     "destaque": "+30 anos",
-     "cta": "Inscreva-se no treinamento",
+     "destaque": "+10 marcas",
+     "cta": "Peça na filial mais próxima",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1920",
      "formato": "reels",
-     "arquivo": "artes/modesto/2027-01/modesto-2027-01-04-1.svg",
-     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Unboxing e lançamento de fornecedor\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "arquivo": "artes/modesto/2027-01/modesto-2027-01-05-1.svg",
+     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Unboxing e lançamento de fornecedor\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
      "url": null
     },
     {
@@ -294,19 +294,19 @@
      "descricao": "Fundo escuro, um dado em destaque (ex.: 18 filiais, 24h) e o tema como apoio.",
      "titulo": "Unboxing e lançamento de fornecedor",
      "subtitulo": "Tendência · Modesto Distribuidora",
-     "destaque": "+10 marcas",
-     "cta": "Peça na filial mais próxima",
+     "destaque": "MG · RJ · SP",
+     "cta": "Chame no WhatsApp",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1920",
      "formato": "reels",
-     "arquivo": "artes/modesto/2027-01/modesto-2027-01-04-2.svg",
-     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Unboxing e lançamento de fornecedor\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "arquivo": "artes/modesto/2027-01/modesto-2027-01-05-2.svg",
+     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Unboxing e lançamento de fornecedor\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
      "url": null
     },
     {
@@ -316,19 +316,19 @@
      "descricao": "Foto da equipe, da filial ou da obra em tela cheia, com faixa de texto na base.",
      "titulo": "Unboxing e lançamento de fornecedor",
      "subtitulo": "Tendência · Modesto Distribuidora",
-     "destaque": "MG · RJ · SP",
-     "cta": "Chame no WhatsApp",
+     "destaque": "Entrega rápida",
+     "cta": "Garanta o seu kit",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1920",
      "formato": "reels",
-     "arquivo": "artes/modesto/2027-01/modesto-2027-01-04-3.svg",
-     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Unboxing e lançamento de fornecedor\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "arquivo": "artes/modesto/2027-01/modesto-2027-01-05-3.svg",
+     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Unboxing e lançamento de fornecedor\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
      "url": null
     }
    ]
@@ -337,7 +337,7 @@
    "id": "modesto-2027-01-07",
    "data": "2027-01-07",
    "diaSemana": "qui",
-   "hora": 9,
+   "hora": 18,
    "formato": "carrossel",
    "nomeFormato": "Carrossel",
    "pilar": "Treinamento e certificação",
@@ -349,7 +349,7 @@
     "#instalador",
     "#distribuidora",
     "#controledeacesso",
-    "#distribuidoramodesto"
+    "#modestodistribuidora"
    ],
    "status": "proposto",
    "aprovacao": {
@@ -360,7 +360,7 @@
    },
    "arteEscolhida": null,
    "publicacao": {
-    "agendarPara": "2027-01-07T09:00:00-03:00",
+    "agendarPara": "2027-01-07T18:00:00-03:00",
     "publicadoEm": null,
     "idMidia": null,
     "permalink": null
@@ -380,16 +380,16 @@
      "destaque": "Entrega rápida",
      "cta": "Garanta o seu kit",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1350",
      "formato": "carrossel",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-07-1.svg",
-     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Treinamento e certificação\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Treinamento e certificação\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
      "url": null
     },
     {
@@ -402,16 +402,16 @@
      "destaque": "Treinamento grátis",
      "cta": "Inscreva-se no treinamento",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1350",
      "formato": "carrossel",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-07-2.svg",
-     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Treinamento e certificação\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Treinamento e certificação\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
      "url": null
     },
     {
@@ -424,16 +424,16 @@
      "destaque": "18 filiais",
      "cta": "Peça na filial mais próxima",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1350",
      "formato": "carrossel",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-07-3.svg",
-     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Treinamento e certificação\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Treinamento e certificação\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
      "url": null
     }
    ]
@@ -442,7 +442,7 @@
    "id": "modesto-2027-01-08",
    "data": "2027-01-08",
    "diaSemana": "sex",
-   "hora": 20,
+   "hora": 13,
    "formato": "carrossel",
    "nomeFormato": "Carrossel",
    "pilar": "Oferta e kit para revenda",
@@ -454,7 +454,7 @@
     "#instalador",
     "#distribuidora",
     "#controledeacesso",
-    "#distribuidoramodesto"
+    "#modestodistribuidora"
    ],
    "status": "proposto",
    "aprovacao": {
@@ -465,7 +465,7 @@
    },
    "arteEscolhida": null,
    "publicacao": {
-    "agendarPara": "2027-01-08T20:00:00-03:00",
+    "agendarPara": "2027-01-08T13:00:00-03:00",
     "publicadoEm": null,
     "idMidia": null,
     "permalink": null
@@ -485,16 +485,16 @@
      "destaque": "Treinamento grátis",
      "cta": "Inscreva-se no treinamento",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1350",
      "formato": "carrossel",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-08-1.svg",
-     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Oferta e kit para revenda\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Oferta e kit para revenda\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
      "url": null
     },
     {
@@ -507,16 +507,16 @@
      "destaque": "18 filiais",
      "cta": "Peça na filial mais próxima",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1350",
      "formato": "carrossel",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-08-2.svg",
-     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Oferta e kit para revenda\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Oferta e kit para revenda\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
      "url": null
     },
     {
@@ -529,16 +529,16 @@
      "destaque": "+30 anos",
      "cta": "Chame no WhatsApp",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1350",
      "formato": "carrossel",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-08-3.svg",
-     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Oferta e kit para revenda\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Oferta e kit para revenda\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
      "url": null
     }
    ]
@@ -547,7 +547,7 @@
    "id": "modesto-2027-01-09",
    "data": "2027-01-09",
    "diaSemana": "sab",
-   "hora": 9,
+   "hora": 18,
    "formato": "carrossel",
    "nomeFormato": "Carrossel",
    "pilar": "Tendência",
@@ -559,7 +559,7 @@
     "#instalador",
     "#distribuidora",
     "#controledeacesso",
-    "#distribuidoramodesto"
+    "#modestodistribuidora"
    ],
    "status": "proposto",
    "aprovacao": {
@@ -570,7 +570,7 @@
    },
    "arteEscolhida": null,
    "publicacao": {
-    "agendarPara": "2027-01-09T09:00:00-03:00",
+    "agendarPara": "2027-01-09T18:00:00-03:00",
     "publicadoEm": null,
     "idMidia": null,
     "permalink": null
@@ -590,16 +590,16 @@
      "destaque": "18 filiais",
      "cta": "Peça na filial mais próxima",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1350",
      "formato": "carrossel",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-09-1.svg",
-     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Erros comuns na instalação\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Erros comuns na instalação\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
      "url": null
     },
     {
@@ -612,16 +612,16 @@
      "destaque": "+30 anos",
      "cta": "Chame no WhatsApp",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1350",
      "formato": "carrossel",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-09-2.svg",
-     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Erros comuns na instalação\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Erros comuns na instalação\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
      "url": null
     },
     {
@@ -634,25 +634,25 @@
      "destaque": "+10 marcas",
      "cta": "Garanta o seu kit",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1350",
      "formato": "carrossel",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-09-3.svg",
-     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Erros comuns na instalação\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Erros comuns na instalação\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
      "url": null
     }
    ]
   },
   {
-   "id": "modesto-2027-01-11",
-   "data": "2027-01-11",
-   "diaSemana": "seg",
-   "hora": 20,
+   "id": "modesto-2027-01-12",
+   "data": "2027-01-12",
+   "diaSemana": "ter",
+   "hora": 13,
    "formato": "reels",
    "nomeFormato": "Reels",
    "pilar": "Produto e lançamento de fornecedor",
@@ -664,7 +664,7 @@
     "#instalador",
     "#distribuidora",
     "#controledeacesso",
-    "#distribuidoramodesto"
+    "#modestodistribuidora"
    ],
    "status": "proposto",
    "aprovacao": {
@@ -675,13 +675,13 @@
    },
    "arteEscolhida": null,
    "publicacao": {
-    "agendarPara": "2027-01-11T20:00:00-03:00",
+    "agendarPara": "2027-01-12T13:00:00-03:00",
     "publicadoEm": null,
     "idMidia": null,
     "permalink": null
    },
    "agenda": {
-    "uid": "modesto-2027-01-11@radar-social",
+    "uid": "modesto-2027-01-12@radar-social",
     "eventoId": null
    },
    "artes": [
@@ -692,19 +692,19 @@
      "descricao": "Bloco de cor da marca, título grande no topo e o produto (ou a instalação) ocupando o centro.",
      "titulo": "Produto e lançamento de fornecedor",
      "subtitulo": "Produto e lançamento de fornecedor · Modesto Distribuidora",
-     "destaque": "Treinamento grátis",
-     "cta": "Inscreva-se no treinamento",
+     "destaque": "18 filiais",
+     "cta": "Peça na filial mais próxima",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1920",
      "formato": "reels",
-     "arquivo": "artes/modesto/2027-01/modesto-2027-01-11-1.svg",
-     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Produto e lançamento de fornecedor\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "arquivo": "artes/modesto/2027-01/modesto-2027-01-12-1.svg",
+     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Produto e lançamento de fornecedor\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
      "url": null
     },
     {
@@ -714,19 +714,19 @@
      "descricao": "Fundo escuro, um dado em destaque (ex.: 18 filiais, 24h) e o tema como apoio.",
      "titulo": "Produto e lançamento de fornecedor",
      "subtitulo": "Produto e lançamento de fornecedor · Modesto Distribuidora",
-     "destaque": "18 filiais",
-     "cta": "Peça na filial mais próxima",
+     "destaque": "+30 anos",
+     "cta": "Chame no WhatsApp",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1920",
      "formato": "reels",
-     "arquivo": "artes/modesto/2027-01/modesto-2027-01-11-2.svg",
-     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Produto e lançamento de fornecedor\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "arquivo": "artes/modesto/2027-01/modesto-2027-01-12-2.svg",
+     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Produto e lançamento de fornecedor\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
      "url": null
     },
     {
@@ -736,19 +736,19 @@
      "descricao": "Foto da equipe, da filial ou da obra em tela cheia, com faixa de texto na base.",
      "titulo": "Produto e lançamento de fornecedor",
      "subtitulo": "Produto e lançamento de fornecedor · Modesto Distribuidora",
-     "destaque": "+30 anos",
-     "cta": "Chame no WhatsApp",
+     "destaque": "+10 marcas",
+     "cta": "Garanta o seu kit",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1920",
      "formato": "reels",
-     "arquivo": "artes/modesto/2027-01/modesto-2027-01-11-3.svg",
-     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Produto e lançamento de fornecedor\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "arquivo": "artes/modesto/2027-01/modesto-2027-01-12-3.svg",
+     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Produto e lançamento de fornecedor\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
      "url": null
     }
    ]
@@ -757,7 +757,7 @@
    "id": "modesto-2027-01-14",
    "data": "2027-01-14",
    "diaSemana": "qui",
-   "hora": 9,
+   "hora": 18,
    "formato": "reels",
    "nomeFormato": "Reels",
    "pilar": "Dica técnica para o instalador",
@@ -769,7 +769,7 @@
     "#instalador",
     "#distribuidora",
     "#controledeacesso",
-    "#distribuidoramodesto"
+    "#modestodistribuidora"
    ],
    "status": "proposto",
    "aprovacao": {
@@ -780,7 +780,7 @@
    },
    "arteEscolhida": null,
    "publicacao": {
-    "agendarPara": "2027-01-14T09:00:00-03:00",
+    "agendarPara": "2027-01-14T18:00:00-03:00",
     "publicadoEm": null,
     "idMidia": null,
     "permalink": null
@@ -800,16 +800,16 @@
      "destaque": "+10 marcas",
      "cta": "Garanta o seu kit",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1920",
      "formato": "reels",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-14-1.svg",
-     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Dica técnica para o instalador\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Dica técnica para o instalador\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
      "url": null
     },
     {
@@ -822,16 +822,16 @@
      "destaque": "MG · RJ · SP",
      "cta": "Inscreva-se no treinamento",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1920",
      "formato": "reels",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-14-2.svg",
-     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Dica técnica para o instalador\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Dica técnica para o instalador\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
      "url": null
     },
     {
@@ -844,16 +844,16 @@
      "destaque": "Entrega rápida",
      "cta": "Peça na filial mais próxima",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1920",
      "formato": "reels",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-14-3.svg",
-     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Dica técnica para o instalador\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Dica técnica para o instalador\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
      "url": null
     }
    ]
@@ -862,7 +862,7 @@
    "id": "modesto-2027-01-15",
    "data": "2027-01-15",
    "diaSemana": "sex",
-   "hora": 20,
+   "hora": 13,
    "formato": "reels",
    "nomeFormato": "Reels",
    "pilar": "Tendência",
@@ -874,7 +874,7 @@
     "#instalador",
     "#distribuidora",
     "#controledeacesso",
-    "#distribuidoramodesto"
+    "#modestodistribuidora"
    ],
    "status": "proposto",
    "aprovacao": {
@@ -885,7 +885,7 @@
    },
    "arteEscolhida": null,
    "publicacao": {
-    "agendarPara": "2027-01-15T20:00:00-03:00",
+    "agendarPara": "2027-01-15T13:00:00-03:00",
     "publicadoEm": null,
     "idMidia": null,
     "permalink": null
@@ -905,16 +905,16 @@
      "destaque": "MG · RJ · SP",
      "cta": "Inscreva-se no treinamento",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1920",
      "formato": "reels",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-15-1.svg",
-     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Unboxing e lançamento de fornecedor\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Unboxing e lançamento de fornecedor\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
      "url": null
     },
     {
@@ -927,16 +927,16 @@
      "destaque": "Entrega rápida",
      "cta": "Peça na filial mais próxima",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1920",
      "formato": "reels",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-15-2.svg",
-     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Unboxing e lançamento de fornecedor\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Unboxing e lançamento de fornecedor\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
      "url": null
     },
     {
@@ -949,16 +949,16 @@
      "destaque": "Treinamento grátis",
      "cta": "Chame no WhatsApp",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1920",
      "formato": "reels",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-15-3.svg",
-     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Unboxing e lançamento de fornecedor\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Unboxing e lançamento de fornecedor\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
      "url": null
     }
    ]
@@ -967,7 +967,7 @@
    "id": "modesto-2027-01-16",
    "data": "2027-01-16",
    "diaSemana": "sab",
-   "hora": 9,
+   "hora": 18,
    "formato": "carrossel",
    "nomeFormato": "Carrossel",
    "pilar": "Treinamento e certificação",
@@ -979,7 +979,7 @@
     "#instalador",
     "#distribuidora",
     "#controledeacesso",
-    "#distribuidoramodesto"
+    "#modestodistribuidora"
    ],
    "status": "proposto",
    "aprovacao": {
@@ -990,7 +990,7 @@
    },
    "arteEscolhida": null,
    "publicacao": {
-    "agendarPara": "2027-01-16T09:00:00-03:00",
+    "agendarPara": "2027-01-16T18:00:00-03:00",
     "publicadoEm": null,
     "idMidia": null,
     "permalink": null
@@ -1010,16 +1010,16 @@
      "destaque": "Entrega rápida",
      "cta": "Peça na filial mais próxima",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1350",
      "formato": "carrossel",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-16-1.svg",
-     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Treinamento e certificação\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Treinamento e certificação\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
      "url": null
     },
     {
@@ -1032,16 +1032,16 @@
      "destaque": "Treinamento grátis",
      "cta": "Chame no WhatsApp",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1350",
      "formato": "carrossel",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-16-2.svg",
-     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Treinamento e certificação\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Treinamento e certificação\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
      "url": null
     },
     {
@@ -1054,25 +1054,25 @@
      "destaque": "18 filiais",
      "cta": "Garanta o seu kit",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1350",
      "formato": "carrossel",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-16-3.svg",
-     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Treinamento e certificação\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Treinamento e certificação\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
      "url": null
     }
    ]
   },
   {
-   "id": "modesto-2027-01-18",
-   "data": "2027-01-18",
-   "diaSemana": "seg",
-   "hora": 20,
+   "id": "modesto-2027-01-19",
+   "data": "2027-01-19",
+   "diaSemana": "ter",
+   "hora": 13,
    "formato": "carrossel",
    "nomeFormato": "Carrossel",
    "pilar": "Oferta e kit para revenda",
@@ -1084,7 +1084,7 @@
     "#instalador",
     "#distribuidora",
     "#controledeacesso",
-    "#distribuidoramodesto"
+    "#modestodistribuidora"
    ],
    "status": "proposto",
    "aprovacao": {
@@ -1095,13 +1095,13 @@
    },
    "arteEscolhida": null,
    "publicacao": {
-    "agendarPara": "2027-01-18T20:00:00-03:00",
+    "agendarPara": "2027-01-19T13:00:00-03:00",
     "publicadoEm": null,
     "idMidia": null,
     "permalink": null
    },
    "agenda": {
-    "uid": "modesto-2027-01-18@radar-social",
+    "uid": "modesto-2027-01-19@radar-social",
     "eventoId": null
    },
    "artes": [
@@ -1112,19 +1112,19 @@
      "descricao": "Bloco de cor da marca, título grande no topo e o produto (ou a instalação) ocupando o centro.",
      "titulo": "Oferta e kit para revenda",
      "subtitulo": "Oferta e kit para revenda · Modesto Distribuidora",
-     "destaque": "18 filiais",
-     "cta": "Garanta o seu kit",
+     "destaque": "+30 anos",
+     "cta": "Inscreva-se no treinamento",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1350",
      "formato": "carrossel",
-     "arquivo": "artes/modesto/2027-01/modesto-2027-01-18-1.svg",
-     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Oferta e kit para revenda\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "arquivo": "artes/modesto/2027-01/modesto-2027-01-19-1.svg",
+     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Oferta e kit para revenda\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
      "url": null
     },
     {
@@ -1134,19 +1134,19 @@
      "descricao": "Fundo escuro, um dado em destaque (ex.: 18 filiais, 24h) e o tema como apoio.",
      "titulo": "Oferta e kit para revenda",
      "subtitulo": "Oferta e kit para revenda · Modesto Distribuidora",
-     "destaque": "+30 anos",
-     "cta": "Inscreva-se no treinamento",
+     "destaque": "+10 marcas",
+     "cta": "Peça na filial mais próxima",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1350",
      "formato": "carrossel",
-     "arquivo": "artes/modesto/2027-01/modesto-2027-01-18-2.svg",
-     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Oferta e kit para revenda\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "arquivo": "artes/modesto/2027-01/modesto-2027-01-19-2.svg",
+     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Oferta e kit para revenda\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
      "url": null
     },
     {
@@ -1156,19 +1156,19 @@
      "descricao": "Foto da equipe, da filial ou da obra em tela cheia, com faixa de texto na base.",
      "titulo": "Oferta e kit para revenda",
      "subtitulo": "Oferta e kit para revenda · Modesto Distribuidora",
-     "destaque": "+10 marcas",
-     "cta": "Peça na filial mais próxima",
+     "destaque": "MG · RJ · SP",
+     "cta": "Chame no WhatsApp",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1350",
      "formato": "carrossel",
-     "arquivo": "artes/modesto/2027-01/modesto-2027-01-18-3.svg",
-     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Oferta e kit para revenda\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "arquivo": "artes/modesto/2027-01/modesto-2027-01-19-3.svg",
+     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Oferta e kit para revenda\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
      "url": null
     }
    ]
@@ -1177,7 +1177,7 @@
    "id": "modesto-2027-01-20",
    "data": "2027-01-20",
    "diaSemana": "qua",
-   "hora": 9,
+   "hora": 18,
    "formato": "foto",
    "nomeFormato": "Foto",
    "pilar": "Data comemorativa",
@@ -1189,7 +1189,7 @@
     "#instalador",
     "#distribuidora",
     "#controledeacesso",
-    "#distribuidoramodesto"
+    "#modestodistribuidora"
    ],
    "status": "proposto",
    "aprovacao": {
@@ -1200,7 +1200,7 @@
    },
    "arteEscolhida": null,
    "publicacao": {
-    "agendarPara": "2027-01-20T09:00:00-03:00",
+    "agendarPara": "2027-01-20T18:00:00-03:00",
     "publicadoEm": null,
     "idMidia": null,
     "permalink": null
@@ -1220,16 +1220,16 @@
      "destaque": "Treinamento grátis",
      "cta": "Chame no WhatsApp",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1350",
      "formato": "foto",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-20-1.svg",
-     "prompt": "Peça para Instagram (Foto) da Modesto Distribuidora. Tema: \"Planejamento do instalador para o ano\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "prompt": "Peça para Instagram (Foto) da Modesto Distribuidora. Tema: \"Planejamento do instalador para o ano\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
      "url": null
     },
     {
@@ -1242,16 +1242,16 @@
      "destaque": "18 filiais",
      "cta": "Garanta o seu kit",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1350",
      "formato": "foto",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-20-2.svg",
-     "prompt": "Peça para Instagram (Foto) da Modesto Distribuidora. Tema: \"Planejamento do instalador para o ano\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "prompt": "Peça para Instagram (Foto) da Modesto Distribuidora. Tema: \"Planejamento do instalador para o ano\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
      "url": null
     },
     {
@@ -1264,16 +1264,16 @@
      "destaque": "+30 anos",
      "cta": "Inscreva-se no treinamento",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1350",
      "formato": "foto",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-20-3.svg",
-     "prompt": "Peça para Instagram (Foto) da Modesto Distribuidora. Tema: \"Planejamento do instalador para o ano\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "prompt": "Peça para Instagram (Foto) da Modesto Distribuidora. Tema: \"Planejamento do instalador para o ano\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
      "url": null
     }
    ]
@@ -1282,7 +1282,7 @@
    "id": "modesto-2027-01-21",
    "data": "2027-01-21",
    "diaSemana": "qui",
-   "hora": 20,
+   "hora": 13,
    "formato": "reels",
    "nomeFormato": "Reels",
    "pilar": "Produto e lançamento de fornecedor",
@@ -1294,7 +1294,7 @@
     "#instalador",
     "#distribuidora",
     "#controledeacesso",
-    "#distribuidoramodesto"
+    "#modestodistribuidora"
    ],
    "status": "proposto",
    "aprovacao": {
@@ -1305,7 +1305,7 @@
    },
    "arteEscolhida": null,
    "publicacao": {
-    "agendarPara": "2027-01-21T20:00:00-03:00",
+    "agendarPara": "2027-01-21T13:00:00-03:00",
     "publicadoEm": null,
     "idMidia": null,
     "permalink": null
@@ -1325,16 +1325,16 @@
      "destaque": "18 filiais",
      "cta": "Garanta o seu kit",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1920",
      "formato": "reels",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-21-1.svg",
-     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Produto e lançamento de fornecedor\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Produto e lançamento de fornecedor\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
      "url": null
     },
     {
@@ -1347,16 +1347,16 @@
      "destaque": "+30 anos",
      "cta": "Inscreva-se no treinamento",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1920",
      "formato": "reels",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-21-2.svg",
-     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Produto e lançamento de fornecedor\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Produto e lançamento de fornecedor\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
      "url": null
     },
     {
@@ -1369,16 +1369,16 @@
      "destaque": "+10 marcas",
      "cta": "Peça na filial mais próxima",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1920",
      "formato": "reels",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-21-3.svg",
-     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Produto e lançamento de fornecedor\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Produto e lançamento de fornecedor\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
      "url": null
     }
    ]
@@ -1387,7 +1387,7 @@
    "id": "modesto-2027-01-22",
    "data": "2027-01-22",
    "diaSemana": "sex",
-   "hora": 9,
+   "hora": 18,
    "formato": "reels",
    "nomeFormato": "Reels",
    "pilar": "Dica técnica para o instalador",
@@ -1399,7 +1399,7 @@
     "#instalador",
     "#distribuidora",
     "#controledeacesso",
-    "#distribuidoramodesto"
+    "#modestodistribuidora"
    ],
    "status": "proposto",
    "aprovacao": {
@@ -1410,7 +1410,7 @@
    },
    "arteEscolhida": null,
    "publicacao": {
-    "agendarPara": "2027-01-22T09:00:00-03:00",
+    "agendarPara": "2027-01-22T18:00:00-03:00",
     "publicadoEm": null,
     "idMidia": null,
     "permalink": null
@@ -1430,16 +1430,16 @@
      "destaque": "+30 anos",
      "cta": "Inscreva-se no treinamento",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1920",
      "formato": "reels",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-22-1.svg",
-     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Dica técnica para o instalador\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Dica técnica para o instalador\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
      "url": null
     },
     {
@@ -1452,16 +1452,16 @@
      "destaque": "+10 marcas",
      "cta": "Peça na filial mais próxima",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1920",
      "formato": "reels",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-22-2.svg",
-     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Dica técnica para o instalador\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Dica técnica para o instalador\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
      "url": null
     },
     {
@@ -1474,16 +1474,16 @@
      "destaque": "MG · RJ · SP",
      "cta": "Chame no WhatsApp",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1920",
      "formato": "reels",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-22-3.svg",
-     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Dica técnica para o instalador\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Dica técnica para o instalador\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
      "url": null
     }
    ]
@@ -1492,7 +1492,7 @@
    "id": "modesto-2027-01-23",
    "data": "2027-01-23",
    "diaSemana": "sab",
-   "hora": 20,
+   "hora": 13,
    "formato": "reels",
    "nomeFormato": "Reels",
    "pilar": "Tendência",
@@ -1504,7 +1504,7 @@
     "#instalador",
     "#distribuidora",
     "#controledeacesso",
-    "#distribuidoramodesto"
+    "#modestodistribuidora"
    ],
    "status": "proposto",
    "aprovacao": {
@@ -1515,7 +1515,7 @@
    },
    "arteEscolhida": null,
    "publicacao": {
-    "agendarPara": "2027-01-23T20:00:00-03:00",
+    "agendarPara": "2027-01-23T13:00:00-03:00",
     "publicadoEm": null,
     "idMidia": null,
     "permalink": null
@@ -1535,16 +1535,16 @@
      "destaque": "+10 marcas",
      "cta": "Peça na filial mais próxima",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1920",
      "formato": "reels",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-23-1.svg",
-     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Unboxing e lançamento de fornecedor\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Unboxing e lançamento de fornecedor\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
      "url": null
     },
     {
@@ -1557,16 +1557,16 @@
      "destaque": "MG · RJ · SP",
      "cta": "Chame no WhatsApp",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1920",
      "formato": "reels",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-23-2.svg",
-     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Unboxing e lançamento de fornecedor\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Unboxing e lançamento de fornecedor\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
      "url": null
     },
     {
@@ -1579,25 +1579,25 @@
      "destaque": "Entrega rápida",
      "cta": "Garanta o seu kit",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1920",
      "formato": "reels",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-23-3.svg",
-     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Unboxing e lançamento de fornecedor\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Unboxing e lançamento de fornecedor\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
      "url": null
     }
    ]
   },
   {
-   "id": "modesto-2027-01-25",
-   "data": "2027-01-25",
-   "diaSemana": "seg",
-   "hora": 9,
+   "id": "modesto-2027-01-26",
+   "data": "2027-01-26",
+   "diaSemana": "ter",
+   "hora": 18,
    "formato": "carrossel",
    "nomeFormato": "Carrossel",
    "pilar": "Treinamento e certificação",
@@ -1609,7 +1609,7 @@
     "#instalador",
     "#distribuidora",
     "#controledeacesso",
-    "#distribuidoramodesto"
+    "#modestodistribuidora"
    ],
    "status": "proposto",
    "aprovacao": {
@@ -1620,13 +1620,13 @@
    },
    "arteEscolhida": null,
    "publicacao": {
-    "agendarPara": "2027-01-25T09:00:00-03:00",
+    "agendarPara": "2027-01-26T18:00:00-03:00",
     "publicadoEm": null,
     "idMidia": null,
     "permalink": null
    },
    "agenda": {
-    "uid": "modesto-2027-01-25@radar-social",
+    "uid": "modesto-2027-01-26@radar-social",
     "eventoId": null
    },
    "artes": [
@@ -1637,19 +1637,19 @@
      "descricao": "Bloco de cor da marca, título grande no topo e o produto (ou a instalação) ocupando o centro.",
      "titulo": "Treinamento e certificação",
      "subtitulo": "Treinamento e certificação · Modesto Distribuidora",
-     "destaque": "Entrega rápida",
-     "cta": "Garanta o seu kit",
+     "destaque": "Treinamento grátis",
+     "cta": "Inscreva-se no treinamento",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1350",
      "formato": "carrossel",
-     "arquivo": "artes/modesto/2027-01/modesto-2027-01-25-1.svg",
-     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Treinamento e certificação\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "arquivo": "artes/modesto/2027-01/modesto-2027-01-26-1.svg",
+     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Treinamento e certificação\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
      "url": null
     },
     {
@@ -1659,19 +1659,19 @@
      "descricao": "Fundo escuro, um dado em destaque (ex.: 18 filiais, 24h) e o tema como apoio.",
      "titulo": "Treinamento e certificação",
      "subtitulo": "Treinamento e certificação · Modesto Distribuidora",
-     "destaque": "Treinamento grátis",
-     "cta": "Inscreva-se no treinamento",
+     "destaque": "18 filiais",
+     "cta": "Peça na filial mais próxima",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1350",
      "formato": "carrossel",
-     "arquivo": "artes/modesto/2027-01/modesto-2027-01-25-2.svg",
-     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Treinamento e certificação\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "arquivo": "artes/modesto/2027-01/modesto-2027-01-26-2.svg",
+     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Treinamento e certificação\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
      "url": null
     },
     {
@@ -1681,19 +1681,19 @@
      "descricao": "Foto da equipe, da filial ou da obra em tela cheia, com faixa de texto na base.",
      "titulo": "Treinamento e certificação",
      "subtitulo": "Treinamento e certificação · Modesto Distribuidora",
-     "destaque": "18 filiais",
-     "cta": "Peça na filial mais próxima",
+     "destaque": "+30 anos",
+     "cta": "Chame no WhatsApp",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1350",
      "formato": "carrossel",
-     "arquivo": "artes/modesto/2027-01/modesto-2027-01-25-3.svg",
-     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Treinamento e certificação\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "arquivo": "artes/modesto/2027-01/modesto-2027-01-26-3.svg",
+     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Treinamento e certificação\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
      "url": null
     }
    ]
@@ -1702,7 +1702,7 @@
    "id": "modesto-2027-01-28",
    "data": "2027-01-28",
    "diaSemana": "qui",
-   "hora": 20,
+   "hora": 13,
    "formato": "carrossel",
    "nomeFormato": "Carrossel",
    "pilar": "Oferta e kit para revenda",
@@ -1714,7 +1714,7 @@
     "#instalador",
     "#distribuidora",
     "#controledeacesso",
-    "#distribuidoramodesto"
+    "#modestodistribuidora"
    ],
    "status": "proposto",
    "aprovacao": {
@@ -1725,7 +1725,7 @@
    },
    "arteEscolhida": null,
    "publicacao": {
-    "agendarPara": "2027-01-28T20:00:00-03:00",
+    "agendarPara": "2027-01-28T13:00:00-03:00",
     "publicadoEm": null,
     "idMidia": null,
     "permalink": null
@@ -1745,16 +1745,16 @@
      "destaque": "+30 anos",
      "cta": "Chame no WhatsApp",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1350",
      "formato": "carrossel",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-28-1.svg",
-     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Oferta e kit para revenda\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Oferta e kit para revenda\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
      "url": null
     },
     {
@@ -1767,16 +1767,16 @@
      "destaque": "+10 marcas",
      "cta": "Garanta o seu kit",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1350",
      "formato": "carrossel",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-28-2.svg",
-     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Oferta e kit para revenda\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Oferta e kit para revenda\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
      "url": null
     },
     {
@@ -1789,16 +1789,16 @@
      "destaque": "MG · RJ · SP",
      "cta": "Inscreva-se no treinamento",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1350",
      "formato": "carrossel",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-28-3.svg",
-     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Oferta e kit para revenda\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Oferta e kit para revenda\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
      "url": null
     }
    ]
@@ -1807,7 +1807,7 @@
    "id": "modesto-2027-01-29",
    "data": "2027-01-29",
    "diaSemana": "sex",
-   "hora": 9,
+   "hora": 18,
    "formato": "carrossel",
    "nomeFormato": "Carrossel",
    "pilar": "Tendência",
@@ -1819,7 +1819,7 @@
     "#instalador",
     "#distribuidora",
     "#controledeacesso",
-    "#distribuidoramodesto"
+    "#modestodistribuidora"
    ],
    "status": "proposto",
    "aprovacao": {
@@ -1830,7 +1830,7 @@
    },
    "arteEscolhida": null,
    "publicacao": {
-    "agendarPara": "2027-01-29T09:00:00-03:00",
+    "agendarPara": "2027-01-29T18:00:00-03:00",
     "publicadoEm": null,
     "idMidia": null,
     "permalink": null
@@ -1850,16 +1850,16 @@
      "destaque": "+10 marcas",
      "cta": "Garanta o seu kit",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1350",
      "formato": "carrossel",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-29-1.svg",
-     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Erros comuns na instalação\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Erros comuns na instalação\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
      "url": null
     },
     {
@@ -1872,16 +1872,16 @@
      "destaque": "MG · RJ · SP",
      "cta": "Inscreva-se no treinamento",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1350",
      "formato": "carrossel",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-29-2.svg",
-     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Erros comuns na instalação\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Erros comuns na instalação\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
      "url": null
     },
     {
@@ -1894,16 +1894,16 @@
      "destaque": "Entrega rápida",
      "cta": "Peça na filial mais próxima",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1350",
      "formato": "carrossel",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-29-3.svg",
-     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Erros comuns na instalação\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
+     "prompt": "Peça para Instagram (Carrossel) da Modesto Distribuidora. Tema: \"Erros comuns na instalação\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 4:5.",
      "url": null
     }
    ]
@@ -1912,7 +1912,7 @@
    "id": "modesto-2027-01-30",
    "data": "2027-01-30",
    "diaSemana": "sab",
-   "hora": 20,
+   "hora": 13,
    "formato": "reels",
    "nomeFormato": "Reels",
    "pilar": "Produto e lançamento de fornecedor",
@@ -1924,7 +1924,7 @@
     "#instalador",
     "#distribuidora",
     "#controledeacesso",
-    "#distribuidoramodesto"
+    "#modestodistribuidora"
    ],
    "status": "proposto",
    "aprovacao": {
@@ -1935,7 +1935,7 @@
    },
    "arteEscolhida": null,
    "publicacao": {
-    "agendarPara": "2027-01-30T20:00:00-03:00",
+    "agendarPara": "2027-01-30T13:00:00-03:00",
     "publicadoEm": null,
     "idMidia": null,
     "permalink": null
@@ -1955,16 +1955,16 @@
      "destaque": "18 filiais",
      "cta": "Peça na filial mais próxima",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1920",
      "formato": "reels",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-30-1.svg",
-     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Produto e lançamento de fornecedor\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Produto e lançamento de fornecedor\". Estilo: produto em primeiro plano, fundo liso na cor da marca. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
      "url": null
     },
     {
@@ -1977,16 +1977,16 @@
      "destaque": "+30 anos",
      "cta": "Chame no WhatsApp",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1920",
      "formato": "reels",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-30-2.svg",
-     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Produto e lançamento de fornecedor\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Produto e lançamento de fornecedor\". Estilo: composição tipográfica minimalista em fundo escuro. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
      "url": null
     },
     {
@@ -1999,16 +1999,16 @@
      "destaque": "+10 marcas",
      "cta": "Garanta o seu kit",
      "paleta": {
-      "marca": "#257de0",
-      "escuro": "#0b1f3a",
-      "claro": "#f3f7fd",
+      "marca": "#a02226",
+      "escuro": "#2e0a0c",
+      "claro": "#fdf3f3",
       "acento": "#f5a623",
       "texto": "#ffffff"
      },
      "tamanho": "1080x1920",
      "formato": "reels",
      "arquivo": "artes/modesto/2027-01/modesto-2027-01-30-3.svg",
-     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Produto e lançamento de fornecedor\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #257de0 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
+     "prompt": "Peça para Instagram (Reels) da Modesto Distribuidora. Tema: \"Produto e lançamento de fornecedor\". Estilo: fotografia realista em tela cheia, pessoas de costas ou sem rosto identificável. Cenário: bancada de instalador com câmera de CFTV, DVR e ferramentas, ou prateleira de distribuidora organizada. Cores: #a02226 e branco. Sem texto na imagem (o texto entra depois). Sem logotipos de terceiros. Proporção 9:16.",
      "url": null
     }
    ]

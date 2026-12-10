@@ -17,13 +17,13 @@ END:VTIMEZONE
 BEGIN:VEVENT
 UID:modesto-2027-01-01@radar-social
 DTSTAMP:20261210T120000Z
-DTSTART;TZID=America/Sao_Paulo:20270101T200000
-DTEND;TZID=America/Sao_Paulo:20270101T203000
+DTSTART;TZID=America/Sao_Paulo:20270101T130000
+DTEND;TZID=America/Sao_Paulo:20270101T133000
 SUMMARY:[Modesto] Reels: Ano Novo
-DESCRIPTION:Conta: @distribuidoramodesto\nStatus: proposto\nPilar: Data c
+DESCRIPTION:Conta: @modestodistribuidora\nStatus: proposto\nPilar: Data c
  omemorativa\n\nOlha isso 👀: Ano Novo. Chama a Modesto da sua cidade n
  o WhatsApp: são 18 filiais em MG\, RJ e SP.\n\n#segurancaeletronica #cf
- tv #instalador #distribuidora #controledeacesso #distribuidoramodesto\n\
+ tv #instalador #distribuidora #controledeacesso #modestodistribuidora\n\
  nArtes: 3 opções aguardando escolha\nPainel: https://importfacil.githu
  b.io/Export-F-cil-PROTOTIPE/social/painel/#cronograma
 CATEGORIES:Modesto Distribuidora,Instagram,proposto
@@ -42,14 +42,14 @@ END:VEVENT
 BEGIN:VEVENT
 UID:modesto-2027-01-02@radar-social
 DTSTAMP:20261210T120000Z
-DTSTART;TZID=America/Sao_Paulo:20270102T090000
-DTEND;TZID=America/Sao_Paulo:20270102T093000
+DTSTART;TZID=America/Sao_Paulo:20270102T180000
+DTEND;TZID=America/Sao_Paulo:20270102T183000
 SUMMARY:[Modesto] Reels: Dica técnica para o instalador
-DESCRIPTION:Conta: @distribuidoramodesto\nStatus: proposto\nPilar: Dica t
+DESCRIPTION:Conta: @modestodistribuidora\nStatus: proposto\nPilar: Dica t
  écnica para o instalador\n\nOlha isso 👀: Dica técnica para o instal
  ador. Chama a Modesto da sua cidade no WhatsApp: são 18 filiais em MG\,
   RJ e SP.\n\n#segurancaeletronica #cftv #instalador #distribuidora #cont
- roledeacesso #distribuidoramodesto\n\nArtes: 3 opções aguardando escol
+ roledeacesso #modestodistribuidora\n\nArtes: 3 opções aguardando escol
  ha\nPainel: https://importfacil.github.io/Export-F-cil-PROTOTIPE/social/
  painel/#cronograma
 CATEGORIES:Modesto Distribuidora,Instagram,proposto
@@ -66,17 +66,17 @@ TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:modesto-2027-01-04@radar-social
+UID:modesto-2027-01-05@radar-social
 DTSTAMP:20261210T120000Z
-DTSTART;TZID=America/Sao_Paulo:20270104T200000
-DTEND;TZID=America/Sao_Paulo:20270104T203000
+DTSTART;TZID=America/Sao_Paulo:20270105T130000
+DTEND;TZID=America/Sao_Paulo:20270105T133000
 SUMMARY:[Modesto] Reels: Unboxing e lançamento de fornecedor (Hikvision\
  , JFL\, Garen\, Control iD)
-DESCRIPTION:Conta: @distribuidoramodesto\nStatus: proposto\nPilar: Tendê
+DESCRIPTION:Conta: @modestodistribuidora\nStatus: proposto\nPilar: Tendê
  ncia\n\nOlha isso 👀: Unboxing e lançamento de fornecedor (Hikvision\
  , JFL\, Garen\, Control iD). Chama a Modesto da sua cidade no WhatsApp: 
  são 18 filiais em MG\, RJ e SP.\n\n#segurancaeletronica #cftv #instalad
- or #distribuidora #controledeacesso #distribuidoramodesto\n\nArtes: 3 op
+ or #distribuidora #controledeacesso #modestodistribuidora\n\nArtes: 3 op
  ções aguardando escolha\nPainel: https://importfacil.github.io/Export-
  F-cil-PROTOTIPE/social/painel/#cronograma
 CATEGORIES:Modesto Distribuidora,Instagram,proposto
@@ -97,14 +97,14 @@ END:VEVENT
 BEGIN:VEVENT
 UID:modesto-2027-01-07@radar-social
 DTSTAMP:20261210T120000Z
-DTSTART;TZID=America/Sao_Paulo:20270107T090000
-DTEND;TZID=America/Sao_Paulo:20270107T093000
+DTSTART;TZID=America/Sao_Paulo:20270107T180000
+DTEND;TZID=America/Sao_Paulo:20270107T183000
 SUMMARY:[Modesto] Carrossel: Treinamento e certificação
-DESCRIPTION:Conta: @distribuidoramodesto\nStatus: proposto\nPilar: Treina
+DESCRIPTION:Conta: @modestodistribuidora\nStatus: proposto\nPilar: Treina
  mento e certificação\n\nSalva esse post 📌: Treinamento e certifica
  ção. Chama a Modesto da sua cidade no WhatsApp: são 18 filiais em MG\
  , RJ e SP.\n\n#segurancaeletronica #cftv #instalador #distribuidora #con
- troledeacesso #distribuidoramodesto\n\nArtes: 3 opções aguardando esco
+ troledeacesso #modestodistribuidora\n\nArtes: 3 opções aguardando esco
  lha\nPainel: https://importfacil.github.io/Export-F-cil-PROTOTIPE/social
  /painel/#cronograma
 CATEGORIES:Modesto Distribuidora,Instagram,proposto
@@ -123,14 +123,14 @@ END:VEVENT
 BEGIN:VEVENT
 UID:modesto-2027-01-08@radar-social
 DTSTAMP:20261210T120000Z
-DTSTART;TZID=America/Sao_Paulo:20270108T200000
-DTEND;TZID=America/Sao_Paulo:20270108T203000
+DTSTART;TZID=America/Sao_Paulo:20270108T130000
+DTEND;TZID=America/Sao_Paulo:20270108T133000
 SUMMARY:[Modesto] Carrossel: Oferta e kit para revenda
-DESCRIPTION:Conta: @distribuidoramodesto\nStatus: proposto\nPilar: Oferta
+DESCRIPTION:Conta: @modestodistribuidora\nStatus: proposto\nPilar: Oferta
   e kit para revenda\n\nSalva esse post 📌: Oferta e kit para revenda. 
  Chama a Modesto da sua cidade no WhatsApp: são 18 filiais em MG\, RJ e 
  SP.\n\n#segurancaeletronica #cftv #instalador #distribuidora #controlede
- acesso #distribuidoramodesto\n\nArtes: 3 opções aguardando escolha\nPa
+ acesso #modestodistribuidora\n\nArtes: 3 opções aguardando escolha\nPa
  inel: https://importfacil.github.io/Export-F-cil-PROTOTIPE/social/painel
  /#cronograma
 CATEGORIES:Modesto Distribuidora,Instagram,proposto
@@ -149,14 +149,14 @@ END:VEVENT
 BEGIN:VEVENT
 UID:modesto-2027-01-09@radar-social
 DTSTAMP:20261210T120000Z
-DTSTART;TZID=America/Sao_Paulo:20270109T090000
-DTEND;TZID=America/Sao_Paulo:20270109T093000
+DTSTART;TZID=America/Sao_Paulo:20270109T180000
+DTEND;TZID=America/Sao_Paulo:20270109T183000
 SUMMARY:[Modesto] Carrossel: Erros comuns na instalação (e como evitar)
-DESCRIPTION:Conta: @distribuidoramodesto\nStatus: proposto\nPilar: Tendê
+DESCRIPTION:Conta: @modestodistribuidora\nStatus: proposto\nPilar: Tendê
  ncia\n\nSalva esse post 📌: Erros comuns na instalação (e como evita
  r). Chama a Modesto da sua cidade no WhatsApp: são 18 filiais em MG\, R
  J e SP.\n\n#segurancaeletronica #cftv #instalador #distribuidora #contro
- ledeacesso #distribuidoramodesto\n\nArtes: 3 opções aguardando escolha
+ ledeacesso #modestodistribuidora\n\nArtes: 3 opções aguardando escolha
  \nPainel: https://importfacil.github.io/Export-F-cil-PROTOTIPE/social/pa
  inel/#cronograma
 CATEGORIES:Modesto Distribuidora,Instagram,proposto
@@ -173,16 +173,16 @@ TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:modesto-2027-01-11@radar-social
+UID:modesto-2027-01-12@radar-social
 DTSTAMP:20261210T120000Z
-DTSTART;TZID=America/Sao_Paulo:20270111T200000
-DTEND;TZID=America/Sao_Paulo:20270111T203000
+DTSTART;TZID=America/Sao_Paulo:20270112T130000
+DTEND;TZID=America/Sao_Paulo:20270112T133000
 SUMMARY:[Modesto] Reels: Produto e lançamento de fornecedor
-DESCRIPTION:Conta: @distribuidoramodesto\nStatus: proposto\nPilar: Produt
+DESCRIPTION:Conta: @modestodistribuidora\nStatus: proposto\nPilar: Produt
  o e lançamento de fornecedor\n\nOlha isso 👀: Produto e lançamento d
  e fornecedor. Chama a Modesto da sua cidade no WhatsApp: são 18 filiais
   em MG\, RJ e SP.\n\n#segurancaeletronica #cftv #instalador #distribuido
- ra #controledeacesso #distribuidoramodesto\n\nArtes: 3 opções aguardan
+ ra #controledeacesso #modestodistribuidora\n\nArtes: 3 opções aguardan
  do escolha\nPainel: https://importfacil.github.io/Export-F-cil-PROTOTIPE
  /social/painel/#cronograma
 CATEGORIES:Modesto Distribuidora,Instagram,proposto
@@ -201,14 +201,14 @@ END:VEVENT
 BEGIN:VEVENT
 UID:modesto-2027-01-14@radar-social
 DTSTAMP:20261210T120000Z
-DTSTART;TZID=America/Sao_Paulo:20270114T090000
-DTEND;TZID=America/Sao_Paulo:20270114T093000
+DTSTART;TZID=America/Sao_Paulo:20270114T180000
+DTEND;TZID=America/Sao_Paulo:20270114T183000
 SUMMARY:[Modesto] Reels: Dica técnica para o instalador
-DESCRIPTION:Conta: @distribuidoramodesto\nStatus: proposto\nPilar: Dica t
+DESCRIPTION:Conta: @modestodistribuidora\nStatus: proposto\nPilar: Dica t
  écnica para o instalador\n\nOlha isso 👀: Dica técnica para o instal
  ador. Chama a Modesto da sua cidade no WhatsApp: são 18 filiais em MG\,
   RJ e SP.\n\n#segurancaeletronica #cftv #instalador #distribuidora #cont
- roledeacesso #distribuidoramodesto\n\nArtes: 3 opções aguardando escol
+ roledeacesso #modestodistribuidora\n\nArtes: 3 opções aguardando escol
  ha\nPainel: https://importfacil.github.io/Export-F-cil-PROTOTIPE/social/
  painel/#cronograma
 CATEGORIES:Modesto Distribuidora,Instagram,proposto
@@ -227,15 +227,15 @@ END:VEVENT
 BEGIN:VEVENT
 UID:modesto-2027-01-15@radar-social
 DTSTAMP:20261210T120000Z
-DTSTART;TZID=America/Sao_Paulo:20270115T200000
-DTEND;TZID=America/Sao_Paulo:20270115T203000
+DTSTART;TZID=America/Sao_Paulo:20270115T130000
+DTEND;TZID=America/Sao_Paulo:20270115T133000
 SUMMARY:[Modesto] Reels: Unboxing e lançamento de fornecedor (Hikvision\
  , JFL\, Garen\, Control iD)
-DESCRIPTION:Conta: @distribuidoramodesto\nStatus: proposto\nPilar: Tendê
+DESCRIPTION:Conta: @modestodistribuidora\nStatus: proposto\nPilar: Tendê
  ncia\n\nOlha isso 👀: Unboxing e lançamento de fornecedor (Hikvision\
  , JFL\, Garen\, Control iD). Chama a Modesto da sua cidade no WhatsApp: 
  são 18 filiais em MG\, RJ e SP.\n\n#segurancaeletronica #cftv #instalad
- or #distribuidora #controledeacesso #distribuidoramodesto\n\nArtes: 3 op
+ or #distribuidora #controledeacesso #modestodistribuidora\n\nArtes: 3 op
  ções aguardando escolha\nPainel: https://importfacil.github.io/Export-
  F-cil-PROTOTIPE/social/painel/#cronograma
 CATEGORIES:Modesto Distribuidora,Instagram,proposto
@@ -256,14 +256,14 @@ END:VEVENT
 BEGIN:VEVENT
 UID:modesto-2027-01-16@radar-social
 DTSTAMP:20261210T120000Z
-DTSTART;TZID=America/Sao_Paulo:20270116T090000
-DTEND;TZID=America/Sao_Paulo:20270116T093000
+DTSTART;TZID=America/Sao_Paulo:20270116T180000
+DTEND;TZID=America/Sao_Paulo:20270116T183000
 SUMMARY:[Modesto] Carrossel: Treinamento e certificação
-DESCRIPTION:Conta: @distribuidoramodesto\nStatus: proposto\nPilar: Treina
+DESCRIPTION:Conta: @modestodistribuidora\nStatus: proposto\nPilar: Treina
  mento e certificação\n\nSalva esse post 📌: Treinamento e certifica
  ção. Chama a Modesto da sua cidade no WhatsApp: são 18 filiais em MG\
  , RJ e SP.\n\n#segurancaeletronica #cftv #instalador #distribuidora #con
- troledeacesso #distribuidoramodesto\n\nArtes: 3 opções aguardando esco
+ troledeacesso #modestodistribuidora\n\nArtes: 3 opções aguardando esco
  lha\nPainel: https://importfacil.github.io/Export-F-cil-PROTOTIPE/social
  /painel/#cronograma
 CATEGORIES:Modesto Distribuidora,Instagram,proposto
@@ -280,16 +280,16 @@ TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:modesto-2027-01-18@radar-social
+UID:modesto-2027-01-19@radar-social
 DTSTAMP:20261210T120000Z
-DTSTART;TZID=America/Sao_Paulo:20270118T200000
-DTEND;TZID=America/Sao_Paulo:20270118T203000
+DTSTART;TZID=America/Sao_Paulo:20270119T130000
+DTEND;TZID=America/Sao_Paulo:20270119T133000
 SUMMARY:[Modesto] Carrossel: Oferta e kit para revenda
-DESCRIPTION:Conta: @distribuidoramodesto\nStatus: proposto\nPilar: Oferta
+DESCRIPTION:Conta: @modestodistribuidora\nStatus: proposto\nPilar: Oferta
   e kit para revenda\n\nSalva esse post 📌: Oferta e kit para revenda. 
  Chama a Modesto da sua cidade no WhatsApp: são 18 filiais em MG\, RJ e 
  SP.\n\n#segurancaeletronica #cftv #instalador #distribuidora #controlede
- acesso #distribuidoramodesto\n\nArtes: 3 opções aguardando escolha\nPa
+ acesso #modestodistribuidora\n\nArtes: 3 opções aguardando escolha\nPa
  inel: https://importfacil.github.io/Export-F-cil-PROTOTIPE/social/painel
  /#cronograma
 CATEGORIES:Modesto Distribuidora,Instagram,proposto
@@ -308,14 +308,14 @@ END:VEVENT
 BEGIN:VEVENT
 UID:modesto-2027-01-20@radar-social
 DTSTAMP:20261210T120000Z
-DTSTART;TZID=America/Sao_Paulo:20270120T090000
-DTEND;TZID=America/Sao_Paulo:20270120T093000
+DTSTART;TZID=America/Sao_Paulo:20270120T180000
+DTEND;TZID=America/Sao_Paulo:20270120T183000
 SUMMARY:[Modesto] Foto: Planejamento do instalador para o ano
-DESCRIPTION:Conta: @distribuidoramodesto\nStatus: proposto\nPilar: Data c
+DESCRIPTION:Conta: @modestodistribuidora\nStatus: proposto\nPilar: Data c
  omemorativa\n\nHoje tem: Planejamento do instalador para o ano. Chama a 
  Modesto da sua cidade no WhatsApp: são 18 filiais em MG\, RJ e SP.\n\n#
  segurancaeletronica #cftv #instalador #distribuidora #controledeacesso #
- distribuidoramodesto\n\nArtes: 3 opções aguardando escolha\nPainel: ht
+ modestodistribuidora\n\nArtes: 3 opções aguardando escolha\nPainel: ht
  tps://importfacil.github.io/Export-F-cil-PROTOTIPE/social/painel/#cronog
  rama
 CATEGORIES:Modesto Distribuidora,Instagram,proposto
@@ -334,14 +334,14 @@ END:VEVENT
 BEGIN:VEVENT
 UID:modesto-2027-01-21@radar-social
 DTSTAMP:20261210T120000Z
-DTSTART;TZID=America/Sao_Paulo:20270121T200000
-DTEND;TZID=America/Sao_Paulo:20270121T203000
+DTSTART;TZID=America/Sao_Paulo:20270121T130000
+DTEND;TZID=America/Sao_Paulo:20270121T133000
 SUMMARY:[Modesto] Reels: Produto e lançamento de fornecedor
-DESCRIPTION:Conta: @distribuidoramodesto\nStatus: proposto\nPilar: Produt
+DESCRIPTION:Conta: @modestodistribuidora\nStatus: proposto\nPilar: Produt
  o e lançamento de fornecedor\n\nOlha isso 👀: Produto e lançamento d
  e fornecedor. Chama a Modesto da sua cidade no WhatsApp: são 18 filiais
   em MG\, RJ e SP.\n\n#segurancaeletronica #cftv #instalador #distribuido
- ra #controledeacesso #distribuidoramodesto\n\nArtes: 3 opções aguardan
+ ra #controledeacesso #modestodistribuidora\n\nArtes: 3 opções aguardan
  do escolha\nPainel: https://importfacil.github.io/Export-F-cil-PROTOTIPE
  /social/painel/#cronograma
 CATEGORIES:Modesto Distribuidora,Instagram,proposto
@@ -360,14 +360,14 @@ END:VEVENT
 BEGIN:VEVENT
 UID:modesto-2027-01-22@radar-social
 DTSTAMP:20261210T120000Z
-DTSTART;TZID=America/Sao_Paulo:20270122T090000
-DTEND;TZID=America/Sao_Paulo:20270122T093000
+DTSTART;TZID=America/Sao_Paulo:20270122T180000
+DTEND;TZID=America/Sao_Paulo:20270122T183000
 SUMMARY:[Modesto] Reels: Dica técnica para o instalador
-DESCRIPTION:Conta: @distribuidoramodesto\nStatus: proposto\nPilar: Dica t
+DESCRIPTION:Conta: @modestodistribuidora\nStatus: proposto\nPilar: Dica t
  écnica para o instalador\n\nOlha isso 👀: Dica técnica para o instal
  ador. Chama a Modesto da sua cidade no WhatsApp: são 18 filiais em MG\,
   RJ e SP.\n\n#segurancaeletronica #cftv #instalador #distribuidora #cont
- roledeacesso #distribuidoramodesto\n\nArtes: 3 opções aguardando escol
+ roledeacesso #modestodistribuidora\n\nArtes: 3 opções aguardando escol
  ha\nPainel: https://importfacil.github.io/Export-F-cil-PROTOTIPE/social/
  painel/#cronograma
 CATEGORIES:Modesto Distribuidora,Instagram,proposto
@@ -386,15 +386,15 @@ END:VEVENT
 BEGIN:VEVENT
 UID:modesto-2027-01-23@radar-social
 DTSTAMP:20261210T120000Z
-DTSTART;TZID=America/Sao_Paulo:20270123T200000
-DTEND;TZID=America/Sao_Paulo:20270123T203000
+DTSTART;TZID=America/Sao_Paulo:20270123T130000
+DTEND;TZID=America/Sao_Paulo:20270123T133000
 SUMMARY:[Modesto] Reels: Unboxing e lançamento de fornecedor (Hikvision\
  , JFL\, Garen\, Control iD)
-DESCRIPTION:Conta: @distribuidoramodesto\nStatus: proposto\nPilar: Tendê
+DESCRIPTION:Conta: @modestodistribuidora\nStatus: proposto\nPilar: Tendê
  ncia\n\nOlha isso 👀: Unboxing e lançamento de fornecedor (Hikvision\
  , JFL\, Garen\, Control iD). Chama a Modesto da sua cidade no WhatsApp: 
  são 18 filiais em MG\, RJ e SP.\n\n#segurancaeletronica #cftv #instalad
- or #distribuidora #controledeacesso #distribuidoramodesto\n\nArtes: 3 op
+ or #distribuidora #controledeacesso #modestodistribuidora\n\nArtes: 3 op
  ções aguardando escolha\nPainel: https://importfacil.github.io/Export-
  F-cil-PROTOTIPE/social/painel/#cronograma
 CATEGORIES:Modesto Distribuidora,Instagram,proposto
@@ -413,16 +413,16 @@ TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:modesto-2027-01-25@radar-social
+UID:modesto-2027-01-26@radar-social
 DTSTAMP:20261210T120000Z
-DTSTART;TZID=America/Sao_Paulo:20270125T090000
-DTEND;TZID=America/Sao_Paulo:20270125T093000
+DTSTART;TZID=America/Sao_Paulo:20270126T180000
+DTEND;TZID=America/Sao_Paulo:20270126T183000
 SUMMARY:[Modesto] Carrossel: Treinamento e certificação
-DESCRIPTION:Conta: @distribuidoramodesto\nStatus: proposto\nPilar: Treina
+DESCRIPTION:Conta: @modestodistribuidora\nStatus: proposto\nPilar: Treina
  mento e certificação\n\nSalva esse post 📌: Treinamento e certifica
  ção. Chama a Modesto da sua cidade no WhatsApp: são 18 filiais em MG\
  , RJ e SP.\n\n#segurancaeletronica #cftv #instalador #distribuidora #con
- troledeacesso #distribuidoramodesto\n\nArtes: 3 opções aguardando esco
+ troledeacesso #modestodistribuidora\n\nArtes: 3 opções aguardando esco
  lha\nPainel: https://importfacil.github.io/Export-F-cil-PROTOTIPE/social
  /painel/#cronograma
 CATEGORIES:Modesto Distribuidora,Instagram,proposto
@@ -441,14 +441,14 @@ END:VEVENT
 BEGIN:VEVENT
 UID:modesto-2027-01-28@radar-social
 DTSTAMP:20261210T120000Z
-DTSTART;TZID=America/Sao_Paulo:20270128T200000
-DTEND;TZID=America/Sao_Paulo:20270128T203000
+DTSTART;TZID=America/Sao_Paulo:20270128T130000
+DTEND;TZID=America/Sao_Paulo:20270128T133000
 SUMMARY:[Modesto] Carrossel: Oferta e kit para revenda
-DESCRIPTION:Conta: @distribuidoramodesto\nStatus: proposto\nPilar: Oferta
+DESCRIPTION:Conta: @modestodistribuidora\nStatus: proposto\nPilar: Oferta
   e kit para revenda\n\nSalva esse post 📌: Oferta e kit para revenda. 
  Chama a Modesto da sua cidade no WhatsApp: são 18 filiais em MG\, RJ e 
  SP.\n\n#segurancaeletronica #cftv #instalador #distribuidora #controlede
- acesso #distribuidoramodesto\n\nArtes: 3 opções aguardando escolha\nPa
+ acesso #modestodistribuidora\n\nArtes: 3 opções aguardando escolha\nPa
  inel: https://importfacil.github.io/Export-F-cil-PROTOTIPE/social/painel
  /#cronograma
 CATEGORIES:Modesto Distribuidora,Instagram,proposto
@@ -467,14 +467,14 @@ END:VEVENT
 BEGIN:VEVENT
 UID:modesto-2027-01-29@radar-social
 DTSTAMP:20261210T120000Z
-DTSTART;TZID=America/Sao_Paulo:20270129T090000
-DTEND;TZID=America/Sao_Paulo:20270129T093000
+DTSTART;TZID=America/Sao_Paulo:20270129T180000
+DTEND;TZID=America/Sao_Paulo:20270129T183000
 SUMMARY:[Modesto] Carrossel: Erros comuns na instalação (e como evitar)
-DESCRIPTION:Conta: @distribuidoramodesto\nStatus: proposto\nPilar: Tendê
+DESCRIPTION:Conta: @modestodistribuidora\nStatus: proposto\nPilar: Tendê
  ncia\n\nSalva esse post 📌: Erros comuns na instalação (e como evita
  r). Chama a Modesto da sua cidade no WhatsApp: são 18 filiais em MG\, R
  J e SP.\n\n#segurancaeletronica #cftv #instalador #distribuidora #contro
- ledeacesso #distribuidoramodesto\n\nArtes: 3 opções aguardando escolha
+ ledeacesso #modestodistribuidora\n\nArtes: 3 opções aguardando escolha
  \nPainel: https://importfacil.github.io/Export-F-cil-PROTOTIPE/social/pa
  inel/#cronograma
 CATEGORIES:Modesto Distribuidora,Instagram,proposto
@@ -493,14 +493,14 @@ END:VEVENT
 BEGIN:VEVENT
 UID:modesto-2027-01-30@radar-social
 DTSTAMP:20261210T120000Z
-DTSTART;TZID=America/Sao_Paulo:20270130T200000
-DTEND;TZID=America/Sao_Paulo:20270130T203000
+DTSTART;TZID=America/Sao_Paulo:20270130T130000
+DTEND;TZID=America/Sao_Paulo:20270130T133000
 SUMMARY:[Modesto] Reels: Produto e lançamento de fornecedor
-DESCRIPTION:Conta: @distribuidoramodesto\nStatus: proposto\nPilar: Produt
+DESCRIPTION:Conta: @modestodistribuidora\nStatus: proposto\nPilar: Produt
  o e lançamento de fornecedor\n\nOlha isso 👀: Produto e lançamento d
  e fornecedor. Chama a Modesto da sua cidade no WhatsApp: são 18 filiais
   em MG\, RJ e SP.\n\n#segurancaeletronica #cftv #instalador #distribuido
- ra #controledeacesso #distribuidoramodesto\n\nArtes: 3 opções aguardan
+ ra #controledeacesso #modestodistribuidora\n\nArtes: 3 opções aguardan
  do escolha\nPainel: https://importfacil.github.io/Export-F-cil-PROTOTIPE
  /social/painel/#cronograma
 CATEGORIES:Modesto Distribuidora,Instagram,proposto

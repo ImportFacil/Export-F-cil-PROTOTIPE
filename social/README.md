@@ -1,6 +1,6 @@
 # Radar Social — agente de Instagram
 
-Agente que acompanha **@distribuidoramodesto** (Modesto Distribuidora: segurança eletrônica e acesso digital, distribuição
+Agente que acompanha **@modestodistribuidora** (Modesto Distribuidora: segurança eletrônica e acesso digital, distribuição
 B2B com 18 filiais em MG, RJ e SP) e **@perimetralseguranca** (Perimetral Segurança, empresa do Grupo Modesto: segurança
 patrimonial e perimetral). Coleta métricas, compara com concorrentes do Sudeste, levanta tendências, planeja o mês com
 3 opções de arte por post, leva o cronograma ao Google Agenda, publica depois da aprovação e escreve os relatórios.
@@ -138,8 +138,12 @@ gráficos, contraste no modo escuro e telas densas no celular.
 
 ## Pontos a confirmar
 
-- O site da Modesto aponta para **instagram.com/modestodistribuidora**, e o pedido cita **@distribuidoramodesto**. O agente
-  usa `@distribuidoramodesto`; se o @ oficial for o outro, basta trocar `handle` no `config.json`.
+- Modesto: @modestodistribuidora confirmado, 16,2 mil seguidores (a fonte simulada termina nesse número até o token da Meta
+  entrar). Perimetral: o único número público encontrado é um snapshot antigo (1.777 seguidores, 428 posts, por volta de 2020),
+  marcado como "a confirmar" em `config.json` → `perfilPublico`; informe o número atual para ajustar a base.
+- Logos em `painel/assets/img/` (Modesto: só o ícone com o "M"; Perimetral: símbolo e logo em laranja). O painel usa as cores
+  de marca (`cor` para a interface, `corMarca` para a cor original; o laranja da Perimetral fica mais escuro nos botões para
+  manter contraste com texto branco).
 - A Perimetral Segurança não tem site ou página própria encontrada; no site da Modesto aparece como marca das concertinas e
   na linha do tempo (2020). Os pilares e temas foram definidos pela descrição "segurança patrimonial e perimetral".
 - Os @ dos concorrentes vieram de busca na web (perfis públicos); conferir antes de ligar a coleta real.

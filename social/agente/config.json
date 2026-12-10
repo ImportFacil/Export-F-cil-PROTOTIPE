@@ -31,7 +31,7 @@
   "contas": [
     {
       "id": "modesto",
-      "handle": "distribuidoramodesto",
+      "handle": "modestodistribuidora",
       "nome": "Modesto Distribuidora",
       "segmento": "seguranca-eletronica",
       "descricaoSegmento": "Segurança eletrônica e acesso digital (distribuição B2B para revendas e instaladores)",
@@ -62,7 +62,7 @@
         "Casa inteligente",
         "Ferramentas e cabos"
       ],
-      "cor": "#257de0",
+      "cor": "#a02226",
       "pilares": [
         "Produto e lançamento de fornecedor",
         "Dica técnica para o instalador",
@@ -136,7 +136,18 @@
         "controledeacesso",
         "revenda"
       ],
-      "obsHandle": "O site da Modesto aponta para instagram.com/modestodistribuidora; confirmar qual @ é o oficial."
+      "corMarca": "#a02226",
+      "logo": {
+        "icone": "assets/img/modesto-icone.png",
+        "completo": "assets/img/modesto-logo.png"
+      },
+      "perfilPublico": {
+        "seguidores": 16200,
+        "seguindo": 69,
+        "publicacoes": 1606,
+        "consultadoEm": "2026-12-10",
+        "fonte": "informado pela equipe (16,2 mil) e snippet público do Instagram (16 mil, 69 seguindo, 1.606 publicações)"
+      }
     },
     {
       "id": "perimetral",
@@ -156,7 +167,7 @@
         "CFTV",
         "Controle de acesso"
       ],
-      "cor": "#6a4ce2",
+      "cor": "#e2731c",
       "pilares": [
         "Antes e depois (instalação)",
         "Dica de segurança para síndico e gestor",
@@ -235,7 +246,20 @@
         "segurancapatrimonial",
         "condominioseguro",
         "monitoramento"
-      ]
+      ],
+      "corMarca": "#ff914d",
+      "logo": {
+        "icone": "assets/img/perimetral-icone.png",
+        "completo": "assets/img/perimetral-logo.png"
+      },
+      "perfilPublico": {
+        "seguidores": 1777,
+        "seguindo": 21,
+        "publicacoes": 428,
+        "consultadoEm": "2020 (snapshot antigo)",
+        "fonte": "snapshot público do Instagram de ~2020; CONFIRMAR o número atual",
+        "aConfirmar": true
+      }
     }
   ],
   "concorrentesObs": "Lista montada por busca na web em 2026-12-10 (perfis públicos do Instagram, foco no Sudeste). Confirmar cada @ no Instagram antes de ativar a coleta real; a Graph API falha em perfis que não sejam profissionais.",

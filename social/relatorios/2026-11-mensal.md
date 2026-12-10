@@ -2,35 +2,35 @@
 
 Janela: 10/11/2026 a 09/12/2026 (30 dias), comparada aos 30 dias anteriores. Formatos, melhor horário e top 5 consideram os últimos 90 dias.
 
-## @distribuidoramodesto — Modesto Distribuidora
+## @modestodistribuidora — Modesto Distribuidora
 
 | KPI | Resultado | 30 dias anteriores | Meta |
 |---|---|---|---|
-| Novos seguidores | 273 ⚠️ | 198 | 300 |
-| Alcance | 28.471 ⚠️ (=) | 28.466 | 45.000 |
-| Impressões | 44.019 (▼ 2,7%) | 45.222 | — |
-| Engajamento sobre alcance | 5,8% ✅ (▲ 0,6 p.p.) | 5,3% | 3,5% |
-| Visitas ao perfil | 1.501 (▲ 14,4%) | 1.312 | — |
-| Salvamentos / compartilhamentos | 251 / 77 | 227 / 187 | — |
-| Posts publicados | 14 ⚠️ | 15 | 17 |
+| Novos seguidores | 422 ✅ | 388 | 300 |
+| Alcance | 91.975 ✅ (▲ 7,2%) | 85.832 | 45.000 |
+| Impressões | 139.817 (▲ 4,5%) | 133.842 | — |
+| Engajamento sobre alcance | 6,1% ✅ (▲ 0,6 p.p.) | 5,4% | 3,5% |
+| Visitas ao perfil | 4.663 (▲ 12,8%) | 4.135 | — |
+| Salvamentos / compartilhamentos | 504 / 458 | 498 / 602 | — |
+| Posts publicados | 13 ⚠️ | 15 | 17 |
 
 Engajamento sobre alcance = (curtidas + comentários + salvamentos + compartilhamentos) ÷ alcance, média dos posts. É a régua interna; a comparação com concorrentes usa outra régua, explicada abaixo.
 
 ### Desempenho por formato (90 dias)
 | Formato | Engajamento sobre alcance | Alcance médio | Posts |
 |---|---|---|---|
-| Reels | 6,6% | 2.380 | 12 |
-| Carrossel | 6,2% | 1.942 | 16 |
-| Foto | 5,0% | 1.289 | 17 |
+| Reels | 6,1% | 7.272 | 18 |
+| Carrossel | 5,8% | 5.761 | 11 |
+| Foto | 5,5% | 3.903 | 16 |
 
-Melhores dias por alcance médio: qui (5 posts), seg (5 posts), sex (8 posts) · Melhores horários: 20h, 9h, 15h
+Melhores dias por alcance médio: ter (5 posts), qui (9 posts), sáb (8 posts) · Melhores horários: 13h, 18h, 11h
 
 ### Top 5 posts (90 dias)
-1. **Dica técnica: cabeamento e conectores** (Carrossel, qui 19h) — 8,8% · alcance 2.833 · muitos salvamentos
-2. **Kit CFTV para revenda** (Reels, qui 17h) — 8,2% · alcance 1.430 · formato forte (Reels), muito compartilhado
-3. **Controle de acesso Control iD** (Reels, sáb 19h) — 8,2% · alcance 1.644 · formato forte (Reels), muito compartilhado
-4. **Kit CFTV para revenda** (Carrossel, dom 20h) — 8,1% · alcance 1.217 · horário bom (20h)
-5. **Nova filial: visite a loja** (Carrossel, sáb 20h) — 8,1% · alcance 4.166 · horário bom (20h), muitos salvamentos, muito compartilhado
+1. **Nova filial: visite a loja** (Reels, dom 8h) — 8,2% · alcance 3.295 · formato forte (Reels)
+2. **Caso de cliente: revenda parceira** (Carrossel, sex 9h) — 8,0% · alcance 3.485 · muitos salvamentos
+3. **Kit CFTV para revenda** (Reels, dom 15h) — 7,8% · alcance 2.305 · formato forte (Reels)
+4. **Caso de cliente: revenda parceira** (Carrossel, qui 9h) — 7,6% · alcance 5.781 · muitos salvamentos
+5. **Controle de acesso Control iD** (Reels, dom 12h) — 7,3% · alcance 4.802 · formato forte (Reels), muito compartilhado
 
 ### Concorrência (90 dias)
 Régua pública, igual para todos: (curtidas + comentários) ÷ seguidores, média por post. Alcance de terceiros não é público.
@@ -39,7 +39,7 @@ Posição em engajamento público: **7º de 8** (sua taxa 1,5% vs média do grup
 
 | Conta | Seguidores | Posts/semana | Engajamento público | Formato forte |
 |---|---|---|---|---|
-| **@distribuidoramodesto** | 5.472 | 3,5 | 1,5% | Reels |
+| **@modestodistribuidora** | 16.200 | 3,5 | 1,5% | Reels |
 | @liderbrasildistribuidora | 7.260 | 1,6 | 2,3% | Reels |
 | @augesec.distribuidora | 17.269 | 4,7 | 2,0% | Reels |
 | @grupolemanti | 5.945 | 5,1 | 1,8% | Reels |
@@ -65,12 +65,12 @@ Posição em engajamento público: **7º de 8** (sua taxa 1,5% vs média do grup
 
 | KPI | Resultado | 30 dias anteriores | Meta |
 |---|---|---|---|
-| Novos seguidores | 279 ✅ | 208 | 200 |
-| Alcance | 19.940 ⚠️ (▲ 19,0%) | 16.752 | 30.000 |
-| Impressões | 30.672 (▲ 15,9%) | 26.457 | — |
+| Novos seguidores | 168 ⚠️ | 122 | 200 |
+| Alcance | 10.745 ⚠️ (▲ 19,1%) | 9.024 | 30.000 |
+| Impressões | 16.531 (▲ 16,0%) | 14.250 | — |
 | Engajamento sobre alcance | 5,4% ✅ (▼ 0,8 p.p.) | 6,2% | 4,0% |
-| Visitas ao perfil | 905 (▲ 13,1%) | 800 | — |
-| Salvamentos / compartilhamentos | 126 / 100 | 81 / 70 | — |
+| Visitas ao perfil | 490 (▲ 13,4%) | 432 | — |
+| Salvamentos / compartilhamentos | 67 / 53 | 44 / 38 | — |
 | Posts publicados | 13 ✅ | 7 | 13 |
 
 Engajamento sobre alcance = (curtidas + comentários + salvamentos + compartilhamentos) ÷ alcance, média dos posts. É a régua interna; a comparação com concorrentes usa outra régua, explicada abaixo.
@@ -78,27 +78,27 @@ Engajamento sobre alcance = (curtidas + comentários + salvamentos + compartilha
 ### Desempenho por formato (90 dias)
 | Formato | Engajamento sobre alcance | Alcance médio | Posts |
 |---|---|---|---|
-| Reels | 5,7% | 1.495 | 11 |
-| Carrossel | 5,6% | 1.234 | 10 |
-| Foto | 5,2% | 907 | 11 |
+| Reels | 5,7% | 805 | 11 |
+| Carrossel | 5,5% | 665 | 10 |
+| Foto | 5,3% | 489 | 11 |
 
 Melhores dias por alcance médio: sex (5 posts), qua (5 posts), qui (2 posts) · Melhores horários: 18h, 8h, 9h
 
 ### Top 5 posts (90 dias)
-1. **Cerca elétrica explicada** (Carrossel, sáb 12h) — 8,2% · alcance 1.035 · muitos salvamentos
-2. **Condomínio seguro nas férias** (Reels, ter 18h) — 7,9% · alcance 1.805 · formato forte (Reels), horário bom (18h), muitos salvamentos, muito compartilhado
-3. **Rede laminada vs concertina** (Carrossel, qua 8h) — 7,5% · alcance 1.147 · horário bom (8h), muitos salvamentos
-4. **Rede laminada vs concertina** (Carrossel, qui 9h) — 7,0% · alcance 1.098 · horário bom (9h), muitos salvamentos
-5. **Condomínio seguro nas férias** (Reels, qua 13h) — 6,8% · alcance 1.627 · formato forte (Reels), muito compartilhado
+1. **Cerca elétrica explicada** (Carrossel, sáb 12h) — 8,3% · alcance 557 · muitos salvamentos
+2. **Condomínio seguro nas férias** (Reels, ter 18h) — 7,8% · alcance 972 · formato forte (Reels), horário bom (18h), muitos salvamentos, muito compartilhado
+3. **Rede laminada vs concertina** (Carrossel, qua 8h) — 7,4% · alcance 618 · horário bom (8h), muitos salvamentos
+4. **Rede laminada vs concertina** (Carrossel, qui 9h) — 6,9% · alcance 591 · horário bom (9h), muitos salvamentos
+5. **Caso de cliente: fazenda protegida** (Foto, sáb 13h) — 6,9% · alcance 451 · acima da média da conta
 
 ### Concorrência (90 dias)
 Régua pública, igual para todos: (curtidas + comentários) ÷ seguidores, média por post. Alcance de terceiros não é público.
 
-Posição em engajamento público: **8º de 9** (sua taxa 1,3% vs média do grupo 1,7%).
+Posição em engajamento público: **6º de 9** (sua taxa 1,6% vs média do grupo 1,7%).
 
 | Conta | Seguidores | Posts/semana | Engajamento público | Formato forte |
 |---|---|---|---|---|
-| **@perimetralseguranca** | 3.801 | 2,5 | 1,3% | Reels |
+| **@perimetralseguranca** | 1.777 | 2,5 | 1,6% | Reels |
 | @abcsegurancapatrimonial | 14.160 | 3,3 | 2,3% | Reels |
 | @solutek_ | 5.660 | 2,6 | 1,9% | Reels |
 | @razorconcertinas | 7.695 | 5,1 | 1,8% | Reels |
@@ -110,7 +110,7 @@ Posição em engajamento público: **8º de 9** (sua taxa 1,3% vs média do grup
 
 - O concorrente mais engajado (@abcsegurancapatrimonial) aposta em reels (3,6% por post).
 - Temas que mais estouraram no setor: "Condomínio seguro nas férias", "Antes e depois: concertina", "Equipe certificada e normas".
-- Seu engajamento público (1,3%) está abaixo da média do grupo (1,7%): priorize os formatos e temas acima.
+- Seu engajamento público (1,6%) está abaixo da média do grupo (1,7%): priorize os formatos e temas acima.
 
 ### Tendências para as próximas semanas
 - 20/12/2026: Festas: casa e comércio seguros (em 10 dias)

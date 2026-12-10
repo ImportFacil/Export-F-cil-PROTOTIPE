@@ -6,6 +6,7 @@
 <title>Radar Social — Instagram</title>
 <meta name="claude:search" content="Painel de acompanhamento de duas contas de Instagram gerado por um agente automático, no visual Preline/Tailwind. Mostra KPIs de alcance, seguidores e engajamento, ranking de posts, comparação com concorrentes, radar de tendências, cronograma editorial mensal com aprovação, escolha entre 3 artes por post, exportação para o Google Agenda e relatórios semanal e mensal. Barra lateral com as contas e seções, coluna de insights à direita. Também chamado de dashboard de redes sociais.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/img/modesto-icone.png">
 <link rel="stylesheet" href="assets/css/main.min.css">
 <link rel="stylesheet" href="assets/css/apexcharts.css">
 <script>
@@ -32,7 +33,7 @@
 <!-- Cabeçalho (só no celular) -->
 <header class="lg:hidden fixed top-0 inset-x-0 z-50 h-14 flex items-center justify-between gap-x-3 bg-navbar border-b border-navbar-line px-4">
   <div class="flex items-center gap-x-3">
-    <span class="inline-flex items-center gap-x-2 font-semibold text-foreground"><span class="size-7 rounded-lg bg-primary text-white grid place-items-center text-sm">◎</span>Radar Social</span>
+    <span class="inline-flex items-center gap-x-2 font-semibold text-foreground"><img src="assets/img/modesto-icone.png" alt="" class="size-7 rounded-lg">Radar Social</span>
     <button type="button" class="inline-flex justify-center items-center size-10 text-navbar-nav-foreground rounded-lg hover:bg-navbar-nav-hover focus:outline-hidden" aria-controls="sidebar" aria-label="Abrir navegação" data-hs-overlay="#sidebar">
       <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/><path d="m8 9 3 3-3 3"/></svg>
     </button>
@@ -47,7 +48,7 @@
 <div id="sidebar" class="hs-overlay [--auto-close:lg] hs-overlay-open:translate-x-0 -translate-x-full transition-all duration-300 transform w-64 hidden fixed inset-y-0 start-0 z-60 bg-sidebar border-e border-sidebar-line lg:block lg:translate-x-0" role="dialog" tabindex="-1" aria-label="Navegação">
   <div class="h-full flex flex-col">
     <div class="h-16 flex items-center justify-between gap-x-3 px-5">
-      <span class="inline-flex items-center gap-x-2.5 font-semibold text-foreground"><span class="size-8 rounded-lg bg-primary text-white grid place-items-center">◎</span>Radar Social</span>
+      <span class="inline-flex items-center gap-x-2.5 font-semibold text-foreground"><img src="assets/img/modesto-icone.png" alt="" class="size-8 rounded-lg">Radar Social</span>
       <button type="button" class="lg:hidden inline-flex justify-center items-center size-10 text-sidebar-nav-foreground rounded-lg hover:bg-sidebar-nav-hover" aria-label="Fechar" data-hs-overlay="#sidebar">
         <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 6-12 12"/><path d="m6 6 12 12"/></svg>
       </button>
@@ -173,7 +174,7 @@ async function carregar() {
     painel.emailRelatorios ? h('div', { class: 'mt-1', title: `Relatórios enviados para ${painel.emailRelatorios}` }, 'Relatórios por e-mail ✓') : null);
   const nav = $('#nav-contas');
   for (const c of painel.contas) nav.append(h('a', { href: '#visao', 'data-conta': c.id, class: 'flex items-center gap-x-3 py-2 px-3 text-sm text-sidebar-nav-foreground rounded-lg hover:bg-sidebar-nav-hover', onclick: (e) => { e.preventDefault(); contaId = c.id; ls.set('radar.conta', c.id); ESTADO.postAberto = null; render(); fecharMenuNoCelular(); } },
-    h('span', { class: 'shrink-0 size-7 rounded-lg grid place-items-center text-white text-xs font-semibold', style: `background:${c.cor}` }, c.nome.split(' ').map((p) => p[0]).slice(0, 2).join('')),
+    c.logo?.icone ? h('img', { src: c.logo.icone, alt: '', class: 'shrink-0 size-8 rounded-lg object-cover' }) : h('span', { class: 'shrink-0 size-8 rounded-lg grid place-items-center text-white text-xs font-semibold', style: `background:${c.cor}` }, c.nome.split(' ').map((p) => p[0]).slice(0, 2).join('')),
     h('span', { class: 'min-w-0' }, h('span', { class: 'block truncate font-medium' }, c.nome), h('span', { class: 'block text-xs text-muted-foreground-1' }, '@' + c.handle))));
   for (const a of $('#nav-secoes').children) a.addEventListener('click', fecharMenuNoCelular);
   render();
@@ -183,14 +184,17 @@ function render() {
   if (!painel) return;
   const c = conta();
   corDaConta(c.cor);
+  if (c.logo?.icone) $('link[rel="icon"]').href = c.logo.icone;
   for (const g of ESTADO.graficos) { try { g.destroy(); } catch {} } ESTADO.graficos = [];
   for (const a of $('#nav-contas').children) { a.classList.toggle('bg-sidebar-nav-active', a.dataset.conta === c.id); a.href = '#' + secao(); }
   for (const a of $('#nav-secoes').children) { const ativo = a.dataset.secao === secao(); a.classList.toggle('bg-sidebar-nav-active', ativo); a.classList.toggle('font-medium', ativo); if (ativo) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
   const main = $('#main'); main.replaceChildren();
   const vis = { visao, posts, concorrentes, tendencias, cronograma, relatorios }[secao()] ?? visao;
   const r = c.kpis.resumo;
+  const seguidoresTxt = c.perfilPublico?.aConfirmar ? ` · ${fmt(r.seguidores.valor)} seguidores (número a confirmar)` : ` · ${fmt(r.seguidores.valor)} seguidores`;
   main.append(h('div', { class: 'flex items-start justify-between gap-3 pb-5 border-b border-line-2' },
-    h('div', { class: 'min-w-0' }, h('h1', { class: 'font-semibold text-xl text-foreground truncate' }, c.nome), h('p', { class: 'mt-0.5 text-sm text-muted-foreground-1' }, h('span', { class: 'font-medium text-foreground' }, `@${c.handle}`), ` · ${fmt(r.seguidores.valor)} seguidores`), h('p', { class: 'mt-0.5 text-xs text-muted-foreground-1' }, c.descricaoSegmento)),
+    h('div', { class: 'min-w-0 flex items-start gap-x-3' }, c.logo?.icone ? h('img', { src: c.logo.icone, alt: `Logo ${c.nome}`, class: 'shrink-0 size-12 rounded-xl object-cover' }) : null,
+      h('div', { class: 'min-w-0' }, h('h1', { class: 'font-semibold text-xl text-foreground truncate' }, c.nome), h('p', { class: 'mt-0.5 text-sm text-muted-foreground-1' }, h('a', { href: `https://www.instagram.com/${c.handle}/`, target: '_blank', class: 'font-medium text-foreground hover:underline' }, `@${c.handle}`), seguidoresTxt), h('p', { class: 'mt-0.5 text-xs text-muted-foreground-1' }, c.descricaoSegmento))),
     h('button', { type: 'button', class: 'hidden lg:inline-flex xl:hidden shrink-0 py-1.5 px-2.5 text-xs font-medium text-foreground rounded-lg border border-surface-line bg-surface hover:bg-surface-hover', 'data-hs-overlay': '#insights' }, 'Insights')));
   vis(main, c);
   insightsColuna(c);
@@ -267,7 +271,7 @@ function visao(main, c) {
       series: [{ name: 'Engajamento', data: pf.map((f) => f.valor) }],
       colors: [varToColor(mode === 'dark' ? '--chart-colors-primary-inverse' : '--chart-colors-primary')],
       plotOptions: { bar: { columnWidth: '42%', borderRadius: 4, borderRadiusApplication: 'end', dataLabels: { position: 'top' } } },
-      annotations: { yaxis: [{ y: c.metas.engajamentoPct, borderColor: mode === 'dark' ? '#f87171' : '#dc2626', strokeDashArray: 4, label: { text: `meta ${pc(c.metas.engajamentoPct)}`, position: 'left', textAnchor: 'start', offsetX: 6, offsetY: -4, style: { fontSize: '10px', background: 'transparent', color: mode === 'dark' ? '#f87171' : '#dc2626' }, borderWidth: 0 } }] },
+      annotations: { yaxis: [{ y: c.metas.engajamentoPct, borderColor: mode === 'dark' ? '#f87171' : '#dc2626', strokeDashArray: 4, label: { text: `meta ${pc(c.metas.engajamentoPct)}`, position: 'left', textAnchor: 'start', offsetX: 46, offsetY: -4, style: { fontSize: '10px', background: 'transparent', color: mode === 'dark' ? '#f87171' : '#dc2626' }, borderWidth: 0 } }] },
       dataLabels: { enabled: true, formatter: (v) => pc(v), offsetY: -20, style: { fontSize: '11px', colors: [mode === 'dark' ? '#e5e5e5' : '#262626'] } }, legend: { show: false }, grid: grade(mode),
       xaxis: { categories: pf.map((f) => nomeFormato(f.chave)), axisBorder: { show: false }, axisTicks: { show: false }, labels: { style: rotulos(mode, 'x') } },
       yaxis: { min: 0, max: teto, tickAmount: teto / 2.5, labels: { minWidth: 36, style: rotulos(mode, 'y'), formatter: (v) => pc(v) } },

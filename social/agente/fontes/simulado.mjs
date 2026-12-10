@@ -39,15 +39,18 @@ const pesoDia = (d) => ({ seg: 0.95, ter: 1.1, qua: 1.15, qui: 1.1, sex: 1.0, sa
 
 export function gerarConta(conta, { diasHistorico = 90, hoje = new Date() } = {}) {
   const r = aleatorio(semente(conta.handle));
-  const base = conta.segmento === 'seguranca-eletronica' ? 4800 : 3100;
+  // Base real da conta (config.perfilPublico.seguidores); o histórico simulado termina perto desse número.
+  const alvo = conta.perfilPublico?.seguidores ?? (conta.segmento === 'seguranca-eletronica' ? 4800 : 3100);
+  const escala = Math.sqrt(alvo / 4800); // crescimento cresce com a conta, mas menos que proporcionalmente
+  const base = Math.round(alvo * 0.94);
   let seguidores = base;
   const diario = [];
   const inicio = new Date(hoje); inicio.setDate(inicio.getDate() - diasHistorico);
   for (let i = 0; i < diasHistorico; i++) {
     const d = new Date(inicio); d.setDate(d.getDate() + i);
     const tendencia = 1 + i / diasHistorico * 0.35; // crescimento ao longo do período
-    const novos = inteiro(r, 2, 14) * (DIAS[d.getDay()] === 'dom' ? 0.5 : 1);
-    seguidores += Math.round(novos * tendencia) - inteiro(r, 0, 3);
+    const novos = inteiro(r, 2, 14) * Math.max(0.4, escala) * (DIAS[d.getDay()] === 'dom' ? 0.5 : 1);
+    seguidores += Math.round(novos * tendencia) - Math.round(inteiro(r, 0, 3) * Math.max(0.4, escala));
     const alcance = Math.round(base * entre(r, 0.09, 0.22) * tendencia * pesoDia(DIAS[d.getDay()]));
     diario.push({
       data: iso(d), seguidores, alcance,
@@ -78,6 +81,11 @@ export function gerarConta(conta, { diasHistorico = 90, hoje = new Date() } = {}
     });
   }
   posts.sort((a, b) => a.data.localeCompare(b.data));
+
+  // O histórico termina exatamente no número real de seguidores informado no config.
+  const ajuste = alvo - seguidores;
+  for (const d of diario) d.seguidores += ajuste;
+  seguidores = alvo;
 
   const concorrentes = conta.concorrentes.map((c) => {
     const { handle, nome: nomeC } = typeof c === 'string' ? { handle: c } : c;

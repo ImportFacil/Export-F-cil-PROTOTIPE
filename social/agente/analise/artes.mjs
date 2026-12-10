@@ -20,8 +20,8 @@ const CTAS = {
 };
 
 const PALETAS = {
-  modesto: { marca: '#257de0', escuro: '#0b1f3a', claro: '#f3f7fd', acento: '#f5a623', texto: '#ffffff' },
-  perimetral: { marca: '#6a4ce2', escuro: '#1a1333', claro: '#f5f3fd', acento: '#2fd59b', texto: '#ffffff' },
+  modesto: { marca: '#a02226', escuro: '#2e0a0c', claro: '#fdf3f3', acento: '#f5a623', texto: '#ffffff' },
+  perimetral: { marca: '#ff914d', escuro: '#2b1a0e', claro: '#fff4ec', acento: '#ffd9bf', texto: '#ffffff' },
 };
 
 const semente = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
