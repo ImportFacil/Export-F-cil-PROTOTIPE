@@ -10,7 +10,7 @@ const ESTILOS = {
 };
 
 const DESTAQUES = {
-  'seguranca-eletronica': ['18 filiais', '+30 anos', '+10 marcas', 'MG · RJ · SP', 'Entrega rápida', 'Treinamento grátis'],
+  'seguranca-eletronica': ['{filiais} filiais', '+30 anos', '+10 marcas', 'MG · RJ · SP', 'Entrega rápida', 'Treinamento grátis'],
   'seguranca-perimetral': ['24h', '100% do perímetro', 'Desde 1994', 'Grupo Modesto', 'Instalação certificada', 'Orçamento em 1 dia'],
 };
 
@@ -38,7 +38,7 @@ export function opcoesDeArte(conta, post, { opcoesPorPost = 3, tamanhos = {}, es
     return {
       opcao: i + 1, estilo, nomeEstilo: ESTILOS[estilo]?.nome ?? estilo, descricao: ESTILOS[estilo]?.descricao ?? '',
       titulo, subtitulo: subtitulo(post, conta),
-      destaque: DESTAQUES[seg][(base + i) % DESTAQUES[seg].length],
+      destaque: DESTAQUES[seg][(base + i) % DESTAQUES[seg].length].replace('{filiais}', String(conta.filiais?.length || 18)),
       cta: CTAS[seg][(base + i) % CTAS[seg].length],
       paleta, tamanho, formato: post.formato,
       arquivo: `artes/${conta.id}/${post.data.slice(0, 7)}/${post.id}-${i + 1}.svg`,

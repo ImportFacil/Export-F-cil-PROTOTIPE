@@ -1,9 +1,11 @@
 // Radar de tendências: datas comemorativas dos próximos 60 dias + temas/formatos em alta por segmento.
-// No modo simulado os temas vêm de uma base curada aqui. No modo real, a etapa "pesquisar" do workflow
-// grava social/dados/tendencias-pesquisa.json (pesquisa na web feita pelo agente), e este módulo o incorpora.
+// Os temas vêm de uma base curada aqui. Fase 3: uma etapa de pesquisa na web gravará
+// social/dados/tendencias-pesquisa.json e este módulo passará a usá-lo (o arquivo já é lido se existir).
 //
 // Segmentos: 'seguranca-eletronica' (Modesto: distribuição B2B para instaladores e revendas)
 //            'seguranca-perimetral' (Perimetral: segurança patrimonial e de perímetro para o cliente final)
+
+import { isoLocal, carnaval, blackFriday } from '../util.mjs';
 
 const AMBOS = ['seguranca-eletronica', 'seguranca-perimetral'];
 const ELETRONICA = ['seguranca-eletronica'];
@@ -13,7 +15,7 @@ const DATAS = [
   { mes: 1, dia: 1, nome: 'Ano Novo', segmentos: AMBOS },
   { mes: 1, dia: 15, nome: 'Volta das férias: casa e comércio vazios', segmentos: PERIMETRAL },
   { mes: 1, dia: 20, nome: 'Planejamento do instalador para o ano', segmentos: ELETRONICA },
-  { mes: 2, dia: 14, nome: 'Carnaval: imóvel fechado, perímetro protegido', segmentos: PERIMETRAL },
+  { movel: carnaval, nome: 'Carnaval: imóvel fechado, perímetro protegido', segmentos: PERIMETRAL },
   { mes: 3, dia: 8, nome: 'Dia da Mulher', segmentos: AMBOS },
   { mes: 3, dia: 15, nome: 'Dia do Consumidor', segmentos: ELETRONICA },
   { mes: 5, dia: 1, nome: 'Dia do Trabalhador', segmentos: AMBOS },
@@ -24,7 +26,7 @@ const DATAS = [
   { mes: 7, dia: 16, nome: 'Dia do Comerciante', segmentos: ELETRONICA },
   { mes: 9, dia: 15, nome: 'Dia do Cliente', segmentos: AMBOS },
   { mes: 10, dia: 17, nome: 'Dia do Eletricista', segmentos: ELETRONICA },
-  { mes: 11, dia: 27, nome: 'Black Friday', segmentos: AMBOS },
+  { movel: blackFriday, nome: 'Black Friday', segmentos: AMBOS },
   { mes: 11, dia: 30, nome: 'Dia do Síndico', segmentos: PERIMETRAL },
   { mes: 12, dia: 10, nome: 'Estoque de fim de ano para a revenda', segmentos: ELETRONICA },
   { mes: 12, dia: 20, nome: 'Festas: casa e comércio seguros', segmentos: PERIMETRAL },
@@ -58,23 +60,32 @@ const HASHTAGS = {
 export const ehPerimetral = (conta) => conta.segmento === 'seguranca-perimetral';
 
 export function radarTendencias(conta, { hoje = new Date(), pesquisa = null } = {}) {
-  const datas = DATAS.filter((d) => d.segmentos.includes(conta.segmento)).map((d) => {
-    const ano = d.mes < hoje.getMonth() + 1 || (d.mes === hoje.getMonth() + 1 && d.dia < hoje.getDate()) ? hoje.getFullYear() + 1 : hoje.getFullYear();
-    const data = new Date(ano, d.mes - 1, d.dia);
-    return { ...d, data: data.toISOString().slice(0, 10), emDias: Math.round((data - hoje) / 86400000) };
-  }).filter((d) => d.emDias >= 0 && d.emDias <= 60).sort((a, b) => a.emDias - b.emDias);
+  const hojeDia = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+  const datas = DATAS.filter((d) => d.segmentos.includes(conta.segmento)).flatMap((d) => [hoje.getFullYear(), hoje.getFullYear() + 1].map((ano) => {
+    const data = d.movel ? d.movel(ano) : new Date(ano, d.mes - 1, d.dia);
+    const { movel, ...resto } = d;
+    return { ...resto, mes: data.getMonth() + 1, dia: data.getDate(), data: isoLocal(data), emDias: Math.round((data - hojeDia) / 86400000) };
+  })).filter((d) => d.emDias >= 0 && d.emDias <= 60).sort((a, b) => a.emDias - b.emDias);
 
-  const temas = (pesquisa?.[conta.id]?.temas ?? TEMAS[conta.segmento] ?? TEMAS['seguranca-eletronica']).map((t) => ({
+  const daPesquisa = pesquisa?.[conta.id]?.temas;
+  const temas = (daPesquisa?.length ? daPesquisa : TEMAS[conta.segmento] ?? TEMAS['seguranca-eletronica']).map((t) => ({
     ...t, ideiaPost: ideia(t, conta),
   }));
 
   return {
     atualizadoEm: hoje.toISOString(), fonte: pesquisa ? 'pesquisa-web' : 'base-curada',
-    datas: datas.map((d) => ({ ...d, ideiaPost: `${d.nome}: ${ehPerimetral(conta) ? 'post de utilidade com dica de segurança para a data' : 'oferta ou kit temático para a revenda e o instalador se anteciparem'}` })),
-    temas, hashtags: pesquisa?.[conta.id]?.hashtags ?? HASHTAGS[conta.segmento] ?? HASHTAGS['seguranca-eletronica'],
+    datas: datas.map((d) => ({ ...d, ideiaPost: ehPerimetral(conta) ? 'Post de utilidade com uma dica de segurança ligada à data.' : 'Oferta ou kit temático para a revenda e o instalador se anteciparem.' })),
+    temas, hashtags: hashtags(conta, pesquisa?.[conta.id]?.hashtags),
   };
 }
 
+// Hashtags: as sementes do config primeiro, completadas pela base do segmento (ou pela pesquisa, quando houver).
+function hashtags(conta, daPesquisa) {
+  const semente = (conta.hashtagsSemente ?? []).map((h) => `#${h.replace(/^#/, '')}`);
+  const base = daPesquisa?.length ? daPesquisa : HASHTAGS[conta.segmento] ?? HASHTAGS['seguranca-eletronica'];
+  return [...new Set([...semente, ...base])].slice(0, 10);
+}
+
 function ideia(t, conta) {
-  return `${conta.nome}: ${t.tema.replace(/^Reels |^Carrossel /i, '')} — ${t.formato}, gancho nos 2 primeiros segundos, CTA para o WhatsApp${ehPerimetral(conta) ? '' : ' da filial mais próxima'}.`;
+  return `Gancho nos 2 primeiros segundos e CTA para o WhatsApp${ehPerimetral(conta) ? '' : ' da filial mais próxima'}.`;
 }

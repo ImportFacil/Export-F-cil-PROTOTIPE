@@ -5,7 +5,7 @@ import { gerarConta } from '../fontes/simulado.mjs';
 import { calcularKpis } from '../analise/kpis.mjs';
 import { analisarConcorrentes } from '../analise/concorrentes.mjs';
 import { radarTendencias } from '../analise/tendencias.mjs';
-import { planejarMes, aplicarAprovacoes } from '../analise/planejamento.mjs';
+import { planejarMes, aplicarAprovacoes, mesclarPlanoAnterior } from '../analise/planejamento.mjs';
 import { svgDaArte } from '../analise/artes.mjs';
 import { gerarIcs } from '../integracoes/agenda.mjs';
 import { elegiveis } from '../integracoes/instagram-publicar.mjs';
@@ -40,10 +40,14 @@ test('a análise de concorrentes posiciona a conta e detecta posts fora da curva
   for (const x of c.lista) for (const d of x.destaques) assert.ok(d.vezesMediana >= config.limiares.outlierVezesMediana);
 });
 
-test('o radar só traz datas dos próximos 60 dias', () => {
+test('o radar só traz datas dos próximos 60 dias e calcula as datas móveis', () => {
   const t = radarTendencias(conta, { hoje });
   assert.ok(t.datas.every((d) => d.emDias >= 0 && d.emDias <= 60));
   assert.ok(t.temas.length >= 3 && t.hashtags.length >= 3);
+  const bf = radarTendencias(conta, { hoje: new Date('2027-11-01T12:00:00') }).datas.find((d) => d.nome === 'Black Friday');
+  assert.equal(bf.data, '2027-11-26');
+  const carnaval = radarTendencias(config.contas[1], { hoje: new Date('2027-01-10T12:00:00') }).datas.find((d) => d.nome.startsWith('Carnaval'));
+  assert.equal(carnaval.data, '2027-02-09');
 });
 
 test('o planejamento respeita a meta de posts por semana, com folga para datas especiais', () => {
@@ -80,10 +84,44 @@ test('as aprovações do painel mudam status e arte, e só posts agendados com a
   assert.equal(b.status, 'aprovado');
   const agora = new Date(a.publicacao.agendarPara); agora.setMinutes(agora.getMinutes() + 10);
   assert.equal(elegiveis(p, { agora }).length, 0, 'sem URL pública da arte não publica');
-  a.artes[1].url = 'https://exemplo.com/arte.jpg';
+  a.artes[1].url = 'https://exemplo.com/arte.svg';
+  assert.equal(elegiveis(p, { agora }).length, 0, 'SVG não é aceito pela Meta');
+  a.artes[1].url = a.formato === 'reels' ? 'https://exemplo.com/arte.mp4' : 'https://exemplo.com/arte.jpg';
   assert.deepEqual(elegiveis(p, { agora }).map((x) => x.id), [a.id]);
+  // O status nunca volta: uma aprovação antiga dizendo "aprovado" não rebaixa um post agendado, e publicado não muda.
+  aplicarAprovacoes(p, { posts: { [a.id]: { status: 'aprovado' } } });
+  assert.equal(a.status, 'agendado');
+  a.status = 'publicado'; a.publicacao.publicadoEm = '2027-01-01T20:05:00Z';
+  aplicarAprovacoes(p, { posts: { [a.id]: { status: 'agendado' } } });
+  assert.equal(a.status, 'publicado');
+  assert.equal(elegiveis(p, { agora }).length, 0, 'publicado não publica de novo');
+  // Horário vazio ou em UTC vindo do painel é normalizado para -03:00 ou ignorado.
+  aplicarAprovacoes(p, { posts: { [b.id]: { agendarPara: ':00-03:00' } } });
+  assert.match(b.publicacao.agendarPara, /-03:00$/);
+  aplicarAprovacoes(p, { posts: { [b.id]: { agendarPara: '2027-01-20T21:00:00Z' } } });
+  assert.equal(b.publicacao.agendarPara, '2027-01-20T18:00:00-03:00');
   agora.setHours(agora.getHours() + 3);
   assert.equal(elegiveis(p, { agora, janelaMin: 90 }).length, 0, 'fora da janela não publica');
+});
+
+test('regenerar o plano preserva decisões, URLs de arte e publicações do plano anterior', () => {
+  const k = calcularKpis(dados, conta, { hoje });
+  const t = radarTendencias(conta, { hoje });
+  const anterior = planejarMes(conta, k, t, { mes: 1, ano: 2027, hoje });
+  anterior.posts[0].status = 'publicado'; anterior.posts[0].publicacao.permalink = 'https://instagram.com/p/x';
+  anterior.posts[1].artes[2].url = 'https://exemplo.com/final.jpg'; anterior.posts[1].arteEscolhida = 3; anterior.posts[1].status = 'agendado';
+  const novo = mesclarPlanoAnterior(planejarMes(conta, k, t, { mes: 1, ano: 2027, hoje }), anterior);
+  assert.equal(novo.posts[0].status, 'publicado'); assert.equal(novo.posts[0].publicacao.permalink, 'https://instagram.com/p/x');
+  assert.equal(novo.posts[1].artes[2].url, 'https://exemplo.com/final.jpg'); assert.equal(novo.posts[1].status, 'agendado');
+});
+
+test('o planejamento usa a data fixada e não quebra sem histórico de formato ou sem temas', () => {
+  const k = calcularKpis(dados, conta, { hoje });
+  const t = radarTendencias(conta, { hoje: new Date('2026-02-27T12:00:00') });
+  const p = planejarMes(conta, k, t, { hoje: new Date('2026-02-27T12:00:00') });
+  assert.equal(`${p.ano}-${p.mes}`, '2026-3');
+  const vazio = planejarMes(conta, { ...k, porFormato: [], porDia: [], porHora: [] }, { ...t, temas: [] }, { mes: 1, ano: 2027, hoje });
+  assert.ok(vazio.posts.length > 0 && vazio.posts.every((x) => x.formato && x.nomeFormato !== 'undefined' && !x.artes[0].prompt.includes('undefined')));
 });
 
 test('o .ics traz um evento por post, com fuso de São Paulo e lembretes', () => {
@@ -94,6 +132,7 @@ test('o .ics traz um evento por post, com fuso de São Paulo e lembretes', () =>
   assert.equal((texto.match(/BEGIN:VEVENT/g) ?? []).length, plano.totalPosts);
   assert.ok(texto.includes('DTSTART;TZID=America/Sao_Paulo:2027') && texto.includes('TRIGGER:-PT1440M'));
   assert.ok(texto.split('\r\n').every((l) => Buffer.byteLength(l) <= 75), 'linhas dobradas em 75 octetos');
+  assert.ok(!texto.includes('\uFFFD'), 'emoji inteiro após a dobra');
   const soAprovados = gerarIcs([{ conta, plano }], { apenasAprovados: true, agora: hoje });
   assert.equal(soAprovados.total, 0);
 });

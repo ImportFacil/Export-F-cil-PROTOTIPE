@@ -12,7 +12,7 @@ Tudo em rotinas automáticas, com um painel próprio.
 
 | Pasta | Conteúdo |
 | --- | --- |
-| `agente/` | O agente em Node (sem dependências). `cli.mjs` é a porta de entrada; `config.json` tem o grupo (filiais), as contas, metas, pilares, concorrentes, e-mail, agenda e regras de publicação |
+| `agente/` | O agente em Node (sem dependências). `cli.mjs` é a porta de entrada; `config.json` tem o grupo (filiais), as contas, metas, pilares, concorrentes, e-mail, agenda e regras de publicação; `util.mjs` concentra datas no fuso de São Paulo, formatação pt-BR e datas móveis (Carnaval, Black Friday) |
 | `agente/fontes/` | De onde vêm os dados: `instagram-graph.mjs` (API oficial da Meta) e `simulado.mjs` (90 dias plausíveis, para o protótipo e os testes) |
 | `agente/analise/` | `kpis.mjs`, `concorrentes.mjs`, `tendencias.mjs`, `planejamento.mjs` (calendário + aprovação) e `artes.mjs` (3 opções de arte por post, com prévia em SVG e briefing) |
 | `agente/integracoes/` | `agenda.mjs` (arquivo `.ics` e sincronização com o Google Agenda) e `instagram-publicar.mjs` (publicação pela Graph API só de posts aprovados e agendados) |
@@ -33,7 +33,11 @@ Depois abra `social/painel/index.html` servido por qualquer servidor estático a
 (por exemplo `npx http-server social`), ou veja no GitHub Pages depois do push.
 
 Comandos: `coletar`, `planejar [mes ano]`, `agenda`, `publicar`, `relatorio semanal`, `relatorio mensal`, `tudo`.
-Opções: `--simulado` (ignora o token), `--hoje=AAAA-MM-DD` (fixa a data; útil em testes). Testes: `node --test social/agente/test/*.test.mjs`.
+Opções: `--simulado` (ignora o token), `--hoje=AAAA-MM-DD` (fixa a data; útil em testes), `--refazer` (regenera um plano que já existe,
+preservando status, arte escolhida, URLs de arte e publicações por id de post). Sem `--refazer`, um plano existente nunca é descartado.
+Testes: `node --test social/agente/test/*.test.mjs` (passam em qualquer fuso da máquina).
+
+O painel mostra o mês em curso e o seguinte (quando já planejado), com um seletor de mês no Cronograma.
 
 O painel usa o Tailwind já compilado do Preline Pro (`painel/assets/css/main.min.css`), o JS do Preline e o ApexCharts, copiados do
 pacote de templates; não há etapa de build. Como o CSS compilado só traz as classes que os templates usam, uma classe nova do Tailwind
@@ -61,8 +65,15 @@ que não exista lá não terá efeito: nesses casos o painel usa estilo inline (
    O botão **Google Agenda (.ics)** baixa o cronograma para importar na agenda; com as credenciais do Google o agente cria
    e atualiza os eventos sozinho (um evento por post, lembretes 1 dia e 1 hora antes).
 
-Fluxo de status de cada post: `proposto → aprovado → arte escolhida → agendado → publicado`. Nada é publicado sem passar por
-`agendado`, ter uma arte escolhida com URL pública e estar dentro da janela de 90 minutos do horário marcado.
+Fluxo de status de cada post: `proposto → aprovado → arte escolhida → agendado → publicado`. O status só avança (uma aprovação
+antiga nunca rebaixa um post, e um post publicado não muda). Nada é publicado sem passar por `agendado`, ter uma arte escolhida
+com URL pública em JPEG/PNG (MP4 para Reels; a Meta não aceita SVG), estar dentro da janela de 90 minutos do horário marcado e
+ainda não ter sido publicado. Carrossel usa a arte escolhida mais as outras opções que tiverem URL; o limite da Meta
+(50 publicações por dia) é consultado antes de cada lote.
+
+No painel, as decisões ficam no navegador até serem enviadas ao agente; o contador do botão mostra só o que ainda diverge do que
+o agente já gravou. O modo escuro é opcional: Claro, Escuro ou Automático (segue o sistema), no rodapé da barra lateral e no
+cabeçalho do celular.
 
 ## Rotinas (`social.yml`)
 
@@ -84,7 +95,7 @@ O workflow grava a saída no próprio repositório, como o `ncm.yml` faz com a t
 | --- | --- | --- |
 | Métricas das próprias contas (alcance, impressões, visitas, seguidores, salvos, compartilhamentos) | Instagram Graph API | Só para **conta Profissional ligada a uma Página do Facebook**, com token de longa duração |
 | Concorrentes | Graph API, *Business Discovery* | Só o que é público: seguidores, posts, curtidas, comentários. **Alcance de terceiros não existe** em nenhuma ferramenta; o painel usa (curtidas + comentários) ÷ seguidores para comparar todo mundo na mesma régua |
-| Tendências e áudios em alta | Pesquisa na web pelo agente, gravada em `dados/tendencias-pesquisa.json` | A Meta não libera por API. Enquanto a pesquisa não roda, vale a base curada em `tendencias.mjs` |
+| Tendências e áudios em alta | Base curada em `tendencias.mjs` | A Meta não libera por API. Fase 3: pesquisa semanal na web gravada em `dados/tendencias-pesquisa.json` (o agente já lê o arquivo se existir) |
 | Datas comemorativas | Base em `tendencias.mjs` | Editável; feiras do setor (ISC Brasil, Exposec) entram quando a data do ano for confirmada |
 | Filiais e marcas | Site da Modesto (`config.json` → `grupo`) | 18 unidades consultadas em 10/12/2026 |
 
@@ -93,12 +104,17 @@ Até os segredos existirem, o agente usa a fonte simulada e o painel avisa ("dad
 ## Como ligar os dados reais
 
 1. No Meta Business, confirmar que as duas contas são Profissionais e estão ligadas a uma Página; criar um app com os
-   escopos `instagram_basic`, `instagram_manage_insights`, `instagram_content_publish`, `pages_read_engagement`; gerar um token de longa duração.
+   escopos `instagram_basic`, `instagram_manage_insights`, `instagram_content_publish`, `pages_show_list`, `pages_read_engagement`
+   (e `business_management` se a Página for do Business Manager). Use um **token de Página** (não expira) ou de usuário de sistema;
+   o token de usuário de longa duração vence em 60 dias e pararia a coleta. O agente usa a Graph API v24.0 (`META_GRAPH_VERSAO`
+   muda isso) e as métricas atuais (`views` no lugar de `impressions`/`plays`; visitas ao perfil e cliques vêm como total do período).
 2. Guardar nos segredos do repositório: `META_TOKEN`, `IG_USER_ID_MODESTO`, `IG_USER_ID_PERIMETRAL`.
 3. Para o e-mail: `SMTP_SERVIDOR`, `SMTP_USUARIO`, `SMTP_SENHA` (e `EMAIL_RELATORIOS`, se o destino mudar).
-4. Para o Google Agenda: criar um projeto no Google Cloud com a Calendar API, um cliente OAuth e um refresh token da conta
-   que tem a agenda; guardar `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN` e `GOOGLE_AGENDA_ID`
-   (o id da agenda "Radar Social"; sem ele, usa a agenda principal). Até lá, importe o `.ics` do painel.
+4. Para o Google Agenda: criar um projeto no Google Cloud com a Calendar API, um cliente OAuth com o escopo
+   `https://www.googleapis.com/auth/calendar.events` e um refresh token da conta que tem a agenda. O app OAuth precisa estar
+   publicado ("Em produção"): em modo "Testing" o refresh token vence em 7 dias. Guardar `GOOGLE_CLIENT_ID`,
+   `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN` e `GOOGLE_AGENDA_ID` (o id da agenda "Radar Social"; sem ele, usa a agenda
+   principal). Até lá, importe o `.ics` do painel.
 5. Para publicar, a arte final precisa de uma URL pública (a Graph API baixa a imagem ou o vídeo de lá): o campo `url` de
    cada opção em `planejamento-*.json`. Fase 3: render automático das artes (Orshot ou Canva) a partir do briefing.
 6. Rodar o workflow à mão com a tarefa `tudo`. O painel passa a mostrar "dados oficiais".
@@ -109,7 +125,16 @@ Até os segredos existirem, o agente usa a fonte simulada e o painel avisa ("dad
 | --- | --- | --- |
 | 1 | Agente, painel com KPIs, ranking e relatórios; fonte simulada | **pronta** |
 | 2 | Segmentos, filiais e concorrentes reais; e-mail de destino; 3 artes por post; aprovação no painel; `.ics` e Google Agenda; publicação após aprovação (código pronto, aguarda acessos) | **pronta no código; dados reais dependem dos segredos** |
-| 3 | Render automático das artes com a identidade visual (Orshot/Canva) e upload para URL pública; pesquisa semanal de tendências na web; aprovações sem passar por commit (formulário ou pequeno backend) | próxima |
+| 3 | Render automático das artes em JPEG com a identidade visual (Orshot/Canva) e upload para URL pública; pesquisa semanal de tendências na web; aprovações sem passar por commit (formulário ou pequeno backend); datas de feiras do setor (ISC Brasil, Exposec) | próxima |
+
+## Revisão de qualidade
+
+Em 10/12/2026 seis revisores independentes (código do agente, painel, visual claro/escuro, consistência, integrações e análise de
+dados) apontaram 80 itens; os relevantes foram corrigidos nesta versão: publicação em dobro, plano do mês perdido entre os dias
+1 e 24, regeneração do plano apagando decisões, datas em fuso errado, métricas descontinuadas da Graph API, SVG enviado à Meta,
+`.ics` com emoji partido e `;` sem escape, e-mail do workflow sem remetente, KPIs com janelas misturadas, concorrentes sem dados
+puxando a média, relatório mensal com o mês errado, detalhe do post fechando a cada clique, cores da conta que não chegavam aos
+gráficos, contraste no modo escuro e telas densas no celular.
 
 ## Pontos a confirmar
 

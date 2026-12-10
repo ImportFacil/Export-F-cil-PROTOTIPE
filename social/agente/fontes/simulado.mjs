@@ -25,7 +25,7 @@ function aleatorio(s) {
 const escolher = (r, lista) => lista[Math.floor(r() * lista.length)];
 const entre = (r, min, max) => min + r() * (max - min);
 const inteiro = (r, min, max) => Math.round(entre(r, min, max));
-const iso = (d) => d.toISOString().slice(0, 10);
+import { isoLocal as iso } from '../util.mjs';
 
 const TEMAS = {
   'seguranca-eletronica': ['Lançamento Hikvision na bancada', 'Kit CFTV para revenda', 'Dica técnica: cabeamento e conectores', 'Bastidores do CD de Varginha', 'Treinamento certificado para instaladores', 'Controle de acesso Control iD', 'Automatizador Garen: instalação em 60s', 'Caso de cliente: revenda parceira', 'Oferta da semana para instalador', 'Nova filial: visite a loja'],
@@ -89,7 +89,7 @@ export function gerarConta(conta, { diasHistorico = 90, hoje = new Date() } = {}
     for (let i = 0; i < n; i++) {
       const d = new Date(inicio); d.setDate(d.getDate() + Math.floor(entre(rc, 0, diasHistorico)));
       const formato = escolher(rc, FORMATOS);
-      const basePost = seg * entre(rc, 0.01, 0.03) * pesoFormato[formato];
+      const basePost = seg * entre(rc, 0.004, 0.015) * pesoFormato[formato]; // escala comparável à régua pública da conta própria
       const viral = rc() < 0.06 ? entre(rc, 3, 6) : 1;
       const curtidas = Math.round(basePost * viral);
       postsC.push({

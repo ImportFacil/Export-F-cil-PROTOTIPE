@@ -19,6 +19,12 @@
 .md h1{font-weight:500;font-size:1.125rem}.md h2{font-weight:500;margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--color-line-2)}.md h3{font-size:.875rem;font-weight:500;margin-top:.9rem;color:var(--color-muted-foreground-1)}
 .md p,.md li{font-size:.875rem;margin-top:.35rem}.md ul{padding-left:1.1rem;list-style:disc}.md table{width:100%;font-size:.8125rem;margin-top:.6rem;border-collapse:collapse}.md th{text-align:left;font-weight:500;color:var(--color-muted-foreground-1);padding:.4rem .5rem;border-bottom:1px solid var(--color-line-2)}.md td{padding:.4rem .5rem;border-bottom:1px solid var(--color-line-2)}.md a{color:var(--color-primary);text-decoration:underline}.md hr{border:0;border-top:1px solid var(--color-line-2);margin:1rem 0}
 .celula{border:2px solid var(--color-layer)}
+/* Utilidades responsivas que o CSS compilado do template não traz */
+@media (max-width:767px){.so-md{display:none!important}}
+@media (min-width:768px){.so-cel{display:none!important}}
+.col-sec{display:none}@media (min-width:1600px){.col-sec{display:table-cell}}
+.grade-conc{display:grid;align-items:center;gap:0 1rem;grid-template-columns:minmax(0,15rem) minmax(0,1fr) 5rem 5rem 9rem}
+#insights-corpo{scrollbar-width:thin}
 </style>
 </head>
 <body class="bg-background font-sans">
@@ -27,11 +33,14 @@
 <header class="lg:hidden fixed top-0 inset-x-0 z-50 h-14 flex items-center justify-between gap-x-3 bg-navbar border-b border-navbar-line px-4">
   <div class="flex items-center gap-x-3">
     <span class="inline-flex items-center gap-x-2 font-semibold text-foreground"><span class="size-7 rounded-lg bg-primary text-white grid place-items-center text-sm">◎</span>Radar Social</span>
-    <button type="button" class="inline-flex justify-center items-center size-8 text-navbar-nav-foreground rounded-lg hover:bg-navbar-nav-hover focus:outline-hidden" aria-controls="sidebar" aria-label="Abrir navegação" data-hs-overlay="#sidebar">
+    <button type="button" class="inline-flex justify-center items-center size-10 text-navbar-nav-foreground rounded-lg hover:bg-navbar-nav-hover focus:outline-hidden" aria-controls="sidebar" aria-label="Abrir navegação" data-hs-overlay="#sidebar">
       <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/><path d="m8 9 3 3-3 3"/></svg>
     </button>
   </div>
-  <button type="button" class="py-1.5 px-2.5 text-xs font-medium text-foreground rounded-lg border border-transparent hover:bg-muted-hover" aria-controls="insights" data-hs-overlay="#insights">Insights</button>
+  <div class="flex items-center gap-x-1">
+    <button type="button" id="tema-cabecalho" class="inline-flex justify-center items-center size-10 text-navbar-nav-foreground rounded-lg hover:bg-navbar-nav-hover" aria-label="Alternar modo claro e escuro" title="Modo claro / escuro">◐</button>
+    <button type="button" class="py-2 px-3 text-xs font-medium text-foreground rounded-lg border border-transparent hover:bg-muted-hover" aria-controls="insights" data-hs-overlay="#insights">Insights</button>
+  </div>
 </header>
 
 <!-- Barra lateral -->
@@ -39,7 +48,7 @@
   <div class="h-full flex flex-col">
     <div class="h-16 flex items-center justify-between gap-x-3 px-5">
       <span class="inline-flex items-center gap-x-2.5 font-semibold text-foreground"><span class="size-8 rounded-lg bg-primary text-white grid place-items-center">◎</span>Radar Social</span>
-      <button type="button" class="lg:hidden inline-flex justify-center items-center size-8 text-sidebar-nav-foreground rounded-lg hover:bg-sidebar-nav-hover" aria-label="Fechar" data-hs-overlay="#sidebar">
+      <button type="button" class="lg:hidden inline-flex justify-center items-center size-10 text-sidebar-nav-foreground rounded-lg hover:bg-sidebar-nav-hover" aria-label="Fechar" data-hs-overlay="#sidebar">
         <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 6-12 12"/><path d="m6 6 12 12"/></svg>
       </button>
     </div>
@@ -58,14 +67,19 @@
     </div>
     <div class="p-4 border-t border-sidebar-divider">
       <div id="fonte" class="text-xs text-muted-foreground-1">carregando…</div>
-      <button type="button" id="tema" class="mt-3 py-1.5 px-2.5 w-full inline-flex items-center justify-center gap-x-1.5 text-xs font-medium rounded-lg bg-surface border border-surface-line text-surface-foreground hover:bg-surface-hover">◐ Alternar tema</button>
+      <p class="mt-3 text-xs text-muted-foreground-1">Aparência</p>
+      <div id="tema" class="mt-1 p-0.5 grid grid-cols-3 gap-0.5 bg-surface border border-surface-line rounded-lg" role="group" aria-label="Modo de cores">
+        <button type="button" data-tema="light" class="py-1.5 text-xs font-medium rounded-md text-muted-foreground-1 hover:text-foreground">☀ Claro</button>
+        <button type="button" data-tema="dark" class="py-1.5 text-xs font-medium rounded-md text-muted-foreground-1 hover:text-foreground">☾ Escuro</button>
+        <button type="button" data-tema="auto" class="py-1.5 text-xs font-medium rounded-md text-muted-foreground-1 hover:text-foreground">Auto</button>
+      </div>
     </div>
   </div>
 </div>
 
 <main id="content" class="lg:ps-64 xl:pe-88 pt-14 lg:pt-0">
   <div class="min-h-dvh pb-16">
-    <div id="main" class="max-w-6xl mx-auto px-4 py-6 sm:px-6 lg:px-8"><p class="text-sm text-muted-foreground-1">Carregando dados…</p></div>
+    <div id="main" class="max-w-6xl mx-auto px-4 py-6 sm:px-6 lg:px-8 space-y-6"><p class="text-sm text-muted-foreground-1">Carregando dados…</p></div>
   </div>
 
   <!-- Coluna de insights -->
@@ -73,7 +87,7 @@
     <div class="xl:hidden absolute top-3 -inset-s-3.5 z-10">
       <button type="button" class="inline-flex justify-center items-center size-7 bg-layer border border-layer-line text-muted-foreground-1 rounded-full hover:bg-muted-hover" aria-label="Fechar" data-hs-overlay="#insights"><svg class="shrink-0 size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
     </div>
-    <div id="insights-corpo" class="h-full pb-16 flex flex-col overflow-y-auto"></div>
+    <div id="insights-corpo" class="h-full pb-24 flex flex-col overflow-y-auto"></div>
   </div>
 </main>
 
@@ -86,132 +100,179 @@
 const $ = (s, el = document) => el.querySelector(s);
 const h = (tag, attrs = {}, ...filhos) => {
   const el = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) { if (v == null) continue; if (k === 'class') el.className = v; else if (k.startsWith('on')) el.addEventListener(k.slice(2), v); else if (k === 'html') el.innerHTML = v; else el.setAttribute(k, v); }
-  for (const f of filhos.flat()) if (f != null) el.append(f.nodeType ? f : document.createTextNode(String(f)));
+  for (const [k, v] of Object.entries(attrs)) { if (v == null || v === false) continue; if (k === 'class') el.className = v; else if (k.startsWith('on')) el.addEventListener(k.slice(2), v); else if (k === 'html') el.innerHTML = v; else el.setAttribute(k, v === true ? '' : v); }
+  for (const f of filhos.flat()) if (f != null && f !== false) el.append(f.nodeType ? f : document.createTextNode(String(f)));
   return el;
 };
 const fmt = (n) => n == null ? '—' : Number(n).toLocaleString('pt-BR');
 const fmtK = (n) => n >= 10000 ? (n / 1000).toFixed(0) + ' mil' : n >= 1000 ? (n / 1000).toFixed(1).replace('.', ',') + ' mil' : fmt(n);
-const pc = (n) => String(n).replace('.', ',') + '%';
+const dec1 = (n) => Number(n).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const pc = (n) => n == null ? '—' : dec1(n) + '%';
 const dataBR = (iso) => iso.slice(0, 10).split('-').reverse().join('/');
+const dataCurta = (iso) => { const [a, m, d] = iso.slice(0, 10).split('-'); return `${d}/${m}`; };
+const horaDe = (iso) => iso.slice(11, 16).replace(/^(\d\d):00$/, '$1h');
+const emDias = (n) => (n === 0 ? 'hoje' : n === 1 ? 'amanhã' : `em ${n} dias`);
 const nomeFormato = (f) => ({ reels: 'Reels', carrossel: 'Carrossel', foto: 'Foto', stories: 'Stories' })[f] ?? f;
 const DIAS = { dom: 'Dom', seg: 'Seg', ter: 'Ter', qua: 'Qua', qui: 'Qui', sex: 'Sex', sab: 'Sáb' };
 const ORDEM_DIAS = ['seg', 'ter', 'qua', 'qui', 'sex', 'sab', 'dom'];
 const ls = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
-const CHIP = { reels: 'bg-primary-100 text-primary-800 dark:bg-primary-500/10 dark:text-primary-500', carrossel: 'bg-violet-100 text-violet-800 dark:bg-violet-500/10 dark:text-violet-500', foto: 'bg-neutral-100 text-neutral-800 dark:bg-neutral-500/10 dark:text-neutral-400', stories: 'bg-amber-100 text-amber-800 dark:bg-amber-500/10 dark:text-amber-500' };
+// Cores com contraste conferido nos dois modos (classes existentes no CSS compilado).
+const CHIP = { reels: 'bg-blue-100 text-blue-800 dark:bg-blue-500/10 dark:text-blue-500', carrossel: 'bg-violet-100 text-violet-800 dark:bg-violet-900/30 dark:text-purple-300', foto: 'bg-neutral-100 text-neutral-800 dark:bg-neutral-700/50 dark:text-neutral-300', stories: 'bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-400' };
 const chip = (f, texto) => h('span', { class: `py-0.5 px-2 inline-flex items-center text-xs font-medium rounded-full ${CHIP[f] ?? CHIP.foto}` }, texto ?? nomeFormato(f));
+const STATUS = {
+  proposto: { rotulo: 'Proposto', cls: 'border-blue-600 bg-blue-100 text-blue-800 dark:bg-blue-500/10 dark:text-blue-500' },
+  aprovado: { rotulo: 'Aprovado', cls: 'border-emerald-600 bg-emerald-100 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-400' },
+  'arte escolhida': { rotulo: 'Arte escolhida', cls: 'border-amber-400 bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-400' },
+  agendado: { rotulo: 'Agendado', cls: 'border-violet-700 bg-violet-100 text-violet-800 dark:bg-violet-900/30 dark:text-purple-300' },
+  publicado: { rotulo: 'Publicado', cls: 'border-neutral-700 bg-neutral-100 text-neutral-700 dark:bg-neutral-700/50 dark:text-neutral-300' },
+};
+const chipStatus = (s) => h('span', { class: `py-0.5 px-2 inline-flex items-center text-xs font-medium rounded-full border-s-4 ${STATUS[s]?.cls ?? STATUS.proposto.cls}` }, STATUS[s]?.rotulo ?? s);
 const modo = () => document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+const botao = (texto, onclick, estilo = 'bg-primary text-white hover:opacity-90', extra = {}) => h('button', { type: 'button', class: `py-1.5 px-2.5 inline-flex items-center gap-x-1 text-xs font-medium rounded-lg ${estilo}`, onclick, ...extra }, texto);
+const botaoClaro = 'bg-surface border border-surface-line text-foreground hover:bg-layer';
+const vazio = (titulo, texto, comando) => h('div', { class: 'p-6 bg-layer border border-layer-line rounded-xl text-center' }, h('p', { class: 'text-2xl' }, '◎'), h('h2', { class: 'mt-2 font-medium text-foreground' }, titulo), h('p', { class: 'mt-1 text-sm text-muted-foreground-1' }, texto), comando ? h('details', { class: 'mt-3 text-xs text-muted-foreground-1' }, h('summary', { class: 'cursor-pointer' }, 'Para o técnico'), h('code', { class: 'block mt-1' }, comando)) : null);
 
 let painel = null, contaId = ls.get('radar.conta', null), baseDados = '..';
-const secao = () => (location.hash || '#visao').slice(1);
+const ESTADO = { postAberto: null, graficos: [] };
+const secao = () => (location.hash || '#visao').slice(1).split('/')[0];
 const conta = () => painel.contas.find((c) => c.id === contaId) ?? painel.contas[0];
 
-$('#tema').onclick = () => { const novo = modo() === 'dark' ? 'light' : 'dark'; localStorage.setItem('hs_theme', novo); document.documentElement.classList.toggle('dark', novo === 'dark'); document.documentElement.classList.toggle('light', novo === 'light'); render(); };
+// ---------- Tema: claro, escuro ou automático (segue o sistema) ----------
+function aplicarTema(valor) {
+  localStorage.setItem('hs_theme', valor);
+  const dark = valor === 'dark' || (valor === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.classList.toggle('dark', dark); document.documentElement.classList.toggle('light', !dark);
+  for (const b of $('#tema').children) { const ativo = b.dataset.tema === valor; b.classList.toggle('bg-layer', ativo); b.classList.toggle('text-foreground', ativo); b.classList.toggle('shadow-2xs', ativo); b.setAttribute('aria-pressed', ativo); }
+  $('#tema-cabecalho').textContent = dark ? '☀' : '☾';
+  if (painel) render();
+}
+for (const b of $('#tema').children) b.onclick = () => aplicarTema(b.dataset.tema);
+$('#tema-cabecalho').onclick = () => aplicarTema(modo() === 'dark' ? 'light' : 'dark');
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (localStorage.getItem('hs_theme') === 'auto') aplicarTema('auto'); });
+aplicarTema(localStorage.getItem('hs_theme') || 'auto');
+
+// Cor da conta: o CSS compilado deriva tudo (botões, chips, gráficos) das variáveis --primary-*.
+// Tons gerados em hexadecimal (o helper de gráficos do template não lê color-mix()).
+const misturar = (hex, alvo, peso) => { const c = (i) => parseInt(hex.slice(i, i + 2), 16); const t = alvo === 'white' ? 255 : 0; return '#' + [c(1), c(3), c(5)].map((v) => Math.round(v * (1 - peso) + t * peso).toString(16).padStart(2, '0')).join(''); };
+function corDaConta(cor) {
+  const r = document.documentElement.style;
+  r.setProperty('--primary-600', cor); r.setProperty('--primary-500', misturar(cor, 'white', 0.12));
+  r.setProperty('--primary-700', misturar(cor, 'black', 0.2)); r.setProperty('--primary-800', misturar(cor, 'black', 0.35));
+  r.setProperty('--primary-400', misturar(cor, 'white', 0.35)); r.setProperty('--primary-300', misturar(cor, 'white', 0.55)); r.setProperty('--primary-100', misturar(cor, 'white', 0.86));
+}
+
+function fecharMenuNoCelular() { if (!matchMedia('(min-width: 1024px)').matches) window.HSOverlay?.close?.($('#sidebar')); }
 
 async function carregar() {
   for (const base of ['..', '.']) { try { const r = await fetch(`${base}/dados/painel.json`); if (r.ok) { painel = await r.json(); baseDados = base; break; } } catch {} }
-  if (!painel) { $('#main').innerHTML = '<p class="text-sm text-muted-foreground-1">Não encontrei <code>dados/painel.json</code>. Rode <code>node social/agente/cli.mjs coletar</code>.</p>'; return; }
+  if (!painel) { $('#main').replaceChildren(vazio('Os dados ainda não chegaram', 'O agente ainda não gerou o painel. Ele roda todos os dias às 7h23; se acabou de ser instalado, peça ao técnico para rodar a coleta.', 'node social/agente/cli.mjs coletar')); return; }
   const simulado = painel.fonte === 'simulado';
-  $('#fonte').innerHTML = `<span class="inline-flex items-center gap-x-1.5 py-1 px-2 rounded-full text-xs font-medium ${simulado ? 'bg-amber-100 text-amber-800 dark:bg-amber-500/10 dark:text-amber-500' : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-500'}">● ${simulado ? 'dados simulados' : painel.fonte === 'misto' ? 'parte oficial' : 'dados oficiais'}</span><div class="mt-2">Atualizado em ${new Date(painel.geradoEm).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}</div>${painel.emailRelatorios ? `<div class="mt-1 truncate" title="${painel.emailRelatorios}">Relatórios: ${painel.emailRelatorios}</div>` : ''}`;
+  const fonte = $('#fonte'); fonte.replaceChildren(
+    h('span', { class: `inline-flex items-center gap-x-1.5 py-1 px-2 rounded-full text-xs font-medium ${simulado ? 'bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-400' : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-400'}` }, `● ${simulado ? 'dados simulados' : painel.fonte === 'misto' ? 'parte oficial' : 'dados oficiais'}`),
+    h('div', { class: 'mt-2' }, `Atualizado em ${new Date(painel.geradoEm).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}`),
+    painel.emailRelatorios ? h('div', { class: 'mt-1', title: `Relatórios enviados para ${painel.emailRelatorios}` }, 'Relatórios por e-mail ✓') : null);
   const nav = $('#nav-contas');
-  for (const c of painel.contas) nav.append(h('a', { href: '#' + secao(), 'data-conta': c.id, class: 'flex items-center gap-x-3 py-2 px-3 text-sm text-sidebar-nav-foreground rounded-lg hover:bg-sidebar-nav-hover', onclick: (e) => { e.preventDefault(); contaId = c.id; ls.set('radar.conta', c.id); render(); } },
+  for (const c of painel.contas) nav.append(h('a', { href: '#visao', 'data-conta': c.id, class: 'flex items-center gap-x-3 py-2 px-3 text-sm text-sidebar-nav-foreground rounded-lg hover:bg-sidebar-nav-hover', onclick: (e) => { e.preventDefault(); contaId = c.id; ls.set('radar.conta', c.id); ESTADO.postAberto = null; render(); fecharMenuNoCelular(); } },
     h('span', { class: 'shrink-0 size-7 rounded-lg grid place-items-center text-white text-xs font-semibold', style: `background:${c.cor}` }, c.nome.split(' ').map((p) => p[0]).slice(0, 2).join('')),
     h('span', { class: 'min-w-0' }, h('span', { class: 'block truncate font-medium' }, c.nome), h('span', { class: 'block text-xs text-muted-foreground-1' }, '@' + c.handle))));
+  for (const a of $('#nav-secoes').children) a.addEventListener('click', fecharMenuNoCelular);
   render();
 }
 
 function render() {
+  if (!painel) return;
   const c = conta();
-  document.documentElement.style.setProperty('--color-primary', c.cor);
-  for (const a of $('#nav-contas').children) a.classList.toggle('bg-sidebar-nav-active', a.dataset.conta === c.id);
-  for (const a of $('#nav-secoes').children) { const ativo = a.dataset.secao === secao(); a.classList.toggle('bg-sidebar-nav-active', ativo); a.classList.toggle('font-medium', ativo); a.setAttribute('aria-current', ativo ? 'page' : 'false'); }
-  const main = $('#main'); main.innerHTML = '';
+  corDaConta(c.cor);
+  for (const g of ESTADO.graficos) { try { g.destroy(); } catch {} } ESTADO.graficos = [];
+  for (const a of $('#nav-contas').children) { a.classList.toggle('bg-sidebar-nav-active', a.dataset.conta === c.id); a.href = '#' + secao(); }
+  for (const a of $('#nav-secoes').children) { const ativo = a.dataset.secao === secao(); a.classList.toggle('bg-sidebar-nav-active', ativo); a.classList.toggle('font-medium', ativo); if (ativo) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
+  const main = $('#main'); main.replaceChildren();
   const vis = { visao, posts, concorrentes, tendencias, cronograma, relatorios }[secao()] ?? visao;
   const r = c.kpis.resumo;
-  main.append(h('div', { class: 'flex flex-wrap items-start justify-between gap-3 pb-5 border-b border-line-2' },
-    h('div', {}, h('h1', { class: 'font-medium text-lg text-foreground' }, c.nome), h('p', { class: 'mt-0.5 text-sm text-muted-foreground-1' }, `@${c.handle} · ${c.descricaoSegmento}`)),
-    h('div', { class: 'flex items-center gap-x-2' }, h('span', { class: 'py-1.5 px-2.5 inline-flex items-center gap-x-1.5 text-xs text-muted-foreground-1 tabular-nums bg-surface border border-surface-line rounded-lg' }, `${fmt(r.seguidores.valor)} seguidores`),
-      h('button', { type: 'button', class: 'xl:hidden py-1.5 px-2.5 text-xs font-medium text-foreground rounded-lg border border-surface-line bg-surface hover:bg-surface-hover', 'data-hs-overlay': '#insights' }, 'Insights'))));
+  main.append(h('div', { class: 'flex items-start justify-between gap-3 pb-5 border-b border-line-2' },
+    h('div', { class: 'min-w-0' }, h('h1', { class: 'font-semibold text-xl text-foreground truncate' }, c.nome), h('p', { class: 'mt-0.5 text-sm text-muted-foreground-1' }, h('span', { class: 'font-medium text-foreground' }, `@${c.handle}`), ` · ${fmt(r.seguidores.valor)} seguidores`), h('p', { class: 'mt-0.5 text-xs text-muted-foreground-1' }, c.descricaoSegmento)),
+    h('button', { type: 'button', class: 'hidden lg:inline-flex xl:hidden shrink-0 py-1.5 px-2.5 text-xs font-medium text-foreground rounded-lg border border-surface-line bg-surface hover:bg-surface-hover', 'data-hs-overlay': '#insights' }, 'Insights')));
   vis(main, c);
   insightsColuna(c);
   window.HSStaticMethods?.autoInit?.();
 }
-addEventListener('hashchange', render);
+addEventListener('hashchange', () => { ESTADO.postAberto = null; render(); });
 
 // ---------- Coluna de insights (vitórias, alertas, melhor dia, datas) ----------
 function insightsColuna(c) {
-  const corpo = $('#insights-corpo'); corpo.innerHTML = '';
+  const corpo = $('#insights-corpo'); corpo.replaceChildren();
   const itens = [...c.kpis.vitorias.map((t) => ({ nivel: 'good', texto: t })), ...c.kpis.alertas, ...c.concorrentes.alertas.slice(0, 2).map((a) => ({ ...a, nivel: 'info' }))];
   corpo.append(secaoLateral('O que mudou', listaInsights(itens.slice(0, 6))));
   const max = Math.max(...c.kpis.porDia.map((d) => d.valor)) || 1, melhor = c.kpis.porDia[0]?.chave;
-  corpo.append(secaoLateral('Alcance por dia da semana', h('dl', { class: 'mt-4 space-y-2.5' }, ORDEM_DIAS.map((d) => { const x = c.kpis.porDia.find((y) => y.chave === d); const forte = d === melhor; return h('div', { class: 'grid items-center gap-x-3', style: 'grid-template-columns:2rem minmax(0,1fr) 3.5rem' },
+  corpo.append(secaoLateral('Alcance por dia da semana', h('dl', { class: 'mt-4 space-y-2.5' }, ORDEM_DIAS.map((d) => { const x = c.kpis.porDia.find((y) => y.chave === d); const forte = d === melhor; return h('div', { class: 'grid items-center gap-x-3', style: 'grid-template-columns:2rem minmax(0,1fr) 3.5rem', title: x ? `${x.n} post(s)` : 'sem posts' },
     h('dt', { class: 'text-xs ' + (forte ? 'font-medium text-foreground' : 'text-muted-foreground-1') }, DIAS[d]),
     h('dd', { class: 'relative h-2 bg-surface rounded-full' }, h('span', { class: `block h-full rounded-full ${forte ? 'bg-primary' : 'bg-primary/40'}`, style: `width:${x ? (x.valor / max) * 100 : 0}%` })),
-    h('dd', { class: 'text-end text-xs tabular-nums ' + (forte ? 'font-medium text-foreground' : 'text-foreground') }, x ? fmtK(x.valor) : '—')); })), `média de ${c.kpis.ranking.length} posts`));
-  corpo.append(secaoLateral('Melhores horários', h('div', { class: 'mt-3 flex flex-wrap gap-2' }, c.kpis.porHora.slice(0, 4).map((x, i) => h('span', { class: `py-1 px-2.5 text-xs rounded-lg border ${i === 0 ? 'bg-primary text-white border-transparent' : 'bg-surface border-surface-line text-foreground'}` }, `${x.chave}h · ${fmtK(x.valor)}`)))));
-  corpo.append(secaoLateral('Próximas datas', h('ul', { class: 'mt-3 space-y-2' }, c.tendencias.datas.slice(0, 4).map((d) => h('li', { class: 'flex items-center justify-between gap-x-3 text-sm' }, h('span', { class: 'min-w-0 truncate text-foreground' }, d.nome), h('span', { class: 'shrink-0 text-xs text-muted-foreground-1 tabular-nums' }, `em ${d.emDias} d`))))));
+    h('dd', { class: 'text-end text-xs tabular-nums ' + (forte ? 'font-medium text-foreground' : 'text-foreground') }, x ? fmtK(x.valor) : '—')); })), `alcance médio por post · ${c.kpis.ranking.length} posts em 90 dias`));
+  corpo.append(secaoLateral('Melhores horários', c.kpis.porHora.length ? h('div', { class: 'mt-3 flex flex-wrap gap-2' }, c.kpis.porHora.slice(0, 4).map((x, i) => h('span', { class: `py-1 px-2.5 text-xs rounded-lg border ${i === 0 ? 'bg-primary text-white border-transparent' : 'bg-surface border-surface-line text-foreground'}`, title: `${x.n} posts` }, `${x.chave}h · ${fmtK(x.valor)}`))) : h('p', { class: 'mt-3 text-sm text-muted-foreground-1' }, 'Ainda sem base suficiente (3 posts por horário).'), 'alcance médio, horários com 3+ posts'));
+  corpo.append(secaoLateral('Próximas datas', h('ul', { class: 'mt-3 space-y-2' }, c.tendencias.datas.slice(0, 4).map((d) => h('li', { class: 'flex items-center justify-between gap-x-3 text-sm' }, h('span', { class: 'min-w-0 truncate text-foreground', title: d.nome }, d.nome), h('span', { class: 'shrink-0 text-xs text-muted-foreground-1 tabular-nums' }, `${dataCurta(d.data)} · ${emDias(d.emDias)}`))))));
 }
-const secaoLateral = (titulo, corpo, sub) => h('section', { class: 'px-5 py-5 border-b border-sidebar-divider' }, h('div', { class: 'flex items-baseline justify-between gap-3' }, h('h2', { class: 'font-medium text-foreground' }, titulo), sub ? h('p', { class: 'shrink-0 text-xs text-muted-foreground-1' }, sub) : null), corpo);
-const ICONE = { good: ['✓', 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-500'], atencao: ['!', 'bg-amber-100 text-amber-800 dark:bg-amber-500/10 dark:text-amber-500'], serio: ['!!', 'bg-red-100 text-red-800 dark:bg-red-500/10 dark:text-red-500'], info: ['i', 'bg-sky-100 text-sky-800 dark:bg-sky-500/10 dark:text-sky-500'] };
+const secaoLateral = (titulo, corpo, sub) => h('section', { class: 'px-5 py-5 border-b border-sidebar-divider' }, h('h2', { class: 'font-medium text-foreground' }, titulo), sub ? h('p', { class: 'mt-0.5 text-xs text-muted-foreground-1' }, sub) : null, corpo);
+const ICONE = { good: ['✓', 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-400'], atencao: ['!', 'bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-400'], serio: ['!!', 'bg-red-100 text-red-800 dark:bg-red-500/10 dark:text-red-400'], info: ['i', 'bg-sky-100 text-sky-800 dark:bg-sky-500/10 dark:text-sky-500'], dica: ['★', 'bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-400'] };
 function listaInsights(itens) {
   if (!itens.length) return h('p', { class: 'mt-3 text-sm text-muted-foreground-1' }, 'Nada a destacar.');
-  return h('ul', { class: 'mt-3 space-y-2' }, itens.map((a) => { const [ic, cls] = ICONE[a.nivel] ?? ICONE.info; return h('li', { class: 'p-3 flex gap-x-3 bg-layer border border-layer-line rounded-xl' }, h('span', { class: `shrink-0 size-8 flex justify-center items-center text-xs font-semibold rounded-lg ${cls}` }, ic), h('span', { class: 'min-w-0 text-sm text-foreground' }, a.texto)); }));
+  return h('ul', { class: 'mt-3 space-y-2' }, itens.map((a) => { const [ic, cls] = ICONE[a.nivel] ?? ICONE.info; return h('li', { class: 'p-3 flex gap-x-3 bg-layer border border-layer-line rounded-xl' }, h('span', { class: `shrink-0 size-8 flex justify-center items-center text-xs font-semibold rounded-lg ${cls}`, 'aria-hidden': 'true' }, ic), h('span', { class: 'min-w-0 text-sm text-foreground' }, a.url ? h('a', { href: a.url, target: '_blank', class: 'hover:underline' }, a.texto) : a.texto)); }));
 }
 
 // ---------- Visão geral ----------
 const card = (...filhos) => h('div', { class: 'p-5 bg-layer border border-layer-line rounded-xl min-w-0' }, ...filhos);
-const titulo = (t, sub) => h('div', { class: 'flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1' }, h('h2', { class: 'font-medium text-foreground' }, t), sub ? h('p', { class: 'text-xs text-muted-foreground-1' }, sub) : null);
-const variacao = (v, sufixo = 'vs 30 dias antes') => v == null ? null : h('span', { class: `mt-1 inline-flex items-center gap-x-1 text-xs tabular-nums ${v > 0 ? 'text-emerald-600 dark:text-emerald-500' : v < 0 ? 'text-red-600 dark:text-red-500' : 'text-muted-foreground-1'}` }, `${v > 0 ? '↑' : v < 0 ? '↓' : '='} ${Math.abs(v)}% ${sufixo}`);
+const titulo = (t, sub) => h('div', {}, h('h2', { class: 'font-medium text-base text-foreground' }, t), sub ? h('p', { class: 'mt-0.5 text-xs text-muted-foreground-1' }, sub) : null);
+const variacao = (v, sufixo = 'vs 30 dias antes', pp = false) => h('span', { class: `mt-1 block min-h-4 text-xs tabular-nums ${v == null ? 'text-muted-foreground-1' : v > 0 ? 'text-emerald-600 dark:text-emerald-400' : v < 0 ? 'text-red-600 dark:text-red-400' : 'text-muted-foreground-1'}` }, v == null ? '' : `${v > 0 ? '↑' : v < 0 ? '↓' : '='} ${pp ? dec1(Math.abs(v)) + ' p.p.' : pc(Math.abs(v))} ${sufixo}`);
 
 function visao(main, c) {
   const r = c.kpis.resumo;
-  const tile = (rotulo, valor, v, meta) => {
-    const t = h('div', { class: 'px-4 py-3 sm:px-5' }, h('dt', { class: 'text-xs text-muted-foreground-1' }, rotulo), h('dd', { class: 'mt-1 font-medium text-xl text-foreground tabular-nums' }, valor), variacao(v));
-    if (meta) t.append(h('div', { class: 'mt-2 h-1.5 bg-surface rounded-full' }, h('span', { class: 'block h-full bg-primary rounded-full', style: `width:${Math.min(100, (meta.valor / meta.alvo) * 100)}%` })), h('p', { class: 'mt-1 text-xs text-muted-foreground-1 tabular-nums' }, `meta ${meta.texto}`));
+  const tile = (rotulo, valor, v, meta, pp) => {
+    const t = h('div', { class: 'px-4 py-3 sm:px-5' }, h('dt', { class: 'text-xs text-muted-foreground-1 whitespace-nowrap' }, rotulo), h('dd', { class: 'mt-1 font-medium text-xl text-foreground tabular-nums' }, valor), variacao(v, undefined, pp));
+    t.append(meta ? h('div', { class: 'mt-2 h-1.5 bg-surface rounded-full' }, h('span', { class: 'block h-full bg-primary rounded-full', style: `width:${Math.min(100, (meta.valor / meta.alvo) * 100)}%` })) : h('div', { class: 'mt-2 h-1.5' }), h('p', { class: 'mt-1 min-h-4 text-xs text-muted-foreground-1 tabular-nums' }, meta ? `meta ${meta.texto}` : ''));
     return t;
   };
-  main.append(h('dl', { class: 'mt-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 bg-layer border border-layer-line rounded-xl divide-y sm:divide-y-0 divide-line-2 sm:divide-x' },
-    tile('Seguidores', fmt(r.seguidores.valor), r.seguidores.variacaoPct),
+  main.append(h('dl', { class: 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 bg-layer border border-layer-line rounded-xl divide-y sm:divide-y-0 divide-line-2 sm:divide-x' },
+    tile('Seguidores', fmt(r.seguidores.valor), r.seguidores.variacaoPct, null),
     tile('Novos (30d)', '+' + fmt(r.novosSeguidores.valor), null, { valor: r.novosSeguidores.valor, alvo: r.novosSeguidores.meta, texto: '+' + fmt(r.novosSeguidores.meta) }),
     tile('Alcance (30d)', fmt(r.alcance.valor), r.alcance.variacaoPct, { valor: r.alcance.valor, alvo: r.alcance.meta, texto: fmt(r.alcance.meta) }),
-    tile('Engajamento', pc(r.engajamentoPct.valor), r.engajamentoPct.variacaoPct, { valor: r.engajamentoPct.valor, alvo: r.engajamentoPct.meta, texto: pc(r.engajamentoPct.meta) }),
-    tile('Visitas ao perfil', fmt(r.visitasPerfil.valor), r.visitasPerfil.variacaoPct),
+    tile('Engajamento', pc(r.engajamentoPct.valor), r.engajamentoPct.variacaoPp, { valor: r.engajamentoPct.valor, alvo: r.engajamentoPct.meta, texto: pc(r.engajamentoPct.meta) }, true),
+    tile('Visitas (30d)', fmt(r.visitasPerfil.valor), r.visitasPerfil.variacaoPct, null),
     tile('Posts (30d)', fmt(r.postsPublicados.valor), null, { valor: r.postsPublicados.valor, alvo: r.postsPublicados.meta, texto: r.postsPublicados.metaSemana + '/semana' })));
+  main.append(h('p', { class: 'text-xs text-muted-foreground-1' }, 'Engajamento = (curtidas + comentários + salvos + compartilhamentos) ÷ alcance, média dos posts dos últimos 30 dias. A comparação com concorrentes usa outra régua, explicada na seção Concorrentes.'));
 
-  // Alcance diário
-  const sec = h('section', { class: 'mt-6' }, titulo('Alcance diário', 'últimos 90 dias, com média de 7 dias'),
-    h('div', { class: 'mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground-1' }, h('span', { class: 'shrink-0 w-1 h-3 bg-primary rounded-sm' }), 'média de 7 dias', h('span', { class: 'ms-2 shrink-0 w-1 h-3 bg-primary-300 rounded-sm dark:bg-primary-700' }), 'alcance do dia'),
+  const sec = h('section', {}, titulo('Alcance diário', 'últimos 90 dias, com média de 7 dias'),
+    h('div', { class: 'mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground-1' }, h('span', { class: 'shrink-0 w-1 h-3 bg-primary rounded-sm' }), 'média de 7 dias', h('span', { class: 'ms-2 shrink-0 w-1 h-3 rounded-sm', style: 'background:var(--color-primary-400)' }), 'alcance do dia'),
     h('div', { class: 'relative mt-1 -mx-2' }, h('div', { id: 'grafico-alcance', class: 'hs-chart-bare-tooltip min-h-72', role: 'img', 'aria-label': 'Alcance diário dos últimos 90 dias' })));
   main.append(sec);
-  const g = h('div', { class: 'mt-6 grid lg:grid-cols-2 gap-4' });
-  g.append(card(titulo('Engajamento por formato', 'média dos últimos 90 dias'), h('div', { class: 'relative mt-2 -mx-2' }, h('div', { id: 'grafico-formato', class: 'hs-chart-bare-tooltip min-h-56' }))));
-  g.append(card(titulo('Alcance por dia e faixa de horário', 'média por post'), mapaCalor(c.kpis.mapaDiaHora)));
+  const g = h('div', { class: 'grid lg:grid-cols-2 gap-4' });
+  g.append(card(titulo('Engajamento por formato', 'taxa média dos últimos 90 dias · linha tracejada = meta'), h('div', { class: 'relative mt-2 -mx-2' }, h('div', { id: 'grafico-formato', class: 'hs-chart-bare-tooltip min-h-56', role: 'img', 'aria-label': 'Engajamento por formato' }))));
+  g.append(card(titulo('Alcance por dia e faixa de horário', 'média por post · últimos 90 dias'), mapaCalor(c.kpis.mapaDiaHora)));
   main.append(g);
 
   requestAnimationFrame(() => {
-    const serie = c.kpis.serieDiaria, ys = serie.map((d) => d.alcance);
+    const serie = c.kpis.serieDiaria, ys = serie.map((d) => d.alcance), curta = !matchMedia('(min-width: 640px)').matches;
     const media7 = ys.map((_, i) => { const j = ys.slice(Math.max(0, i - 6), i + 1); return Math.round(j.reduce((a, b) => a + b, 0) / j.length); });
-    buildChart('#grafico-alcance', (mode) => ({
+    ESTADO.graficos.push(buildChart('#grafico-alcance', (mode) => ({
       chart: { type: 'line', height: 288, fontFamily: cssVarToValue('--font-sans'), toolbar: { show: false }, zoom: { enabled: false } },
-      series: [{ name: 'Média 7 dias', data: media7 }, { name: 'Alcance do dia', data: ys }],
-      colors: mode === 'dark' ? [varToColor('--chart-colors-primary-inverse'), varToColor('--color-primary-700')] : [varToColor('--chart-colors-primary'), varToColor('--color-primary-300')],
+      series: [{ name: 'Média 7 dias', data: media7 }, ...(curta ? [] : [{ name: 'Alcance do dia', data: ys }])],
+      colors: [varToColor(mode === 'dark' ? '--chart-colors-primary-inverse' : '--chart-colors-primary'), varToColor('--color-primary-400')],
       stroke: { curve: 'smooth', width: [2.5, 1.25] }, dataLabels: { enabled: false }, legend: { show: false }, grid: grade(mode),
-      xaxis: { categories: serie.map((d) => d.data), tickAmount: 6, axisBorder: { show: false }, axisTicks: { show: false }, tooltip: { enabled: false }, labels: { style: rotulos(mode, 'x'), formatter: (v) => (typeof v === 'string' ? v.slice(5).split('-').reverse().join('/') : v) } },
+      xaxis: { categories: serie.map((d) => d.data), tickAmount: curta ? 4 : 6, axisBorder: { show: false }, axisTicks: { show: false }, tooltip: { enabled: false }, labels: { rotate: 0, rotateAlways: false, hideOverlappingLabels: true, style: rotulos(mode, 'x'), formatter: (v) => (typeof v === 'string' ? v.slice(5).split('-').reverse().join('/') : v) } },
       yaxis: { min: 0, tickAmount: 4, labels: { minWidth: 36, style: rotulos(mode, 'y'), formatter: (v) => fmtK(Math.round(v)) } },
       tooltip: { shared: true, intersect: false, custom: ({ dataPointIndex, w }) => cartao(mode, ancora(w, dataPointIndex, serie.length, false), `<p class="text-xs text-gray-500 dark:text-neutral-400">${dataBR(serie[dataPointIndex].data)}</p><dl class="mt-1.5 space-y-1 text-xs tabular-nums"><div class="flex justify-between gap-x-6"><dt>Alcance</dt><dd class="font-medium">${fmt(ys[dataPointIndex])}</dd></div><div class="flex justify-between gap-x-6"><dt>Média 7 dias</dt><dd class="font-medium">${fmt(media7[dataPointIndex])}</dd></div><div class="flex justify-between gap-x-6"><dt>Seguidores</dt><dd class="font-medium">${fmt(serie[dataPointIndex].seguidores)}</dd></div></dl>`) },
-    }), () => ({}), () => ({}));
+    }), () => ({}), () => ({})));
     const pf = c.kpis.porFormato;
-    buildChart('#grafico-formato', (mode) => ({
+    const teto = Math.ceil(Math.max(c.metas.engajamentoPct, ...pf.map((f) => f.valor)) * 1.3 / 2.5) * 2.5;
+    ESTADO.graficos.push(buildChart('#grafico-formato', (mode) => ({
       chart: { type: 'bar', height: 224, fontFamily: cssVarToValue('--font-sans'), toolbar: { show: false } },
       series: [{ name: 'Engajamento', data: pf.map((f) => f.valor) }],
-      colors: [mode === 'dark' ? varToColor('--chart-colors-primary-inverse') : varToColor('--chart-colors-primary')],
+      colors: [varToColor(mode === 'dark' ? '--chart-colors-primary-inverse' : '--chart-colors-primary')],
       plotOptions: { bar: { columnWidth: '42%', borderRadius: 4, borderRadiusApplication: 'end', dataLabels: { position: 'top' } } },
-      annotations: { yaxis: [{ y: c.metas.engajamentoPct, borderColor: mode === 'dark' ? varToColor('--color-red-500') : varToColor('--color-red-600'), strokeDashArray: 4, label: { text: `meta ${pc(c.metas.engajamentoPct)}`, style: { fontSize: '10px', background: 'transparent', color: mode === 'dark' ? '#f87171' : '#dc2626' }, borderWidth: 0 } }] },
+      annotations: { yaxis: [{ y: c.metas.engajamentoPct, borderColor: mode === 'dark' ? '#f87171' : '#dc2626', strokeDashArray: 4, label: { text: `meta ${pc(c.metas.engajamentoPct)}`, position: 'left', textAnchor: 'start', offsetX: 6, offsetY: -4, style: { fontSize: '10px', background: 'transparent', color: mode === 'dark' ? '#f87171' : '#dc2626' }, borderWidth: 0 } }] },
       dataLabels: { enabled: true, formatter: (v) => pc(v), offsetY: -20, style: { fontSize: '11px', colors: [mode === 'dark' ? '#e5e5e5' : '#262626'] } }, legend: { show: false }, grid: grade(mode),
       xaxis: { categories: pf.map((f) => nomeFormato(f.chave)), axisBorder: { show: false }, axisTicks: { show: false }, labels: { style: rotulos(mode, 'x') } },
-      yaxis: { min: 0, max: Math.ceil(Math.max(c.metas.engajamentoPct, ...pf.map((f) => f.valor)) * 1.35), tickAmount: 3, labels: { minWidth: 36, style: rotulos(mode, 'y'), formatter: (v) => pc(Math.round(v * 10) / 10) } },
+      yaxis: { min: 0, max: teto, tickAmount: teto / 2.5, labels: { minWidth: 36, style: rotulos(mode, 'y'), formatter: (v) => pc(v) } },
       tooltip: { custom: ({ dataPointIndex, w }) => cartao(mode, ancora(w, dataPointIndex, pf.length, true), `<p class="text-xs text-gray-500 dark:text-neutral-400">${nomeFormato(pf[dataPointIndex].chave)}</p><dl class="mt-1.5 space-y-1 text-xs tabular-nums"><div class="flex justify-between gap-x-6"><dt>Engajamento</dt><dd class="font-medium">${pc(pf[dataPointIndex].valor)}</dd></div><div class="flex justify-between gap-x-6"><dt>Alcance médio</dt><dd class="font-medium">${fmt(pf[dataPointIndex].alcanceMedio)}</dd></div><div class="flex justify-between gap-x-6"><dt>Posts</dt><dd class="font-medium">${pf[dataPointIndex].n}</dd></div></dl>`) },
-    }), () => ({}), () => ({}));
+    }), () => ({}), () => ({})));
   });
 }
 
@@ -222,153 +283,207 @@ const rotulos = (mode, axis) => ({ colors: mode === 'dark' ? varToColor(`--chart
 const grade = (mode) => ({ show: true, borderColor: mode === 'dark' ? varToColor('--chart-colors-grid-border-inverse') : varToColor('--chart-colors-grid-border'), strokeDashArray: 2, xaxis: { lines: { show: false } }, padding: { top: 6, right: 8, bottom: 0, left: 4 } });
 
 function mapaCalor(celulas) {
-  const faixas = ['06-09', '10-13', '14-17', '18-21'];
+  const faixas = ['06-09', '10-13', '14-17', '18-21', ...(celulas.some((c) => c.faixa === '22-05') ? ['22-05'] : [])];
   const max = Math.max(...celulas.map((c) => c.media)) || 1;
-  const tons = ['bg-primary/10', 'bg-primary/25', 'bg-primary/45', 'bg-primary/70', 'bg-primary'];
-  const grid = h('div', { class: 'mt-4 grid gap-1 text-xs', style: 'grid-template-columns:2.5rem repeat(4,minmax(0,1fr))' }, h('span'), ...faixas.map((f) => h('span', { class: 'text-center text-muted-foreground-1' }, f + 'h')));
-  for (const d of ORDEM_DIAS) { grid.append(h('span', { class: 'text-muted-foreground-1 self-center' }, DIAS[d])); for (const f of faixas) { const c = celulas.find((x) => x.dia === d && x.faixa === f); const nivel = c ? Math.min(4, Math.floor((c.media / max) * 4.99)) : -1; grid.append(h('div', { class: `h-7 rounded-md ${nivel < 0 ? 'bg-surface' : tons[nivel]}`, title: c ? `${DIAS[d]} ${f}h · alcance médio ${fmt(c.media)} · ${c.n} posts` : 'sem posts' })); } }
-  return h('div', {}, grid, h('div', { class: 'mt-3 flex items-center gap-1.5 text-xs text-muted-foreground-1' }, 'menos', ...tons.map((t) => h('span', { class: `size-3 rounded-sm ${t}` })), 'mais alcance'));
+  const tons = ['bg-primary/15', 'bg-primary/30', 'bg-primary/60', 'bg-primary/80', 'bg-primary'];
+  const grid = h('div', { class: 'mt-4 grid gap-1 text-xs', style: `grid-template-columns:2.5rem repeat(${faixas.length},minmax(0,1fr))`, role: 'table' }, h('span'), ...faixas.map((f) => h('span', { class: 'text-center text-muted-foreground-1' }, f + 'h')));
+  for (const d of ORDEM_DIAS) { grid.append(h('span', { class: 'text-muted-foreground-1 self-center' }, DIAS[d])); for (const f of faixas) { const c = celulas.find((x) => x.dia === d && x.faixa === f); const nivel = c ? Math.min(4, Math.floor((c.media / max) * 4.99)) : -1; const rotulo = c ? `${DIAS[d]} ${f}h: alcance médio ${fmt(c.media)} em ${c.n} post(s)` : `${DIAS[d]} ${f}h: sem posts`; grid.append(h('div', { class: `h-7 rounded-md ${nivel < 0 ? 'border border-dashed border-line-2' : tons[nivel]}`, title: rotulo, role: 'img', 'aria-label': rotulo })); } }
+  return h('div', {}, grid, h('div', { class: 'mt-3 flex items-center gap-1.5 text-xs text-muted-foreground-1' }, 'menos', ...tons.map((t) => h('span', { class: `size-3 rounded-sm ${t}` })), 'mais alcance', h('span', { class: 'ms-3 size-3 rounded-sm border border-dashed border-line-2' }), 'sem posts'));
 }
 
 // ---------- Posts ----------
 function posts(main, c) {
-  const th = (t, cls = '') => h('th', { class: `px-3 py-2 text-start text-xs font-medium uppercase text-muted-foreground-1 whitespace-nowrap ${cls}` }, t);
+  const filtro = ls.get('radar.filtroFormato', 'todos');
+  const lista = c.kpis.ranking.filter((p) => filtro === 'todos' || p.formato === filtro);
+  const formatos = ['todos', ...new Set(c.kpis.ranking.map((p) => p.formato))];
+  const chips = h('div', { class: 'mt-3 flex flex-wrap gap-2' }, formatos.map((f) => h('button', { type: 'button', class: `py-1 px-2.5 text-xs font-medium rounded-lg border ${f === filtro ? 'bg-primary text-white border-transparent' : 'bg-surface border-surface-line text-foreground hover:bg-layer'}`, 'aria-pressed': f === filtro, onclick: () => { ls.set('radar.filtroFormato', f); render(); } }, f === 'todos' ? 'Todos' : nomeFormato(f))));
+  const th = (t, cls = '', dica) => h('th', { class: `px-3 py-2 text-start text-xs font-medium uppercase text-muted-foreground-1 whitespace-nowrap ${cls}`, title: dica }, t);
   const td = (t, cls = '') => h('td', { class: `px-3 py-2.5 text-sm text-foreground align-top ${cls}` }, t);
-  const tabela = h('table', { class: 'min-w-full divide-y divide-line-2' }, h('thead', {}, h('tr', {}, th('#'), th('Post'), th('Formato'), th('Quando'), th('Alcance', 'text-end'), th('Curtidas', 'text-end'), th('Coment.', 'text-end'), th('Salvos', 'text-end'), th('Compart.', 'text-end'), th('Engaj.', 'text-end'), th('Por quê'))),
-    h('tbody', { class: 'divide-y divide-line-2' }, c.kpis.ranking.map((p) => h('tr', { class: 'hover:bg-surface-hover' }, td(p.posicao, 'text-muted-foreground-1 tabular-nums'), td(p.url ? h('a', { href: p.url, target: '_blank', class: 'font-medium hover:underline' }, p.tema) : h('span', { class: 'font-medium' }, p.tema), 'whitespace-nowrap'), td(chip(p.formato)), td(`${DIAS[p.diaSemana]} ${p.hora}h · ${dataBR(p.data)}`, 'text-muted-foreground-1 whitespace-nowrap'), td(fmt(p.alcance), 'text-end tabular-nums'), td(fmt(p.curtidas), 'text-end tabular-nums'), td(fmt(p.comentarios), 'text-end tabular-nums'), td(fmt(p.salvos), 'text-end tabular-nums'), td(fmt(p.compartilhamentos), 'text-end tabular-nums'), td(pc(p.taxaPct), 'text-end tabular-nums font-medium'), td(p.motivo, 'text-muted-foreground-1 text-xs whitespace-nowrap')))));
-  main.append(h('section', { class: 'mt-6' }, titulo(`Ranking dos ${c.kpis.ranking.length} posts`, 'últimos 90 dias, por taxa de engajamento'), h('div', { class: 'mt-4 bg-layer border border-layer-line rounded-xl overflow-x-auto' }, tabela)));
+  const tabela = h('table', { class: 'min-w-full divide-y divide-line-2' }, h('thead', {}, h('tr', {}, th('#'), th('Post'), th('Formato'), th('Quando'), th('Alcance', 'text-end'), th('Curtidas', 'text-end col-sec'), th('Coment.', 'text-end col-sec', 'Comentários'), th('Salvos', 'text-end col-sec'), th('Compart.', 'text-end col-sec', 'Compartilhamentos'), th('Engaj.', 'text-end', 'Taxa de engajamento sobre alcance'))),
+    h('tbody', { class: 'divide-y divide-line-2' }, lista.map((p) => h('tr', { class: 'hover:bg-surface-hover' }, td(p.posicao, 'text-muted-foreground-1 tabular-nums'), td([p.url ? h('a', { href: p.url, target: '_blank', class: 'block font-medium hover:underline line-clamp-2' }, p.tema) : h('span', { class: 'block font-medium line-clamp-2' }, p.tema), h('span', { class: 'block mt-0.5 text-xs text-muted-foreground-1' }, p.motivo)], 'min-w-56'), td(chip(p.formato)), td(`${DIAS[p.diaSemana]} ${p.hora}h · ${dataBR(p.data)}`, 'text-muted-foreground-1 whitespace-nowrap'), td(fmt(p.alcance), 'text-end tabular-nums'), td(fmt(p.curtidas), 'text-end tabular-nums col-sec'), td(fmt(p.comentarios), 'text-end tabular-nums col-sec'), td(fmt(p.salvos), 'text-end tabular-nums col-sec'), td(fmt(p.compartilhamentos), 'text-end tabular-nums col-sec'), td(pc(p.taxaPct), 'text-end tabular-nums font-medium')))));
+  const cartoes = h('ul', { class: 'so-cel mt-4 space-y-2' }, lista.map((p) => h('li', { class: 'p-4 bg-layer border border-layer-line rounded-xl' }, h('div', { class: 'flex items-start justify-between gap-x-3' }, h('p', { class: 'min-w-0 text-sm font-medium text-foreground' }, `${p.posicao}. ${p.tema}`), chip(p.formato)), h('p', { class: 'mt-1 text-xs text-muted-foreground-1' }, `${DIAS[p.diaSemana]} ${dataBR(p.data)} às ${p.hora}h`), h('p', { class: 'mt-2 text-sm text-foreground tabular-nums' }, h('b', {}, pc(p.taxaPct)), ` engajamento · alcance ${fmtK(p.alcance)}`), h('p', { class: 'mt-1 text-xs text-muted-foreground-1' }, p.motivo))));
+  main.append(h('section', {}, titulo(`Ranking dos ${lista.length} posts`, 'últimos 90 dias, por taxa de engajamento sobre alcance'), chips, h('div', { class: 'so-md mt-4 bg-layer border border-layer-line rounded-xl overflow-x-auto' }, tabela), cartoes));
 }
 
 // ---------- Concorrentes ----------
 function concorrentes(main, c) {
   const cc = c.concorrentes;
-  const stat = (rotulo, valor, sub) => h('div', { class: 'px-4 py-3 sm:px-5' }, h('dt', { class: 'text-xs text-muted-foreground-1' }, rotulo), h('dd', { class: 'mt-1 font-medium text-xl text-foreground tabular-nums' }, valor), h('p', { class: 'mt-0.5 text-xs text-muted-foreground-1' }, sub));
-  main.append(h('dl', { class: 'mt-5 grid sm:grid-cols-3 bg-layer border border-layer-line rounded-xl divide-y sm:divide-y-0 sm:divide-x divide-line-2' },
-    stat('Posição em engajamento público', `${cc.posicao}º de ${cc.total}`, `sua taxa ${pc(cc.propria.engajamentoPct)} · grupo ${pc(cc.mediaSetor)}`),
-    stat('Frequência de posts', `${String(cc.propria.postsSemana).replace('.', ',')}/sem`, `grupo: ${(cc.lista.reduce((a, x) => a + x.postsSemana, 0) / cc.lista.length).toFixed(1).replace('.', ',')}/sem`),
-    stat('Mix de formatos do setor', Object.entries(cc.mixSetorPct).sort((a, b) => b[1] - a[1]).map(([f, p]) => `${nomeFormato(f)} ${p}%`).join(' · '), 'participação nos posts dos concorrentes')));
+  const stat = (rotulo, valor, sub) => h('div', { class: 'px-4 py-3 sm:px-5 min-w-0' }, h('dt', { class: 'text-xs text-muted-foreground-1' }, rotulo), h('dd', { class: 'mt-1 font-medium text-xl text-foreground tabular-nums' }, valor), h('p', { class: 'mt-0.5 text-xs text-muted-foreground-1' }, sub));
+  const mix = h('div', { class: 'mt-1 flex flex-wrap gap-1.5' }, Object.entries(cc.mixSetorPct).sort((a, b) => b[1] - a[1]).map(([f, p]) => chip(f, `${nomeFormato(f)} ${p}%`)));
+  main.append(h('dl', { class: 'grid sm:grid-cols-3 bg-layer border border-layer-line rounded-xl divide-y sm:divide-y-0 sm:divide-x divide-line-2' },
+    stat('Posição em engajamento público', `${cc.posicao}º de ${cc.total}`, `sua taxa ${pc(cc.propria.engajamentoPct)} · média do grupo ${pc(cc.mediaSetor)}`),
+    stat('Frequência de posts', `${dec1(cc.propria.postsSemana)}/sem`, `grupo: ${dec1(cc.lista.reduce((a, x) => a + x.postsSemana, 0) / (cc.lista.length || 1))}/sem`),
+    stat('Mix de formatos do setor', mix, 'participação nos posts dos concorrentes')));
+  main.append(h('p', { class: 'text-xs text-muted-foreground-1' }, 'Régua pública, igual para todos: (curtidas + comentários) ÷ seguidores, média por post dos últimos 90 dias. O alcance dos concorrentes não é público, por isso esta taxa é diferente da taxa de engajamento da Visão geral.'));
   const todos = [{ handle: cc.propria.handle, seguidores: cc.propria.seguidores, postsSemana: cc.propria.postsSemana, engajamentoPct: cc.propria.engajamentoPct, formatoTop: c.kpis.porFormato[0] ? { formato: c.kpis.porFormato[0].chave, nome: nomeFormato(c.kpis.porFormato[0].chave), engajamentoPct: c.kpis.porFormato[0].valor } : null, temasDestaque: c.kpis.ranking.slice(0, 2).map((p) => p.tema), propria: true }, ...cc.lista].sort((a, b) => b.engajamentoPct - a.engajamentoPct);
-  const max = todos[0].engajamentoPct || 1;
-  const cab = 'grid items-center gap-x-4', cabEstilo = 'grid-template-columns:minmax(0,13rem) minmax(0,1fr) 5rem 5rem 9rem';
-  const lista = h('ul', { class: 'divide-y divide-line-2' }, todos.map((x) => h('li', { class: `py-3 ${cab} ${x.propria ? 'bg-primary/5 -mx-3 px-3 rounded-lg' : ''}`, style: cabEstilo },
-    h('span', { class: 'min-w-0 flex items-center gap-x-2 text-sm text-foreground' }, h('span', { class: `shrink-0 size-2 rounded-full ${x.propria ? 'bg-primary' : 'bg-orange-500'}` }), x.propria ? h('span', { class: 'truncate font-medium' }, '@' + x.handle + ' (você)') : h('span', { class: 'min-w-0' }, h('a', { href: `https://www.instagram.com/${x.handle}/`, target: '_blank', class: 'block truncate hover:underline' }, '@' + x.handle), (x.nome || x.cidade || x.uf) ? h('span', { class: 'block truncate text-xs text-muted-foreground-1' }, [x.nome, [x.cidade, x.uf].filter(Boolean).join('/')].filter(Boolean).join(' · ')) : null)),
-    h('span', { class: 'flex items-center gap-x-3' }, h('span', { class: 'grow h-1.5 bg-surface rounded-full' }, h('span', { class: `block h-full rounded-full ${x.propria ? 'bg-primary' : 'bg-orange-500'}`, style: `width:${(x.engajamentoPct / max) * 100}%` })), h('span', { class: 'shrink-0 w-10 text-end text-xs text-muted-foreground-1 tabular-nums' }, pc(x.engajamentoPct))),
+  const max = todos[0]?.engajamentoPct || 1;
+  const nome = (x) => x.propria ? h('span', { class: 'min-w-0 flex items-center gap-x-2' }, h('span', { class: 'truncate font-medium text-foreground' }, '@' + x.handle), h('span', { class: 'shrink-0 py-0.5 px-1.5 text-xs rounded-md bg-primary text-white' }, 'você'))
+    : h('span', { class: 'min-w-0' }, h('a', { href: `https://www.instagram.com/${x.handle}/`, target: '_blank', class: 'block truncate text-foreground hover:underline', title: '@' + x.handle }, '@' + x.handle), (x.nome || x.cidade || x.uf) ? h('span', { class: 'block truncate text-xs text-muted-foreground-1', title: [x.nome, [x.cidade, x.uf].filter(Boolean).join('/')].filter(Boolean).join(' · ') }, [x.nome, [x.cidade, x.uf].filter(Boolean).join('/')].filter(Boolean).join(' · ')) : null);
+  const barra = (x) => h('span', { class: 'flex items-center gap-x-3' }, h('span', { class: 'grow h-1.5 bg-surface rounded-full' }, h('span', { class: `block h-full rounded-full ${x.propria ? 'bg-primary' : 'bg-orange-500'}`, style: `width:${(x.engajamentoPct / max) * 100}%` })), h('span', { class: 'shrink-0 w-10 text-end text-xs text-muted-foreground-1 tabular-nums' }, pc(x.engajamentoPct)));
+  const lista = h('ul', { class: 'so-md divide-y divide-line-2' }, todos.map((x) => h('li', { class: `py-3 grade-conc ${x.propria ? 'bg-primary/5 -mx-3 px-3 rounded-lg' : ''}` },
+    h('span', { class: 'min-w-0 flex items-center gap-x-2 text-sm' }, h('span', { class: `shrink-0 size-2 rounded-full ${x.propria ? 'bg-primary' : 'bg-orange-500'}` }), nome(x)), barra(x),
     h('span', { class: 'text-end text-sm text-foreground tabular-nums' }, fmt(x.seguidores)),
-    h('span', { class: 'text-end text-sm text-muted-foreground-1 tabular-nums' }, String(x.postsSemana).replace('.', ',')),
+    h('span', { class: 'text-end text-sm text-muted-foreground-1 tabular-nums' }, dec1(x.postsSemana)),
     h('span', { class: 'text-end' }, x.formatoTop ? chip(x.formatoTop.formato, `${x.formatoTop.nome} ${pc(x.formatoTop.engajamentoPct)}`) : '—'))));
-  main.append(h('section', { class: 'mt-6' }, titulo('Engajamento público por conta', '(curtidas + comentários) ÷ seguidores · últimos 90 dias'),
-    h('div', { class: `mt-4 pb-2 ${cab} border-b border-line-2 text-xs font-medium uppercase text-muted-foreground-1`, style: cabEstilo }, h('span', {}, 'Conta'), h('span', {}, 'Engajamento'), h('span', { class: 'text-end' }, 'Seguidores'), h('span', { class: 'text-end' }, 'Posts/sem'), h('span', { class: 'text-end' }, 'Formato forte')), lista,
-    h('div', { class: 'mt-3 flex gap-x-4 text-xs text-muted-foreground-1' }, h('span', { class: 'inline-flex items-center gap-x-1.5' }, h('span', { class: 'size-2 rounded-full bg-primary' }), 'sua conta'), h('span', { class: 'inline-flex items-center gap-x-1.5' }, h('span', { class: 'size-2 rounded-full bg-orange-500' }), 'concorrentes'))));
-  const g = h('div', { class: 'mt-6 grid lg:grid-cols-2 gap-4' });
-  g.append(card(titulo('Posts que estouraram no setor', '≥ 2,5× a mediana da conta'), listaInsights(cc.alertas.map((a) => ({ ...a, nivel: 'info' })))));
-  g.append(card(titulo('O que aprender'), listaInsights(cc.licoes.map((l) => ({ nivel: 'good', texto: l }))), h('h3', { class: 'mt-5 text-xs font-medium uppercase text-muted-foreground-1' }, 'Temas de destaque por concorrente'), h('ul', { class: 'mt-2 space-y-1.5' }, cc.lista.map((x) => h('li', { class: 'text-sm' }, h('span', { class: 'text-muted-foreground-1' }, '@' + x.handle + ': '), h('span', { class: 'text-foreground' }, x.temasDestaque.join(', ') || '—'))))));
+  const cartoes = h('ul', { class: 'so-cel mt-4 space-y-2' }, todos.map((x) => h('li', { class: `p-4 bg-layer border rounded-xl ${x.propria ? 'border-primary' : 'border-layer-line'}` }, h('div', { class: 'text-sm' }, nome(x)), h('div', { class: 'mt-2' }, barra(x)), h('p', { class: 'mt-2 text-xs text-muted-foreground-1 tabular-nums' }, `${fmt(x.seguidores)} seguidores · ${dec1(x.postsSemana)} posts/sem`, x.formatoTop ? [' · ', chip(x.formatoTop.formato, `${x.formatoTop.nome} ${pc(x.formatoTop.engajamentoPct)}`)] : null))));
+  main.append(h('section', {}, titulo('Engajamento público por conta', 'ordenado da maior para a menor taxa'),
+    h('div', { class: 'so-md mt-4 pb-2 grade-conc border-b border-line-2 text-xs font-medium uppercase text-muted-foreground-1' }, h('span', {}, 'Conta'), h('span', {}, 'Engajamento público'), h('span', { class: 'text-end' }, 'Seguidores'), h('span', { class: 'text-end' }, 'Posts/sem'), h('span', { class: 'text-end' }, 'Formato forte')), lista, cartoes,
+    cc.semDados?.length ? h('p', { class: 'mt-3 text-xs text-muted-foreground-1' }, `Sem dados nesta rodada: ${cc.semDados.map((x) => '@' + x.handle).join(', ')} (perfil privado, não profissional ou erro da API).`) : null));
+  const g = h('div', { class: 'grid lg:grid-cols-2 gap-4' });
+  g.append(card(titulo('Posts que estouraram no setor', 'posts com 2,5× ou mais o engajamento habitual da própria conta'), listaInsights(cc.alertas.map((a) => ({ ...a, nivel: 'info' })))));
+  g.append(card(titulo('O que aprender'), listaInsights(cc.licoes.map((l) => ({ nivel: 'dica', texto: l }))), h('h3', { class: 'mt-5 text-xs font-medium uppercase text-muted-foreground-1' }, 'Temas de destaque por concorrente'), h('ul', { class: 'mt-2 space-y-1.5' }, cc.lista.map((x) => h('li', { class: 'text-sm' }, h('span', { class: 'text-muted-foreground-1' }, '@' + x.handle + ': '), h('span', { class: 'text-foreground' }, x.temasDestaque.join(', ') || 'nenhum post fora da curva'))))));
   main.append(g);
 }
 
 // ---------- Tendências ----------
 function tendencias(main, c) {
   const t = c.tendencias;
-  main.append(h('p', { class: 'mt-4 text-xs text-muted-foreground-1' }, `Atualizado em ${new Date(t.atualizadoEm).toLocaleDateString('pt-BR')} · fonte: ${t.fonte === 'base-curada' ? 'base curada do agente (a pesquisa semanal na web substitui esta lista quando ativada)' : 'pesquisa na web do agente'}`));
-  const cartaoT = (cab, corpo, ideia, formato) => h('div', { class: 'p-4 bg-layer border border-layer-line rounded-xl flex flex-col' }, cab, corpo, h('div', { class: 'mt-3 p-3 bg-surface rounded-lg border-s-4 border-primary text-sm text-foreground' }, formato ? [chip(formato), ' '] : null, ideia));
-  main.append(h('section', { class: 'mt-6' }, titulo('Datas nos próximos 60 dias'), h('div', { class: 'mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-4' }, t.datas.length ? t.datas.map((d) => cartaoT(h('h3', { class: 'font-medium text-foreground' }, d.nome), h('p', { class: 'mt-1 text-xs text-muted-foreground-1 tabular-nums' }, `${dataBR(d.data)} · em ${d.emDias} dias`), d.ideiaPost)) : h('p', { class: 'text-sm text-muted-foreground-1' }, 'Nenhuma data relevante no período.'))));
-  main.append(h('section', { class: 'mt-8' }, titulo('Temas e formatos em alta no segmento'), h('div', { class: 'mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-4' }, t.temas.map((x) => cartaoT(h('div', { class: 'flex items-start justify-between gap-x-2' }, h('h3', { class: 'font-medium text-foreground' }, x.tema), h('span', { class: `shrink-0 py-0.5 px-2 text-xs font-medium rounded-full ${x.forca === 'alta' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-500' : 'bg-amber-100 text-amber-800 dark:bg-amber-500/10 dark:text-amber-500'}` }, x.forca)), h('p', { class: 'mt-1 text-xs text-muted-foreground-1' }, x.porque), x.ideiaPost, x.formato)))));
-  main.append(h('section', { class: 'mt-8' }, titulo('Hashtags recomendadas'), h('div', { class: 'mt-3 flex flex-wrap gap-2' }, t.hashtags.map((x) => h('span', { class: 'py-1 px-2.5 text-xs rounded-lg bg-surface border border-surface-line text-foreground' }, x)))));
+  const cartaoT = (cab, corpo, ideia, formato) => h('div', { class: 'p-4 bg-layer border border-layer-line rounded-xl flex flex-col' }, cab, corpo, h('div', { class: 'mt-auto pt-3' }, h('div', { class: 'p-3 bg-surface rounded-lg border-s-4 border-primary text-sm text-foreground' }, formato ? [chip(formato), ' '] : null, ideia)));
+  const forca = (f) => h('span', { class: `shrink-0 py-0.5 px-2 text-xs font-medium rounded-full ${f === 'alta' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-400' : 'bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-400'}` }, f === 'alta' ? 'Alta' : 'Média');
+  main.append(h('p', { class: 'text-xs text-muted-foreground-1', title: t.fonte === 'base-curada' ? 'Base curada do agente; a pesquisa semanal na web substitui esta lista quando ativada' : 'Pesquisa na web do agente' }, `Sugestões do agente · atualizado em ${new Date(t.atualizadoEm).toLocaleDateString('pt-BR')}`));
+  main.append(h('section', {}, titulo('Datas nos próximos 60 dias', 'cada data já com uma ideia de post'), h('div', { class: 'mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-4' }, t.datas.length ? t.datas.map((d) => cartaoT(h('h3', { class: 'text-sm font-medium text-foreground' }, d.nome), h('p', { class: 'mt-1 text-xs text-muted-foreground-1 tabular-nums' }, `${dataBR(d.data)} · ${emDias(d.emDias)}`), d.ideiaPost)) : h('p', { class: 'text-sm text-muted-foreground-1' }, 'Nenhuma data relevante no período.'))));
+  main.append(h('section', {}, titulo('Temas e formatos em alta no segmento'), h('div', { class: 'mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-4' }, t.temas.map((x) => cartaoT(h('div', { class: 'flex items-start justify-between gap-x-2' }, h('h3', { class: 'text-sm font-medium text-foreground' }, x.tema), forca(x.forca)), h('p', { class: 'mt-1 text-xs text-muted-foreground-1' }, x.porque), x.ideiaPost, x.formato)))));
+  main.append(h('section', {}, titulo('Hashtags recomendadas'), h('div', { class: 'mt-3 flex flex-wrap gap-2' }, t.hashtags.map((x) => h('span', { class: 'py-1 px-2.5 text-xs rounded-lg bg-surface border border-surface-line text-foreground' }, x)))));
 }
-
+</script>
+<script>
 // ---------- Cronograma (mês do Calendar App) ----------
-const COR_STATUS = { proposto: 'border-primary bg-primary-100 text-primary-800 dark:bg-primary-500/10 dark:text-primary-500', aprovado: 'border-emerald-600 bg-emerald-100 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-500', 'arte escolhida': 'border-amber-500 bg-amber-100 text-amber-800 dark:bg-amber-500/10 dark:text-amber-500', agendado: 'border-violet-600 bg-violet-100 text-violet-800 dark:bg-violet-500/10 dark:text-violet-500', publicado: 'border-neutral-500 bg-neutral-100 text-neutral-700 dark:bg-neutral-500/10 dark:text-neutral-400' };
-const FLUXO = Object.keys(COR_STATUS);
+const fluxo = () => painel.fluxo ?? Object.keys(STATUS);
 const baixar = (nome, conteudo, tipo) => { const a = h('a', { href: URL.createObjectURL(new Blob([conteudo], { type: tipo })), download: nome }); document.body.append(a); a.click(); a.remove(); };
-const botao = (texto, onclick, estilo = 'bg-primary text-white hover:opacity-90') => h('button', { type: 'button', class: `py-1.5 px-2.5 inline-flex items-center gap-x-1 text-xs font-medium rounded-lg ${estilo}`, onclick }, texto);
-const botaoClaro = 'bg-surface border border-surface-line text-foreground hover:bg-layer';
 // .ics gerado no navegador com as decisões atuais (o agente também grava dados/agenda-<conta>-AAAA-MM.ics).
 function icsDoPlano(c, plano, dec) {
   const esc = (t) => String(t ?? '').replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
   const compacto = (iso) => iso.slice(0, 19).replace(/[-:]/g, '');
-  const mais30 = (iso) => { const d = new Date(iso.slice(0, 19) + 'Z'); d.setUTCMinutes(d.getUTCMinutes() + (painel.agenda?.duracaoMin ?? 30)); return d.toISOString().slice(0, 19).replace(/[-:]/g, ''); };
-  const dobrar = (l) => l.match(/.{1,73}/g).join('\r\n ');
-  const linhas = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Radar Social//Grupo Modesto//PT', 'METHOD:PUBLISH', `X-WR-CALNAME:${esc(painel.agenda?.nomeCalendario ?? 'Radar Social')} · ${esc(c.nome)}`, 'X-WR-TIMEZONE:America/Sao_Paulo',
-    'BEGIN:VTIMEZONE', 'TZID:America/Sao_Paulo', 'BEGIN:STANDARD', 'DTSTART:19700101T000000', 'TZOFFSETFROM:-0300', 'TZOFFSETTO:-0300', 'END:STANDARD', 'END:VTIMEZONE'];
+  const mais = (iso) => { const d = new Date(iso.slice(0, 19) + 'Z'); d.setUTCMinutes(d.getUTCMinutes() + (painel.agenda?.duracaoMin ?? 30)); return d.toISOString().slice(0, 19).replace(/[-:]/g, ''); };
+  const bytes = (s) => new TextEncoder().encode(s).length;
+  const dobrar = (l) => { const partes = []; let atual = '', n = 0; for (const ch of l) { const b = bytes(ch); if (n + b > 73) { partes.push(atual); atual = ' '; n = 1; } atual += ch; n += b; } partes.push(atual); return partes.join('\r\n'); };
+  const linhas = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Radar Social//Grupo Modesto//PT', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', `X-WR-CALNAME:${esc(painel.agenda?.nomeCalendario ?? 'Radar Social')}`, 'X-WR-TIMEZONE:America/Sao_Paulo',
+    'BEGIN:VTIMEZONE', 'TZID:America/Sao_Paulo', 'BEGIN:STANDARD', 'DTSTART:19700101T000000', 'TZOFFSETFROM:-0300', 'TZOFFSETTO:-0300', 'TZNAME:-03', 'END:STANDARD', 'END:VTIMEZONE'];
   for (const p of plano.posts) {
     const d = dec[p.id] ?? {}, status = d.status ?? p.status, quando = d.agendarPara ?? p.publicacao.agendarPara;
-    linhas.push('BEGIN:VEVENT', `UID:${p.agenda.uid}`, `DTSTAMP:${compacto(new Date().toISOString())}Z`, `DTSTART;TZID=America/Sao_Paulo:${compacto(quando)}`, `DTEND;TZID=America/Sao_Paulo:${mais30(quando)}`,
-      `SUMMARY:${esc(`[${c.nome.split(' ')[0]}] ${p.nomeFormato}: ${p.tema}`)}`, `DESCRIPTION:${esc(`Conta: @${c.handle}\nStatus: ${status}\n\n${d.legenda ?? p.legenda}\n\n${p.hashtags.join(' ')}\n\nArte: ${d.arteEscolhida ? 'opção ' + d.arteEscolhida : 'a escolher'}\nPainel: ${location.href.split('#')[0]}#cronograma`)}`,
-      `STATUS:${status === 'proposto' ? 'TENTATIVE' : 'CONFIRMED'}`);
+    linhas.push('BEGIN:VEVENT', `UID:${p.agenda.uid}`, `DTSTAMP:${compacto(new Date().toISOString())}Z`, `DTSTART;TZID=America/Sao_Paulo:${compacto(quando)}`, `DTEND;TZID=America/Sao_Paulo:${mais(quando)}`,
+      `SUMMARY:${esc(`[${c.nome.split(' ')[0]}] ${p.nomeFormato}: ${p.tema}`)}`, `DESCRIPTION:${esc(`Conta: @${c.handle}\nStatus: ${STATUS[status]?.rotulo ?? status}\nPilar: ${p.pilar}\n\n${d.legenda ?? p.legenda}\n\n${p.hashtags.join(' ')}\n\nArte: ${d.arteEscolhida ?? p.arteEscolhida ? 'opção ' + (d.arteEscolhida ?? p.arteEscolhida) : 'a escolher'}\nPainel: ${location.href.split('#')[0]}#cronograma`)}`,
+      `CATEGORIES:${esc(c.nome)},Instagram`, `STATUS:${status === 'proposto' ? 'TENTATIVE' : 'CONFIRMED'}`);
     for (const m of painel.agenda?.lembretesMin ?? [60]) linhas.push('BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${esc('Publicar: ' + p.tema)}`, `TRIGGER:-PT${m}M`, 'END:VALARM');
     linhas.push('END:VEVENT');
   }
   linhas.push('END:VCALENDAR');
   return linhas.map(dobrar).join('\r\n') + '\r\n';
 }
+
+// Decisões locais: só valem as que divergem do que o agente já gravou; um post publicado nunca volta atrás.
+function limparDecisoes(plano, dec) {
+  const ids = new Map(plano.posts.map((p) => [p.id, p]));
+  for (const [id, d] of Object.entries(dec)) {
+    const p = ids.get(id);
+    if (!p || p.status === 'publicado') { delete dec[id]; continue; }
+    if (d.status && fluxo().indexOf(d.status) <= fluxo().indexOf(p.status)) delete d.status;
+    if (d.arteEscolhida && d.arteEscolhida === p.arteEscolhida) delete d.arteEscolhida;
+    if (d.legenda != null && d.legenda === p.legenda) delete d.legenda;
+    if (d.agendarPara && d.agendarPara === p.publicacao.agendarPara) delete d.agendarPara;
+    if (!['status', 'arteEscolhida', 'legenda', 'agendarPara'].some((k) => d[k] != null)) delete dec[id];
+  }
+  return dec;
+}
+
 function cronograma(main, c) {
-  const plano = c.planejamento;
-  if (!plano) { main.append(h('p', { class: 'mt-6 text-sm text-muted-foreground-1' }, 'Ainda não há planejamento. Rode node social/agente/cli.mjs planejar.')); return; }
-  const chaveMes = `${plano.ano}-${String(plano.mes).padStart(2, '0')}`, chave = `radar.decisoes.${c.id}.${chaveMes}`, dec = ls.get(chave, {});
-  const decidir = (p, mudanca) => { dec[p.id] = { ...(dec[p.id] ?? {}), ...mudanca, em: new Date().toISOString() }; ls.set(chave, dec); render(); };
-  const st = (p) => dec[p.id]?.status ?? p.status, arte = (p) => dec[p.id]?.arteEscolhida ?? p.arteEscolhida, quando = (p) => dec[p.id]?.agendarPara ?? p.publicacao.agendarPara;
+  const planos = c.planejamentos?.length ? c.planejamentos : c.planejamento ? [c.planejamento] : [];
+  if (!planos.length) { main.append(vazio('Ainda não há cronograma', 'O agente monta o calendário do mês seguinte todo dia 25. Assim que existir, ele aparece aqui para aprovação.', 'node social/agente/cli.mjs planejar')); return; }
+  const chaveDe = (p) => `${p.ano}-${String(p.mes).padStart(2, '0')}`;
+  const escolhido = ls.get(`radar.mes.${c.id}`, null);
+  const plano = planos.find((p) => chaveDe(p) === escolhido) ?? planos[0];
+  const chaveMes = chaveDe(plano), chave = `radar.decisoes.${c.id}.${chaveMes}`, dec = limparDecisoes(plano, ls.get(chave, {}));
+  ls.set(chave, dec);
+  const decidir = (p, mudanca) => { dec[p.id] = { ...(dec[p.id] ?? {}), ...mudanca, em: new Date().toISOString() }; ls.set(chave, dec); ESTADO.postAberto = p.id; render(); };
+  const st = (p) => dec[p.id]?.status ?? p.status, arte = (p) => dec[p.id]?.arteEscolhida ?? p.arteEscolhida, quando = (p) => dec[p.id]?.agendarPara ?? p.publicacao.agendarPara, legendaDe = (p) => dec[p.id]?.legenda ?? p.legenda;
   const primeiro = new Date(plano.ano, plano.mes - 1, 1), ultimo = new Date(plano.ano, plano.mes, 0).getDate(), desloc = (primeiro.getDay() + 6) % 7;
-  const contagem = FLUXO.map((s) => `${plano.posts.filter((p) => st(p) === s).length} ${s}`).join(' · ');
+  const nomeMes = primeiro.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }).replace(/^./, (x) => x.toUpperCase());
+  const contagem = h('div', { class: 'mt-2 flex flex-wrap gap-1.5' }, fluxo().map((s) => h('span', { class: `py-0.5 px-2 inline-flex items-center gap-x-1 text-xs font-medium rounded-full border-s-4 ${STATUS[s]?.cls}` }, h('b', { class: 'tabular-nums' }, plano.posts.filter((p) => st(p) === s).length), STATUS[s]?.rotulo ?? s)));
+  const pendentes = Object.keys(dec).length;
   const exportar = () => baixar(`aprovacoes-${c.id}-${chaveMes}.json`, JSON.stringify({ conta: c.id, mes: chaveMes, exportadoEm: new Date().toISOString(), por: 'painel', instrucoes: 'Salve este arquivo em social/dados/ e faça commit: o agente aplica as decisões, atualiza a agenda e publica os posts agendados no horário.', posts: dec }, null, 1), 'application/json');
   const ics = () => baixar(`agenda-${c.id}-${chaveMes}.ics`, icsDoPlano(c, plano, dec), 'text/calendar');
-  main.append(h('div', { class: 'mt-5 flex flex-wrap items-end justify-between gap-3' },
-    h('div', {}, h('h2', { class: 'font-medium text-lg text-foreground' }, primeiro.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }).replace(/^./, (x) => x.toUpperCase())), h('p', { class: 'mt-0.5 text-xs text-muted-foreground-1' }, `${plano.totalPosts} posts · melhor formato ${nomeFormato(plano.baseadoEm.melhorFormato)} · dias ${plano.baseadoEm.diasEscolhidos.map((d) => DIAS[d]).join(', ')} · horários ${plano.baseadoEm.horas.map((x) => x + 'h').join(' e ')}`), h('p', { class: 'mt-0.5 text-xs text-muted-foreground-1 tabular-nums' }, contagem)),
-    h('div', { class: 'flex flex-wrap gap-2' }, botao('Google Agenda (.ics)', ics, botaoClaro), h('a', { href: `${baseDados}/dados/agenda-${c.id}-${chaveMes}.ics`, class: `py-1.5 px-2.5 inline-flex items-center text-xs font-medium rounded-lg ${botaoClaro}`, title: 'Arquivo gerado pelo agente (sem as decisões locais)' }, '.ics do agente'), botao(`Exportar aprovações (${Object.keys(dec).length})`, exportar))));
-  const g = h('div', { class: 'mt-4 grid gap-4' });
-  const cal = h('div', { class: 'bg-layer border border-layer-line rounded-xl overflow-hidden' }, h('div', { class: 'grid grid-cols-7 border-b border-line-2' }, ORDEM_DIAS.map((d) => h('span', { class: 'py-2 px-3 block text-end text-xs text-layer-foreground' }, DIAS[d]))));
-  const grade7 = h('div', { class: 'grid grid-cols-7' });
-  const detalhe = h('div', { class: 'p-5 bg-layer border border-layer-line rounded-xl' }, h('h2', { class: 'font-medium text-foreground' }, 'Detalhe do post'), h('p', { class: 'mt-1 text-sm text-muted-foreground-1' }, 'Clique em um post do calendário para aprovar, escolher a arte e agendar.'));
-  const mostrar = (p) => {
-    detalhe.innerHTML = ''; detalhe.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    const s = st(p), escolhida = arte(p);
-    const ta = h('textarea', { class: 'mt-1 py-2 px-3 block w-full text-sm bg-surface border border-surface-line rounded-lg text-foreground focus:outline-hidden focus:border-primary', rows: 4, onchange: (e) => decidir(p, { legenda: e.target.value }) }, dec[p.id]?.legenda ?? p.legenda);
-    const sel = h('select', { class: 'py-1.5 px-2.5 text-sm bg-surface border border-surface-line rounded-lg text-foreground', onchange: (e) => decidir(p, { status: e.target.value }) }, FLUXO.map((x) => h('option', { value: x }, x)));
+  const seletorMes = planos.length > 1 ? h('div', { class: 'mt-2 p-0.5 inline-flex items-center gap-x-0.5 bg-surface border border-surface-line rounded-lg' }, planos.map((p) => h('button', { type: 'button', class: `py-1 px-2.5 text-xs font-medium rounded-md ${p === plano ? 'bg-layer text-foreground shadow-2xs' : 'text-muted-foreground-1 hover:text-foreground'}`, 'aria-pressed': p === plano, onclick: () => { ls.set(`radar.mes.${c.id}`, chaveDe(p)); ESTADO.postAberto = null; render(); } }, new Date(p.ano, p.mes - 1, 1).toLocaleDateString('pt-BR', { month: 'long' }).replace(/^./, (x) => x.toUpperCase())))) : null;
+  main.append(h('div', { class: 'flex flex-wrap items-start justify-between gap-3' },
+    h('div', {}, h('h2', { class: 'font-medium text-lg text-foreground' }, nomeMes), seletorMes, h('p', { class: 'mt-1 text-xs text-muted-foreground-1' }, `${plano.totalPosts} posts · formato principal ${nomeFormato(plano.baseadoEm.melhorFormato)} · dias ${plano.baseadoEm.diasEscolhidos.map((d) => DIAS[d]).join(', ')}${plano.baseadoEm.horas.length ? ` · horários ${plano.baseadoEm.horas.map((x) => x + 'h').join(' e ')}` : ''}`), contagem),
+    h('div', { class: 'flex flex-col items-end gap-1.5' }, h('div', { class: 'flex flex-wrap justify-end gap-2' },
+      botao('Adicionar ao Google Agenda', ics, botaoClaro, { title: 'Baixa um arquivo .ics com todos os posts do mês, já com as suas decisões, para importar no Google Agenda' }),
+      botao(`Enviar aprovações ao agente${pendentes ? ` (${pendentes})` : ''}`, exportar, pendentes ? 'bg-primary text-white hover:opacity-90' : botaoClaro, { title: 'Baixa o arquivo de aprovações deste mês; salvo em social/dados/, o agente aplica, atualiza a agenda e publica no horário' })),
+      h('p', { class: 'text-xs text-muted-foreground-1 text-end' }, pendentes ? `${pendentes} decisão(ões) ainda não enviada(s) ao agente` : 'Nenhuma decisão pendente'))));
+  main.append(h('p', { class: 'text-xs text-muted-foreground-1' }, 'Como funciona: abra um post, ', h('b', {}, 'aprove'), ', ', h('b', {}, 'escolha uma das 3 artes'), ', ajuste legenda e horário e ', h('b', {}, 'agende'), '. Depois envie as aprovações ao agente: ele leva tudo ao Google Agenda e publica no horário marcado.'));
+
+  const detalhe = h('div', { id: 'detalhe', class: 'p-5 bg-layer border border-layer-line rounded-xl' }, h('h2', { class: 'font-medium text-foreground' }, 'Detalhe do post'), h('p', { class: 'mt-1 text-sm text-muted-foreground-1' }, 'Clique em um post do calendário para aprovar, escolher a arte e agendar.'));
+  const mostrar = (p, rolar = true) => {
+    ESTADO.postAberto = p.id;
+    detalhe.replaceChildren(); if (rolar) detalhe.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    const s = st(p), escolhida = arte(p), pos = fluxo().indexOf(s);
+    const ta = h('textarea', { id: 'legenda-post', class: 'mt-1 py-2 px-3 block w-full text-sm bg-surface border border-surface-line rounded-lg text-foreground focus:outline-hidden focus:border-primary', rows: 4, onchange: (e) => decidir(p, { legenda: e.target.value }) }, legendaDe(p));
+    const sel = h('select', { id: 'status-post', class: 'py-1.5 px-2.5 text-sm bg-surface border border-surface-line rounded-lg text-foreground', onchange: (e) => decidir(p, { status: e.target.value }) }, fluxo().filter((x) => x !== 'publicado' || s === 'publicado').map((x) => h('option', { value: x }, STATUS[x]?.rotulo ?? x)));
     sel.value = s;
-    const hora = h('input', { type: 'datetime-local', value: quando(p).slice(0, 16), class: 'py-1.5 px-2.5 text-sm bg-surface border border-surface-line rounded-lg text-foreground', onchange: (e) => decidir(p, { agendarPara: e.target.value + ':00-03:00' }) });
+    const hora = h('input', { id: 'hora-post', type: 'datetime-local', value: quando(p).slice(0, 16), class: 'py-1.5 px-2.5 text-sm bg-surface border border-surface-line rounded-lg text-foreground', onchange: (e) => { if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(e.target.value)) decidir(p, { agendarPara: e.target.value + ':00-03:00' }); else e.target.value = quando(p).slice(0, 16); } });
     const copiar = botao('Copiar legenda + hashtags', async (e) => { try { await navigator.clipboard.writeText(`${ta.value}\n\n${p.hashtags.join(' ')}`); e.target.textContent = 'Copiado ✓'; setTimeout(() => e.target.textContent = 'Copiar legenda + hashtags', 1500); } catch { e.target.textContent = 'Selecione e copie o texto'; } }, botaoClaro);
-    const artes = h('div', { class: 'mt-2 grid grid-cols-3 gap-3' }, (p.artes ?? []).map((a) => h('button', { type: 'button', class: `text-start rounded-xl border-2 overflow-hidden ${escolhida === a.opcao ? 'border-primary ring-2 ring-primary/30' : 'border-line-2 hover:border-primary'}`, onclick: () => decidir(p, { arteEscolhida: a.opcao, status: s === 'proposto' || s === 'aprovado' ? 'arte escolhida' : s }) },
+    const artes = h('div', { class: 'mt-2 grid grid-cols-1 sm:grid-cols-3 gap-3' }, (p.artes ?? []).map((a) => h('button', { type: 'button', 'aria-pressed': escolhida === a.opcao, class: `text-start rounded-xl border-2 overflow-hidden ${escolhida === a.opcao ? 'border-primary ring-2 ring-primary/30' : 'border-line-2 hover:border-primary'}`, onclick: () => decidir(p, { arteEscolhida: a.opcao, ...(s === 'aprovado' ? { status: 'arte escolhida' } : {}) }) },
       h('img', { src: `${baseDados}/${a.arquivo}`, alt: `Opção ${a.opcao}: ${a.nomeEstilo}`, class: 'block w-full object-cover bg-surface', style: `aspect-ratio:${a.tamanho.replace('x', '/')}`, loading: 'lazy' }),
-      h('div', { class: 'p-2' }, h('p', { class: 'text-xs font-medium text-foreground' }, `${escolhida === a.opcao ? '✓ ' : ''}Opção ${a.opcao} · ${a.nomeEstilo}`), h('p', { class: 'mt-0.5 text-xs text-muted-foreground-1 line-clamp-2' }, a.descricao)))));
+      h('div', { class: 'p-2' }, h('p', { class: 'text-xs font-medium text-foreground' }, `${escolhida === a.opcao ? '✓ ' : ''}Opção ${a.opcao} · ${a.nomeEstilo}`), h('p', { class: 'mt-0.5 text-xs text-muted-foreground-1 line-clamp-2', title: a.descricao }, a.descricao)))));
     const prompts = h('details', { class: 'mt-2 text-xs' }, h('summary', { class: 'cursor-pointer text-muted-foreground-1' }, 'Briefing para o designer ou gerador de imagem'), h('ul', { class: 'mt-2 space-y-1.5 text-muted-foreground-1' }, (p.artes ?? []).map((a) => h('li', {}, h('b', { class: 'text-foreground' }, `Opção ${a.opcao}: `), `${a.titulo} · destaque "${a.destaque}" · CTA "${a.cta}". `, a.prompt))));
     const acoes = h('div', { class: 'mt-4 flex flex-wrap items-center gap-2' },
-      s === 'proposto' ? botao('Aprovar post', () => decidir(p, { status: 'aprovado' }), 'bg-emerald-600 text-white hover:opacity-90') : null,
-      escolhida && !['agendado', 'publicado'].includes(s) ? botao('Agendar publicação', () => decidir(p, { status: 'agendado' }), 'bg-violet-600 text-white hover:opacity-90') : null,
-      s === 'agendado' ? h('span', { class: 'text-xs text-violet-700 dark:text-violet-400' }, `Agendado para ${new Date(quando(p)).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}. O agente publica no horário se a arte final tiver URL pública.`) : null,
-      dec[p.id] ? botao('Desfazer decisões', () => { delete dec[p.id]; ls.set(chave, dec); render(); }, botaoClaro) : null);
-    detalhe.append(h('div', { class: 'flex flex-wrap items-start justify-between gap-2' }, h('div', {}, h('h2', { class: 'font-medium text-foreground' }, p.tema), h('p', { class: 'mt-1 text-xs text-muted-foreground-1' }, `${DIAS[p.diaSemana]} ${dataBR(p.data)} às ${p.hora}h · ${p.pilar}`)), h('span', { class: `py-0.5 px-2 text-xs font-medium rounded-full border-s-4 ${COR_STATUS[s]}` }, s)),
+      s === 'proposto' ? botao('Aprovar post', () => decidir(p, { status: 'aprovado' })) : null,
+      s === 'aprovado' && !escolhida ? h('span', { class: 'text-xs text-muted-foreground-1' }, 'Agora escolha uma das artes acima.') : null,
+      escolhida && pos >= 1 && pos < 3 ? botao('Agendar publicação', () => decidir(p, { status: 'agendado' })) : null,
+      s === 'agendado' ? h('span', { class: 'text-xs text-muted-foreground-1' }, `Agendado para ${dataBR(quando(p))} às ${quando(p).slice(11, 16)}. O agente publica no horário quando a arte final tiver URL pública.`) : null,
+      s === 'publicado' ? h('a', { href: p.publicacao?.permalink ?? '#', target: '_blank', class: 'text-xs text-foreground hover:underline' }, `Publicado em ${p.publicacao?.publicadoEm ? new Date(p.publicacao.publicadoEm).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : '—'}`) : null,
+      dec[p.id] ? botao('Desfazer minhas alterações', () => { delete dec[p.id]; ls.set(chave, dec); ESTADO.postAberto = p.id; render(); }, botaoClaro) : null);
+    detalhe.append(h('div', { class: 'flex flex-wrap items-start justify-between gap-2' }, h('div', {}, h('h2', { class: 'font-medium text-foreground' }, p.tema), h('p', { class: 'mt-1 text-xs text-muted-foreground-1' }, `${DIAS[p.diaSemana]} ${dataBR(p.data)} às ${horaDe(quando(p))}${p.pilar !== p.tema ? ` · ${p.pilar}` : ''}`)), chipStatus(s)),
       h('div', { class: 'mt-2' }, chip(p.formato)),
       h('h3', { class: 'mt-4 text-xs font-medium uppercase text-muted-foreground-1' }, `Escolha a arte (${(p.artes ?? []).length} opções)`), artes, prompts,
-      h('label', { class: 'mt-4 block text-xs text-muted-foreground-1' }, 'Legenda (edite à vontade; a alteração fica guardada)', ta), h('div', { class: 'mt-3 flex flex-wrap gap-1.5' }, p.hashtags.map((x) => h('span', { class: 'py-0.5 px-2 text-xs rounded-md bg-surface border border-surface-line text-foreground' }, x))),
-      h('div', { class: 'mt-4 flex flex-wrap items-center gap-x-4 gap-y-2' }, h('span', { class: 'inline-flex items-center gap-x-2 text-xs text-muted-foreground-1' }, 'Status', sel), h('span', { class: 'inline-flex items-center gap-x-2 text-xs text-muted-foreground-1' }, 'Publicar em', hora)),
-      acoes, h('div', { class: 'mt-3' }, copiar));
+      h('div', { class: 'mt-4 flex items-end justify-between gap-2' }, h('label', { for: 'legenda-post', class: 'text-xs text-muted-foreground-1' }, 'Legenda (edite à vontade; a alteração fica guardada)'), copiar), ta,
+      h('div', { class: 'mt-3 flex flex-wrap gap-1.5' }, p.hashtags.map((x) => h('span', { class: 'py-0.5 px-2 text-xs rounded-md bg-surface border border-surface-line text-foreground' }, x))),
+      h('div', { class: 'mt-4 flex flex-wrap items-center gap-x-4 gap-y-2' }, h('label', { for: 'status-post', class: 'inline-flex items-center gap-x-2 text-xs text-muted-foreground-1' }, 'Status', sel), h('label', { for: 'hora-post', class: 'inline-flex items-center gap-x-2 text-xs text-muted-foreground-1' }, 'Publicar em', hora, h('span', { class: 'tabular-nums' }, `(${DIAS[p.diaSemana]} ${dataCurta(quando(p))}, ${horaDe(quando(p))})`))),
+      acoes);
   };
-  for (let i = 0; i < desloc; i++) grade7.append(h('div', { class: 'relative min-h-28 border-s border-b border-line-2 first:border-s-0 bg-surface/30' }));
+  const itemPost = (p, compacto) => h('button', { type: 'button', title: `${p.tema} · ${horaDe(quando(p))} ${p.nomeFormato} · ${STATUS[st(p)]?.rotulo}`, class: `py-1 px-1.5 w-full flex text-start border-s-4 text-xs rounded-sm ${STATUS[st(p)]?.cls} ${ESTADO.postAberto === p.id ? 'ring-2 ring-primary/30' : ''}`, onclick: () => mostrar(p) }, h('span', { class: 'block min-w-0' }, h('span', { class: `block font-semibold ${compacto ? 'line-clamp-2' : ''}` }, `${arte(p) ? '🎨 ' : ''}${p.tema}`), h('span', { class: 'block truncate' }, `${horaDe(quando(p))} · ${p.nomeFormato}`)));
+  // Desktop: grade do mês. Celular: lista por dia.
+  const cal = h('div', { class: 'so-md bg-layer border border-layer-line rounded-xl overflow-hidden' }, h('div', { class: 'grid grid-cols-7 border-b border-line-2' }, ORDEM_DIAS.map((d) => h('span', { class: 'py-2 px-3 block text-end text-xs text-layer-foreground' }, DIAS[d]))));
+  const grade7 = h('div', { class: 'grid grid-cols-7' });
+  for (let i = 0; i < desloc; i++) grade7.append(h('div', { class: 'relative min-h-28 border-s border-b border-line-2 first:border-s-0 bg-surface/50' }));
+  const listaDias = h('ul', { class: 'so-cel space-y-2' });
   for (let dia = 1; dia <= ultimo; dia++) {
     const iso = `${plano.ano}-${String(plano.mes).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
     const fds = ((desloc + dia - 1) % 7) >= 5;
-    const cel = h('div', { class: `relative min-h-28 border-s border-b border-line-2 first:border-s-0 ${fds ? 'bg-surface/30' : ''}` }, h('span', { class: 'absolute top-1.5 inset-e-1.5 min-w-6 min-h-6 px-1 flex justify-center items-center text-xs text-foreground rounded-full' }, dia));
+    const doDia = plano.posts.filter((p) => p.data === iso);
+    const cel = h('div', { class: `relative min-h-28 border-s border-b border-line-2 first:border-s-0 ${fds ? 'bg-surface/50' : ''}` }, h('span', { class: 'absolute top-1.5 inset-e-1.5 min-w-6 min-h-6 px-1 flex justify-center items-center text-xs text-foreground rounded-full' }, dia));
     const lista = h('div', { class: 'mt-8 p-1 w-full space-y-1' });
-    for (const p of plano.posts.filter((p) => p.data === iso)) lista.append(h('button', { type: 'button', class: `py-0.5 px-1 w-full flex text-start border-s-4 text-xs rounded-sm ${COR_STATUS[st(p)]}`, onclick: () => mostrar(p) }, h('span', { class: 'block truncate' }, h('span', { class: 'block font-semibold truncate' }, `${arte(p) ? '🎨 ' : ''}${p.tema}`), h('span', { class: 'block truncate' }, `${p.hora}h · ${p.nomeFormato}`))));
+    for (const p of doDia) lista.append(itemPost(p, true));
     cel.append(lista); grade7.append(cel);
+    if (doDia.length) listaDias.append(h('li', { class: 'p-3 bg-layer border border-layer-line rounded-xl' }, h('p', { class: 'text-xs font-medium text-muted-foreground-1' }, `${DIAS[ORDEM_DIAS[(desloc + dia - 1) % 7]]} ${dataCurta(iso)}`), h('div', { class: 'mt-2 space-y-1.5' }, doDia.map((p) => itemPost(p, false)))));
   }
-  cal.append(grade7, h('div', { class: 'p-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground-1' }, Object.entries(COR_STATUS).map(([x, cls]) => h('span', { class: 'inline-flex items-center gap-x-1.5' }, h('span', { class: `size-2.5 rounded-sm border-s-4 ${cls}` }), x))));
-  g.append(cal, detalhe); main.append(g);
+  cal.append(grade7, h('div', { class: 'p-3 flex flex-wrap gap-2' }, fluxo().map((s) => chipStatus(s))));
+  main.append(h('div', { class: 'grid gap-4' }, cal, listaDias, detalhe));
+  if (ESTADO.postAberto) { const p = plano.posts.find((x) => x.id === ESTADO.postAberto); if (p) mostrar(p, false); }
 }
 
 // ---------- Relatórios ----------
 const relCache = {};
 async function relatorios(main, c) {
-  const tipo = ls.get('radar.relatorio', 'semanal');
-  main.append(h('nav', { class: 'mt-5 p-0.5 inline-flex items-center gap-x-0.5 bg-surface border border-surface-line rounded-lg' }, ['semanal', 'mensal'].map((t) => h('button', { type: 'button', class: `py-1.5 px-2.5 text-xs font-medium rounded-md ${t === tipo ? 'bg-layer text-foreground shadow-2xs' : 'text-muted-foreground-1 hover:text-foreground'}`, onclick: () => { ls.set('radar.relatorio', t); render(); } }, t === 'semanal' ? 'Resumo semanal' : 'Relatório mensal'))));
-  const corpo = h('div', { class: 'md mt-4 p-5 sm:p-6 bg-layer border border-layer-line rounded-xl text-foreground' }, 'Carregando…');
+  const tipo = ls.get('radar.relatorio', 'semanal'), completo = ls.get('radar.relatorioCompleto', false);
+  main.append(h('div', { class: 'flex flex-wrap items-center justify-between gap-3' },
+    h('nav', { class: 'p-0.5 inline-flex items-center gap-x-0.5 bg-surface border border-surface-line rounded-lg' }, ['semanal', 'mensal'].map((t) => h('button', { type: 'button', 'aria-pressed': t === tipo, class: `py-1.5 px-2.5 text-xs font-medium rounded-md ${t === tipo ? 'bg-layer text-foreground shadow-2xs' : 'text-muted-foreground-1 hover:text-foreground'}`, onclick: () => { ls.set('radar.relatorio', t); render(); } }, t === 'semanal' ? 'Resumo semanal' : 'Relatório mensal'))),
+    h('label', { class: 'inline-flex items-center gap-x-2 text-xs text-muted-foreground-1' }, h('input', { type: 'checkbox', checked: completo, class: 'size-3.5', onchange: (e) => { ls.set('radar.relatorioCompleto', e.target.checked); render(); } }), 'Mostrar as duas contas')));
+  const corpo = h('div', { class: 'md p-5 sm:p-6 bg-layer border border-layer-line rounded-xl text-foreground' }, 'Carregando…');
   main.append(corpo);
   if (!relCache[tipo]) for (const base of ['../relatorios/', 'relatorios/']) { try { const r = await fetch(`${base}ultimo-${tipo}.md`); if (r.ok) { relCache[tipo] = await r.text(); break; } } catch {} }
-  corpo.innerHTML = relCache[tipo] ? markdown(relCache[tipo]) : 'Relatório ainda não gerado. Rode <code>node social/agente/cli.mjs relatorio ' + tipo + '</code>.';
+  if (!relCache[tipo]) { corpo.replaceWith(vazio('Relatório ainda não gerado', tipo === 'semanal' ? 'O resumo semanal sai toda segunda-feira às 8h41.' : 'O relatório mensal sai no dia 1º às 9h19.', `node social/agente/cli.mjs relatorio ${tipo}`)); return; }
+  corpo.innerHTML = markdown(completo ? relCache[tipo] : apenasConta(relCache[tipo], c.handle));
+}
+// Mantém o cabeçalho do relatório e só a seção "## @handle" da conta ativa.
+function apenasConta(md, handle) {
+  const blocos = md.split(/\n(?=## @)/);
+  return [blocos[0], ...blocos.slice(1).filter((b) => b.startsWith(`## @${handle}`) || b.startsWith('---'))].join('\n');
 }
 function markdown(md) {
-  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>').replace(/(https?:\/\/[^\s)]+)/g, '<a href="$1" target="_blank">$1</a>');
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>').replace(/(https?:\/\/[^\s)]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
   let html = '', lista = false, tabela = [];
-  const fecharTabela = () => { if (!tabela.length) return; const [cab, , ...corpo] = tabela; const cel = (l) => l.split('|').slice(1, -1).map((x) => x.trim()); html += '<table><thead><tr>' + cel(cab).map((x) => `<th>${inline(x)}</th>`).join('') + '</tr></thead><tbody>' + corpo.map((l) => '<tr>' + cel(l).map((x) => `<td>${inline(x)}</td>`).join('') + '</tr>').join('') + '</tbody></table>'; tabela = []; };
+  const fecharTabela = () => { if (!tabela.length) return; const [cab, , ...corpo] = tabela; const cel = (l) => l.split('|').slice(1, -1).map((x) => x.trim()); html += '<div class="overflow-x-auto"><table><thead><tr>' + cel(cab).map((x) => `<th>${inline(x)}</th>`).join('') + '</tr></thead><tbody>' + corpo.map((l) => '<tr>' + cel(l).map((x) => `<td>${inline(x)}</td>`).join('') + '</tr>').join('') + '</tbody></table></div>'; tabela = []; };
   for (const l of md.split('\n')) {
     if (l.startsWith('|')) { tabela.push(l); continue; } fecharTabela();
     if (/^- /.test(l)) { if (!lista) { html += '<ul>'; lista = true; } html += `<li>${inline(l.slice(2))}</li>`; continue; }

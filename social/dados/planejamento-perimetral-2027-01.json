@@ -1,7 +1,7 @@
 {
  "mes": 1,
  "ano": 2027,
- "geradoEm": "2026-12-10T13:55:34.348Z",
+ "geradoEm": "2026-12-10T12:00:00.000Z",
  "baseadoEm": {
   "melhorFormato": "reels",
   "diasEscolhidos": [
@@ -12,7 +12,8 @@
   "horas": [
    18,
    8
-  ]
+  ],
+  "criterio": "formato por taxa de engajamento; dias e horários por alcance médio (90 dias)"
  },
  "totalPosts": 13,
  "posts": [

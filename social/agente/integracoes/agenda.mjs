@@ -6,12 +6,16 @@
 
 const TZ = 'America/Sao_Paulo';
 
-const dobrar = (linha) => { // RFC 5545: linhas de até 75 octetos
-  const partes = []; let resto = linha;
-  while (Buffer.byteLength(resto) > 73) { let corte = 73; while (Buffer.byteLength(resto.slice(0, corte)) > 73) corte--; partes.push(resto.slice(0, corte)); resto = ' ' + resto.slice(corte); }
-  partes.push(resto); return partes.join('\r\n');
+const dobrar = (linha) => { // RFC 5545: linhas de até 75 octetos, sem partir um caractere (emoji incluído)
+  const partes = []; let atual = '', bytes = 0;
+  for (const ch of linha) { // itera por code point
+    const b = Buffer.byteLength(ch);
+    if (bytes + b > 73) { partes.push(atual); atual = ' '; bytes = 1; }
+    atual += ch; bytes += b;
+  }
+  partes.push(atual); return partes.join('\r\n');
 };
-const escIcs = (s) => String(s ?? '').replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+const escIcs = (s) => String(s ?? '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
 const compacto = (iso) => iso.replace(/[-:]/g, '').replace(/\.\d{3}/, ''); // 2027-01-05T18:00:00 → 20270105T180000
 const localDe = (agendarPara) => agendarPara.slice(0, 19); // descarta o deslocamento; a hora já é local de SP
 const somarMin = (local, min) => { const d = new Date(`${local}Z`); d.setUTCMinutes(d.getUTCMinutes() + min); return d.toISOString().slice(0, 19); };
@@ -57,13 +61,14 @@ async function tokenGoogle(env) {
     body: new URLSearchParams({ client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET, refresh_token: env.GOOGLE_REFRESH_TOKEN, grant_type: 'refresh_token' }),
   });
   const j = await r.json();
+  if (j.error === 'invalid_grant') throw new Error('Google OAuth: refresh token inválido ou expirado. Se o app OAuth está em "Testing", o token vence em 7 dias: publique o app e gere outro token.');
   if (!j.access_token) throw new Error(`Google OAuth: ${j.error_description ?? j.error ?? r.status}`);
   return j.access_token;
 }
 
 export async function sincronizarGoogleAgenda(itens, { agenda = {}, urlPainel = '', env = process.env, fetchFn = fetch } = {}) {
   const token = await tokenGoogle(env);
-  const calendario = encodeURIComponent(env.GOOGLE_AGENDA_ID ?? 'primary');
+  const calendario = encodeURIComponent(env.GOOGLE_AGENDA_ID || 'primary');
   const base = `https://www.googleapis.com/calendar/v3/calendars/${calendario}/events`;
   const cab = { authorization: `Bearer ${token}`, 'content-type': 'application/json' };
   const resultado = { criados: 0, atualizados: 0, erros: [] };
