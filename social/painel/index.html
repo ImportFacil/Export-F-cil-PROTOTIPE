@@ -23,6 +23,7 @@
 /* Utilidades responsivas que o CSS compilado do template não traz */
 @media (max-width:767px){.so-md{display:none!important}}
 @media (min-width:768px){.so-cel{display:none!important}}
+.transition-\[height\]{transition-property:height}
 .col-sec{display:none}@media (min-width:1600px){.col-sec{display:table-cell}}
 .grade-conc{display:grid;align-items:center;gap:0 1rem;grid-template-columns:minmax(0,15rem) minmax(0,1fr) 5rem 5rem 9rem}
 #insights-corpo{scrollbar-width:thin}
@@ -34,7 +35,7 @@
 <header class="lg:hidden fixed top-0 inset-x-0 z-50 h-14 flex items-center justify-between gap-x-3 bg-navbar border-b border-navbar-line px-4">
   <div class="flex items-center gap-x-3">
     <span class="inline-flex items-center gap-x-2 font-semibold text-foreground"><img src="assets/img/modesto-icone.png" alt="" class="size-7 rounded-lg">Radar Social</span>
-    <button type="button" class="inline-flex justify-center items-center size-10 text-navbar-nav-foreground rounded-lg hover:bg-navbar-nav-hover focus:outline-hidden" aria-controls="sidebar" aria-label="Abrir navegação" data-hs-overlay="#sidebar">
+    <button type="button" class="inline-flex justify-center items-center size-10 text-navbar-nav-foreground rounded-lg hover:bg-navbar-nav-hover focus:outline-hidden" aria-controls="hs-sidebar-offcanvas" aria-label="Abrir navegação" data-hs-overlay="#hs-sidebar-offcanvas">
       <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/><path d="m8 9 3 3-3 3"/></svg>
     </button>
   </div>
@@ -44,29 +45,26 @@
   </div>
 </header>
 
-<!-- Barra lateral -->
-<div id="sidebar" class="hs-overlay [--auto-close:lg] hs-overlay-open:translate-x-0 -translate-x-full transition-all duration-300 transform w-64 hidden fixed inset-y-0 start-0 z-60 bg-sidebar border-e border-sidebar-line lg:block lg:translate-x-0" role="dialog" tabindex="-1" aria-label="Navegação">
-  <div class="h-full flex flex-col">
-    <div class="h-16 flex items-center justify-between gap-x-3 px-5">
-      <span class="inline-flex items-center gap-x-2.5 font-semibold text-foreground"><img src="assets/img/modesto-icone.png" alt="" class="size-8 rounded-lg">Radar Social</span>
-      <button type="button" class="lg:hidden inline-flex justify-center items-center size-10 text-sidebar-nav-foreground rounded-lg hover:bg-sidebar-nav-hover" aria-label="Fechar" data-hs-overlay="#sidebar">
-        <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 6-12 12"/><path d="m6 6 12 12"/></svg>
-      </button>
-    </div>
-    <div class="grow overflow-y-auto px-2 pb-5">
-      <p class="px-3 pb-1 text-xs font-medium uppercase text-muted-foreground-1">Contas</p>
-      <nav id="nav-contas" class="space-y-1" aria-label="Contas"></nav>
-      <p class="mt-5 px-3 pb-1 text-xs font-medium uppercase text-muted-foreground-1">Seções</p>
-      <nav id="nav-secoes" class="space-y-1" aria-label="Seções">
-        <a href="#visao" data-secao="visao" class="flex items-center gap-x-3 py-2 px-3 text-sm text-sidebar-nav-foreground rounded-lg hover:bg-sidebar-nav-hover"><svg class="shrink-0 size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Visão geral</a>
-        <a href="#posts" data-secao="posts" class="flex items-center gap-x-3 py-2 px-3 text-sm text-sidebar-nav-foreground rounded-lg hover:bg-sidebar-nav-hover"><svg class="shrink-0 size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg>Posts</a>
-        <a href="#galeria" data-secao="galeria" class="flex items-center gap-x-3 py-2 px-3 text-sm text-sidebar-nav-foreground rounded-lg hover:bg-sidebar-nav-hover"><svg class="shrink-0 size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>Galeria</a>
-        <a href="#concorrentes" data-secao="concorrentes" class="flex items-center gap-x-3 py-2 px-3 text-sm text-sidebar-nav-foreground rounded-lg hover:bg-sidebar-nav-hover"><svg class="shrink-0 size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Concorrentes</a>
-        <a href="#tendencias" data-secao="tendencias" class="flex items-center gap-x-3 py-2 px-3 text-sm text-sidebar-nav-foreground rounded-lg hover:bg-sidebar-nav-hover"><svg class="shrink-0 size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg>Tendências</a>
-        <a href="#cronograma" data-secao="cronograma" class="flex items-center gap-x-3 py-2 px-3 text-sm text-sidebar-nav-foreground rounded-lg hover:bg-sidebar-nav-hover"><svg class="shrink-0 size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>Cronograma</a>
-        <a href="#relatorios" data-secao="relatorios" class="flex items-center gap-x-3 py-2 px-3 text-sm text-sidebar-nav-foreground rounded-lg hover:bg-sidebar-nav-hover"><svg class="shrink-0 size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Relatórios</a>
-      </nav>
-    </div>
+<!-- Barra lateral (modelo offcanvas com acordeão: uma sanfona por conta, as seções como subitens) -->
+<div id="hs-sidebar-offcanvas" class="hs-overlay [--auto-close:lg] lg:block lg:translate-x-0 lg:inset-e-auto lg:bottom-0 w-64 hs-overlay-open:translate-x-0 -translate-x-full transition-all duration-300 transform h-full hidden fixed top-0 inset-s-0 bottom-0 z-60 bg-sidebar border-e border-sidebar-line" role="dialog" tabindex="-1" aria-label="Navegação">
+  <div class="relative flex flex-col h-full max-h-full">
+    <!-- Cabeçalho -->
+    <header class="p-4 flex justify-between items-center gap-x-2">
+      <a class="flex-none inline-flex items-center gap-x-2 font-semibold text-xl text-layer-foreground focus:outline-hidden focus:opacity-80" href="#visao" aria-label="Radar Social"><img src="assets/img/modesto-icone.png" alt="" class="size-8 rounded-lg">Radar Social</a>
+      <div class="lg:hidden -me-2">
+        <button type="button" class="flex justify-center items-center gap-x-3 size-6 bg-layer border border-layer-line text-sm text-muted-foreground-2 hover:bg-layer-hover rounded-full focus:outline-hidden focus:bg-layer-focus" data-hs-overlay="#hs-sidebar-offcanvas">
+          <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          <span class="sr-only">Fechar</span>
+        </button>
+      </div>
+    </header>
+    <!-- Corpo -->
+    <nav class="h-full overflow-y-auto [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-none [&::-webkit-scrollbar-track]:bg-scrollbar-track [&::-webkit-scrollbar-thumb]:bg-scrollbar-thumb" aria-label="Contas e seções">
+      <div class="hs-accordion-group pb-0 px-2 w-full flex flex-col flex-wrap" data-hs-accordion-always-open>
+        <ul id="nav-contas" class="space-y-1"></ul>
+      </div>
+    </nav>
+    <!-- Rodapé: fonte dos dados e aparência -->
     <div class="p-4 border-t border-sidebar-divider">
       <div id="fonte" class="text-xs text-muted-foreground-1">carregando…</div>
       <p class="mt-3 text-xs text-muted-foreground-1">Aparência</p>
@@ -78,6 +76,7 @@
     </div>
   </div>
 </div>
+<!-- Fim da barra lateral -->
 
 <main id="content" class="lg:ps-64 xl:pe-88 pt-14 lg:pt-0">
   <div class="min-h-dvh pb-16">
@@ -134,6 +133,16 @@ const botao = (texto, onclick, estilo = 'bg-primary text-white hover:opacity-90'
 const botaoClaro = 'bg-surface border border-surface-line text-foreground hover:bg-layer';
 const vazio = (titulo, texto, comando) => h('div', { class: 'p-6 bg-layer border border-layer-line rounded-xl text-center' }, h('p', { class: 'text-2xl' }, '◎'), h('h2', { class: 'mt-2 font-medium text-foreground' }, titulo), h('p', { class: 'mt-1 text-sm text-muted-foreground-1' }, texto), comando ? h('details', { class: 'mt-3 text-xs text-muted-foreground-1' }, h('summary', { class: 'cursor-pointer' }, 'Para o técnico'), h('code', { class: 'block mt-1' }, comando)) : null);
 
+const ICO = (d) => `<svg class="shrink-0 size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const SECOES = [
+  { id: 'visao', nome: 'Visão geral', icone: ICO('<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>') },
+  { id: 'posts', nome: 'Posts', icone: ICO('<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/>') },
+  { id: 'galeria', nome: 'Galeria', icone: ICO('<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>') },
+  { id: 'concorrentes', nome: 'Concorrentes', icone: ICO('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>') },
+  { id: 'tendencias', nome: 'Tendências', icone: ICO('<path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/>') },
+  { id: 'cronograma', nome: 'Cronograma', icone: ICO('<rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>') },
+  { id: 'relatorios', nome: 'Relatórios', icone: ICO('<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>') },
+];
 let painel = null, contaId = ls.get('radar.conta', null), baseDados = '..';
 const ESTADO = { postAberto: null, graficos: [] };
 const secao = () => (location.hash || '#visao').slice(1).split('/')[0];
@@ -163,7 +172,7 @@ function corDaConta(cor) {
   r.setProperty('--primary-400', misturar(cor, 'white', 0.35)); r.setProperty('--primary-300', misturar(cor, 'white', 0.55)); r.setProperty('--primary-100', misturar(cor, 'white', 0.86));
 }
 
-function fecharMenuNoCelular() { if (!matchMedia('(min-width: 1024px)').matches) window.HSOverlay?.close?.($('#sidebar')); }
+function fecharMenuNoCelular() { if (!matchMedia('(min-width: 1024px)').matches) window.HSOverlay?.close?.($('#hs-sidebar-offcanvas')); }
 
 async function carregar() {
   for (const base of ['..', '.']) { try { const r = await fetch(`${base}/dados/painel.json`); if (r.ok) { painel = await r.json(); baseDados = base; break; } } catch {} }
@@ -174,10 +183,16 @@ async function carregar() {
     h('div', { class: 'mt-2' }, `Atualizado em ${new Date(painel.geradoEm).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}`),
     painel.emailRelatorios ? h('div', { class: 'mt-1', title: `Relatórios enviados para ${painel.emailRelatorios}` }, 'Relatórios por e-mail ✓') : null);
   const nav = $('#nav-contas');
-  for (const c of painel.contas) nav.append(h('a', { href: '#visao', 'data-conta': c.id, class: 'flex items-center gap-x-3 py-2 px-3 text-sm text-sidebar-nav-foreground rounded-lg hover:bg-sidebar-nav-hover', onclick: (e) => { e.preventDefault(); contaId = c.id; ls.set('radar.conta', c.id); ESTADO.postAberto = null; render(); fecharMenuNoCelular(); } },
-    c.logo?.icone ? h('img', { src: c.logo.icone, alt: '', class: 'shrink-0 size-8 rounded-lg object-cover' }) : h('span', { class: 'shrink-0 size-8 rounded-lg grid place-items-center text-white text-xs font-semibold', style: `background:${c.cor}` }, c.nome.split(' ').map((p) => p[0]).slice(0, 2).join('')),
-    h('span', { class: 'min-w-0' }, h('span', { class: 'block truncate font-medium' }, c.nome), h('span', { class: 'block text-xs text-muted-foreground-1' }, '@' + c.handle))));
-  for (const a of $('#nav-secoes').children) a.addEventListener('click', fecharMenuNoCelular);
+  const SETA = (cls, d) => h('span', { class: `${cls} ms-auto size-4`, html: `<svg class="size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>` });
+  for (const c of painel.contas) {
+    const avatar = c.logo?.icone ? h('img', { src: c.logo.icone, alt: '', class: 'shrink-0 size-6 rounded-md object-cover' }) : h('span', { class: 'shrink-0 size-6 rounded-md grid place-items-center text-white text-xs font-semibold', style: `background:${c.cor}` }, c.nome.split(' ').map((p) => p[0]).slice(0, 2).join(''));
+    const toggle = h('button', { type: 'button', class: 'hs-accordion-toggle w-full text-start flex items-center gap-x-3.5 py-2 px-2.5 text-sm text-sidebar-nav-foreground rounded-lg hover:bg-sidebar-nav-hover focus:outline-hidden focus:bg-sidebar-nav-focus', 'aria-expanded': 'true', 'aria-controls': `conta-${c.id}-collapse` },
+      avatar, h('span', { class: 'min-w-0' }, h('span', { class: 'block truncate font-medium' }, c.nome), h('span', { class: 'block truncate text-xs text-muted-foreground-1' }, '@' + c.handle)),
+      SETA('hs-accordion-active:block hidden', 'm18 15-6-6-6 6'), SETA('hs-accordion-active:hidden block', 'm6 9 6 6 6-6'));
+    const itens = h('ul', { class: 'pt-1 ps-7 space-y-1' }, SECOES.map((sec) => h('li', {}, h('a', { href: '#' + sec.id, 'data-conta': c.id, 'data-secao': sec.id, class: 'flex items-center gap-x-3.5 py-2 px-2.5 text-sm text-sidebar-nav-foreground rounded-lg hover:bg-sidebar-nav-hover focus:outline-hidden focus:bg-sidebar-nav-focus', html: `${sec.icone}<span>${sec.nome}</span>`, onclick: (e) => { e.preventDefault(); contaId = c.id; ls.set('radar.conta', c.id); ESTADO.postAberto = null; if (location.hash !== '#' + sec.id) location.hash = sec.id; else render(); fecharMenuNoCelular(); } }))));
+    nav.append(h('li', { class: 'hs-accordion active', id: `conta-${c.id}` }, toggle, h('div', { id: `conta-${c.id}-collapse`, class: 'hs-accordion-content w-full overflow-hidden transition-[height] duration-300', role: 'region', 'aria-labelledby': `conta-${c.id}` }, itens)));
+  }
+  window.HSStaticMethods?.autoInit?.(['accordion']);
   render();
 }
 
@@ -187,8 +202,8 @@ function render() {
   corDaConta(c.cor);
   if (c.logo?.icone) $('link[rel="icon"]').href = c.logo.icone;
   for (const g of ESTADO.graficos) { try { g.destroy(); } catch {} } ESTADO.graficos = [];
-  for (const a of $('#nav-contas').children) { a.classList.toggle('bg-sidebar-nav-active', a.dataset.conta === c.id); a.href = '#' + secao(); }
-  for (const a of $('#nav-secoes').children) { const ativo = a.dataset.secao === secao(); a.classList.toggle('bg-sidebar-nav-active', ativo); a.classList.toggle('font-medium', ativo); if (ativo) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
+  for (const a of document.querySelectorAll('#nav-contas a[data-secao]')) { const ativo = a.dataset.conta === c.id && a.dataset.secao === secao(); a.classList.toggle('bg-sidebar-nav-active', ativo); a.classList.toggle('font-medium', ativo); if (ativo) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
+  for (const li of $('#nav-contas').children) li.querySelector('.hs-accordion-toggle')?.classList.toggle('bg-sidebar-nav-active', li.id === `conta-${c.id}`);
   const main = $('#main'); main.replaceChildren();
   const vis = { visao, posts, galeria, concorrentes, tendencias, cronograma, relatorios }[secao()] ?? visao;
   const r = c.kpis.resumo;

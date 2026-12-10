@@ -11,6 +11,7 @@ MARCA={'modesto':{'cor':hexrgb('#a02226'),'handle':'@modestodistribuidora','icon
        'perimetral':{'cor':hexrgb('#ff914d'),'handle':'@perimetralseguranca','icone':'painel/assets/img/perimetral-icone.png','cta':'Peça um orçamento'}}
 ROT={'cftv':'CFTV','alarme':'Alarmes','acesso':'Controle de acesso','automatizador':'Automatizadores','perimetro':'Proteção perimetral','cerca':'Cerca elétrica','institucional':'Modesto','rede':'Rede e informática'}
 W,H=864,1080
+FUNDO_BRANCO=True  # padrão: a foto original do produto, com o fundo branco, sobre um cartão branco na peça
 cache={}
 def baixar(u):
     if u not in cache:
@@ -57,6 +58,24 @@ def compor(conta,x,destino,limpa=False):
         sh=Image.new('RGBA',(src.size[0]+80,src.size[1]+80),(0,0,0,0)); ImageDraw.Draw(sh).rounded_rectangle([40,56,src.size[0]+40,src.size[1]+56],28,fill=(0,0,0,120)); sh=sh.filter(ImageFilter.GaussianBlur(22))
         px=(W-src.size[0])//2; py=int(H*(0.43 if retrato else 0.48))-src.size[1]//2
         img.alpha_composite(sh,(px-40,py-40)); img.alpha_composite(card,(px,py))
+    elif FUNDO_BRANCO:
+        # cartão branco com a foto original (aparada nas margens), sem recortar o fundo
+        foto=src.convert('RGBA'); fundo_b=Image.new('RGBA',foto.size,(255,255,255,255)); fundo_b.alpha_composite(foto); foto=fundo_b.convert('RGB')
+        # apara margens brancas usando o bbox do recorte
+        px=src.convert('RGBA').load(); w0,h0=src.size
+        mk=Image.new('L',src.size,0); mp=mk.load()
+        for yy in range(h0):
+            for xx in range(w0):
+                p=px[xx,yy]
+                if p[3]>10 and not (p[0]>228 and p[1]>228 and p[2]>228): mp[xx,yy]=255
+        b=mk.getbbox() or (0,0,w0,h0); pad=int(0.06*max(w0,h0))
+        foto=foto.crop((max(0,b[0]-pad),max(0,b[1]-pad),min(w0,b[2]+pad),min(h0,b[3]+pad)))
+        cw,ch=int(W*0.80),int(H*0.46); foto.thumbnail((cw-48,ch-48))
+        card=Image.new('RGBA',(cw,ch),(255,255,255,255)); card.paste(foto,((cw-foto.size[0])//2,(ch-foto.size[1])//2))
+        msk=Image.new('L',(cw,ch),0); ImageDraw.Draw(msk).rounded_rectangle([0,0,cw-1,ch-1],32,fill=255); card.putalpha(msk)
+        sh=Image.new('RGBA',(cw+80,ch+80),(0,0,0,0)); ImageDraw.Draw(sh).rounded_rectangle([40,56,cw+40,ch+56],32,fill=(0,0,0,110)); sh=sh.filter(ImageFilter.GaussianBlur(24))
+        px_=(W-cw)//2; py_=int(H*0.46)-ch//2
+        img.alpha_composite(sh,(px_-40,py_-40)); img.alpha_composite(card,(px_,py_))
     else:
         prod=recortar(src); prod.thumbnail((int(W*0.82),int(H*0.50)))
         sh=Image.new('RGBA',(prod.size[0]+160,120),(0,0,0,0)); ImageDraw.Draw(sh).ellipse([40,30,prod.size[0]+120,100],fill=(0,0,0,150)); sh=sh.filter(ImageFilter.GaussianBlur(28))
