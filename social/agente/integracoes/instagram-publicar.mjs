@@ -1,0 +1,75 @@
+// Publicação no Instagram depois da aprovação (Graph API, "content publishing").
+// Regra: só publica post com status "agendado", arte escolhida com URL pública de imagem JPEG/PNG (ou vídeo MP4
+// para Reels), horário já alcançado dentro da janela configurada e ainda não publicado. Nada sai sem aprovação.
+// Limite da Meta: 50 publicações por conta a cada 24 h (consultado antes de cada lote).
+import { graph } from '../fontes/instagram-graph.mjs';
+
+export const publicacaoDisponivel = (conta, env = process.env) => Boolean(env.META_TOKEN && env[`IG_USER_ID_${conta.id.toUpperCase()}`]);
+
+const URL_IMAGEM = /^https:\/\/.+\.(jpe?g|png)(\?.*)?$/i;
+const URL_VIDEO = /^https:\/\/.+\.(mp4|mov)(\?.*)?$/i;
+export const arteDoPost = (p) => p.artes?.find((a) => a.opcao === p.arteEscolhida);
+export function motivoInelegivel(p, { agora = new Date(), janelaMin = 90 } = {}) {
+  if (p.status === 'publicado' || p.publicacao?.publicadoEm) return 'já publicado';
+  if (p.status !== 'agendado') return `status "${p.status}" (precisa estar agendado)`;
+  const arte = arteDoPost(p);
+  if (!arte) return 'sem arte escolhida';
+  if (!arte.url) return 'arte sem URL pública (a Meta baixa o arquivo de uma URL)';
+  if (p.formato === 'reels' ? !URL_VIDEO.test(arte.url) : !URL_IMAGEM.test(arte.url)) return `URL da arte precisa ser ${p.formato === 'reels' ? 'MP4/MOV' : 'JPEG/PNG'} (SVG não é aceito)`;
+  const quando = new Date(p.publicacao.agendarPara);
+  if (Number.isNaN(quando.getTime())) return 'horário de publicação inválido';
+  const atraso = (agora - quando) / 60000;
+  if (atraso < 0) return 'ainda não chegou a hora';
+  if (atraso > janelaMin) return `passou da janela de ${janelaMin} min`;
+  return null;
+}
+export const elegiveis = (plano, opcoes = {}) => plano.posts.filter((p) => !motivoInelegivel(p, opcoes));
+
+const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function aguardarContainer(id, token, { tentativas = 10, intervaloMs = 30000 } = {}) {
+  for (let t = 0; t < tentativas; t++) {
+    const { status_code } = await graph(id, { fields: 'status_code' }, { token });
+    if (status_code === 'FINISHED') return;
+    if (status_code === 'ERROR' || status_code === 'EXPIRED') throw new Error(`container ${status_code}`);
+    await esperar(intervaloMs);
+  }
+  throw new Error('container não ficou pronto a tempo');
+}
+
+export async function limiteDisponivel(conta, { env = process.env } = {}) {
+  const igId = env[`IG_USER_ID_${conta.id.toUpperCase()}`];
+  const r = await graph(`${igId}/content_publishing_limit`, { fields: 'quota_usage,config' }, { token: env.META_TOKEN });
+  const uso = r.data?.[0];
+  return uso ? (uso.config?.quota_total ?? 50) - (uso.quota_usage ?? 0) : 50;
+}
+
+export async function publicarPost(conta, post, { env = process.env } = {}) {
+  const token = env.META_TOKEN, igId = env[`IG_USER_ID_${conta.id.toUpperCase()}`];
+  const arte = arteDoPost(post);
+  const legenda = `${post.legenda}\n\n${post.hashtags.join(' ')}`;
+  let criacao;
+  if (post.formato === 'reels') {
+    ({ id: criacao } = await graph(`${igId}/media`, { media_type: 'REELS', video_url: arte.url, caption: legenda, share_to_feed: 'true' }, { token, metodo: 'POST' }));
+    await aguardarContainer(criacao, token);
+  } else if (post.formato === 'carrossel') {
+    // Carrossel: cada imagem vira um container filho; a arte escolhida abre e as demais opções (se tiverem URL) completam.
+    const imagens = [arte, ...post.artes.filter((a) => a !== arte && a.url && URL_IMAGEM.test(a.url))].slice(0, 10);
+    if (imagens.length < 2) throw new Error('carrossel precisa de pelo menos 2 imagens com URL pública');
+    const filhos = [];
+    for (const img of imagens) { const { id } = await graph(`${igId}/media`, { image_url: img.url, is_carousel_item: 'true' }, { token, metodo: 'POST' }); filhos.push(id); }
+    ({ id: criacao } = await graph(`${igId}/media`, { media_type: 'CAROUSEL', children: filhos.join(','), caption: legenda }, { token, metodo: 'POST' }));
+    await aguardarContainer(criacao, token, { tentativas: 6, intervaloMs: 10000 });
+  } else if (post.formato === 'stories') {
+    ({ id: criacao } = await graph(`${igId}/media`, { media_type: 'STORIES', image_url: arte.url }, { token, metodo: 'POST' }));
+    await aguardarContainer(criacao, token, { tentativas: 6, intervaloMs: 10000 });
+  } else {
+    ({ id: criacao } = await graph(`${igId}/media`, { image_url: arte.url, caption: legenda }, { token, metodo: 'POST' }));
+    await aguardarContainer(criacao, token, { tentativas: 6, intervaloMs: 10000 });
+  }
+  const { id: midia } = await graph(`${igId}/media_publish`, { creation_id: criacao }, { token, metodo: 'POST' });
+  const { permalink } = await graph(midia, { fields: 'permalink' }, { token });
+  post.status = 'publicado';
+  post.publicacao = { ...post.publicacao, publicadoEm: new Date().toISOString(), idMidia: midia, permalink };
+  return post;
+}

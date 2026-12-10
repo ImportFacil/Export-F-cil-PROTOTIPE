@@ -1,0 +1,358 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar Social//Grupo Modesto//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Radar Social
+X-WR-TIMEZONE:America/Sao_Paulo
+BEGIN:VTIMEZONE
+TZID:America/Sao_Paulo
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:-0300
+TZOFFSETTO:-0300
+TZNAME:-03
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:perimetral-2027-01-01@radar-social
+DTSTAMP:20261210T120000Z
+DTSTART;TZID=America/Sao_Paulo:20270101T180000
+DTEND;TZID=America/Sao_Paulo:20270101T183000
+SUMMARY:[Perimetral] Reels: Ano Novo
+DESCRIPTION:Conta: @perimetralseguranca\nStatus: proposto\nPilar: Data co
+ memorativa\n\nOlha isso 👀: Ano Novo. Fale com a Perimetral e proteja 
+ o que é seu.\n\n#segurancaperimetral #concertina #cercaeletrica #segura
+ ncapatrimonial #condominioseguro #perimetralseguranca\n\nArtes: 3 opçõ
+ es aguardando escolha\nPainel: https://importfacil.github.io/Export-F-ci
+ l-PROTOTIPE/social/painel/#cronograma
+CATEGORIES:Perimetral Segurança,Instagram,proposto
+STATUS:TENTATIVE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Publicar: Ano Novo
+TRIGGER:-PT1440M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Publicar: Ano Novo
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:perimetral-2027-01-06@radar-social
+DTSTAMP:20261210T120000Z
+DTSTART;TZID=America/Sao_Paulo:20270106T080000
+DTEND;TZID=America/Sao_Paulo:20270106T083000
+SUMMARY:[Perimetral] Reels: Dica de segurança para síndico e gestor
+DESCRIPTION:Conta: @perimetralseguranca\nStatus: proposto\nPilar: Dica de
+  segurança para síndico e gestor\n\nOlha isso 👀: Dica de segurança
+  para síndico e gestor. Fale com a Perimetral e proteja o que é seu.\n
+ \n#segurancaperimetral #concertina #cercaeletrica #segurancapatrimonial 
+ #condominioseguro #perimetralseguranca\n\nArtes: 3 opções aguardando e
+ scolha\nPainel: https://importfacil.github.io/Export-F-cil-PROTOTIPE/soc
+ ial/painel/#cronograma
+CATEGORIES:Perimetral Segurança,Instagram,proposto
+STATUS:TENTATIVE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Publicar: Dica de segurança para síndico e gestor
+TRIGGER:-PT1440M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Publicar: Dica de segurança para síndico e gestor
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:perimetral-2027-01-07@radar-social
+DTSTAMP:20261210T120000Z
+DTSTART;TZID=America/Sao_Paulo:20270107T180000
+DTEND;TZID=America/Sao_Paulo:20270107T183000
+SUMMARY:[Perimetral] Carrossel: Checklist de segurança para condomínio 
+ nas férias
+DESCRIPTION:Conta: @perimetralseguranca\nStatus: proposto\nPilar: Tendên
+ cia\n\nSalva esse post 📌: Checklist de segurança para condomínio na
+ s férias. Fale com a Perimetral e proteja o que é seu.\n\n#segurancape
+ rimetral #concertina #cercaeletrica #segurancapatrimonial #condominioseg
+ uro #perimetralseguranca\n\nArtes: 3 opções aguardando escolha\nPainel
+ : https://importfacil.github.io/Export-F-cil-PROTOTIPE/social/painel/#cr
+ onograma
+CATEGORIES:Perimetral Segurança,Instagram,proposto
+STATUS:TENTATIVE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Publicar: Checklist de segurança para condomínio nas féria
+ s
+TRIGGER:-PT1440M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Publicar: Checklist de segurança para condomínio nas féria
+ s
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:perimetral-2027-01-08@radar-social
+DTSTAMP:20261210T120000Z
+DTSTART;TZID=America/Sao_Paulo:20270108T080000
+DTEND;TZID=America/Sao_Paulo:20270108T083000
+SUMMARY:[Perimetral] Carrossel: Caso de cliente
+DESCRIPTION:Conta: @perimetralseguranca\nStatus: proposto\nPilar: Caso de
+  cliente\n\nSalva esse post 📌: Caso de cliente. Fale com a Perimetral
+  e proteja o que é seu.\n\n#segurancaperimetral #concertina #cercaeletr
+ ica #segurancapatrimonial #condominioseguro #perimetralseguranca\n\nArte
+ s: 3 opções aguardando escolha\nPainel: https://importfacil.github.io/
+ Export-F-cil-PROTOTIPE/social/painel/#cronograma
+CATEGORIES:Perimetral Segurança,Instagram,proposto
+STATUS:TENTATIVE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Publicar: Caso de cliente
+TRIGGER:-PT1440M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Publicar: Caso de cliente
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:perimetral-2027-01-13@radar-social
+DTSTAMP:20261210T120000Z
+DTSTART;TZID=America/Sao_Paulo:20270113T180000
+DTEND;TZID=America/Sao_Paulo:20270113T183000
+SUMMARY:[Perimetral] Carrossel: Equipe\, normas e certificações
+DESCRIPTION:Conta: @perimetralseguranca\nStatus: proposto\nPilar: Equipe\
+ , normas e certificações\n\nSalva esse post 📌: Equipe\, normas e ce
+ rtificações. Fale com a Perimetral e proteja o que é seu.\n\n#seguran
+ caperimetral #concertina #cercaeletrica #segurancapatrimonial #condomini
+ oseguro #perimetralseguranca\n\nArtes: 3 opções aguardando escolha\nPa
+ inel: https://importfacil.github.io/Export-F-cil-PROTOTIPE/social/painel
+ /#cronograma
+CATEGORIES:Perimetral Segurança,Instagram,proposto
+STATUS:TENTATIVE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Publicar: Equipe\, normas e certificações
+TRIGGER:-PT1440M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Publicar: Equipe\, normas e certificações
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:perimetral-2027-01-14@radar-social
+DTSTAMP:20261210T120000Z
+DTSTART;TZID=America/Sao_Paulo:20270114T080000
+DTEND;TZID=America/Sao_Paulo:20270114T083000
+SUMMARY:[Perimetral] Carrossel: Norma e segurança: o que o síndico prec
+ isa saber
+DESCRIPTION:Conta: @perimetralseguranca\nStatus: proposto\nPilar: Tendên
+ cia\n\nSalva esse post 📌: Norma e segurança: o que o síndico precis
+ a saber. Fale com a Perimetral e proteja o que é seu.\n\n#segurancaperi
+ metral #concertina #cercaeletrica #segurancapatrimonial #condominiosegur
+ o #perimetralseguranca\n\nArtes: 3 opções aguardando escolha\nPainel: 
+ https://importfacil.github.io/Export-F-cil-PROTOTIPE/social/painel/#cron
+ ograma
+CATEGORIES:Perimetral Segurança,Instagram,proposto
+STATUS:TENTATIVE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Publicar: Norma e segurança: o que o síndico precisa saber
+TRIGGER:-PT1440M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Publicar: Norma e segurança: o que o síndico precisa saber
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:perimetral-2027-01-15@radar-social
+DTSTAMP:20261210T120000Z
+DTSTART;TZID=America/Sao_Paulo:20270115T180000
+DTEND;TZID=America/Sao_Paulo:20270115T183000
+SUMMARY:[Perimetral] Reels: Volta das férias: casa e comércio vazios
+DESCRIPTION:Conta: @perimetralseguranca\nStatus: proposto\nPilar: Data co
+ memorativa\n\nOlha isso 👀: Volta das férias: casa e comércio vazios
+ . Fale com a Perimetral e proteja o que é seu.\n\n#segurancaperimetral 
+ #concertina #cercaeletrica #segurancapatrimonial #condominioseguro #peri
+ metralseguranca\n\nArtes: 3 opções aguardando escolha\nPainel: https:/
+ /importfacil.github.io/Export-F-cil-PROTOTIPE/social/painel/#cronograma
+CATEGORIES:Perimetral Segurança,Instagram,proposto
+STATUS:TENTATIVE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Publicar: Volta das férias: casa e comércio vazios
+TRIGGER:-PT1440M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Publicar: Volta das férias: casa e comércio vazios
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:perimetral-2027-01-20@radar-social
+DTSTAMP:20261210T120000Z
+DTSTART;TZID=America/Sao_Paulo:20270120T080000
+DTEND;TZID=America/Sao_Paulo:20270120T083000
+SUMMARY:[Perimetral] Reels: Tecnologia explicada
+DESCRIPTION:Conta: @perimetralseguranca\nStatus: proposto\nPilar: Tecnolo
+ gia explicada\n\nOlha isso 👀: Tecnologia explicada. Fale com a Perime
+ tral e proteja o que é seu.\n\n#segurancaperimetral #concertina #cercae
+ letrica #segurancapatrimonial #condominioseguro #perimetralseguranca\n\n
+ Artes: 3 opções aguardando escolha\nPainel: https://importfacil.github
+ .io/Export-F-cil-PROTOTIPE/social/painel/#cronograma
+CATEGORIES:Perimetral Segurança,Instagram,proposto
+STATUS:TENTATIVE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Publicar: Tecnologia explicada
+TRIGGER:-PT1440M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Publicar: Tecnologia explicada
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:perimetral-2027-01-21@radar-social
+DTSTAMP:20261210T120000Z
+DTSTART;TZID=America/Sao_Paulo:20270121T180000
+DTEND;TZID=America/Sao_Paulo:20270121T183000
+SUMMARY:[Perimetral] Carrossel: Checklist de segurança para condomínio 
+ nas férias
+DESCRIPTION:Conta: @perimetralseguranca\nStatus: proposto\nPilar: Tendên
+ cia\n\nSalva esse post 📌: Checklist de segurança para condomínio na
+ s férias. Fale com a Perimetral e proteja o que é seu.\n\n#segurancape
+ rimetral #concertina #cercaeletrica #segurancapatrimonial #condominioseg
+ uro #perimetralseguranca\n\nArtes: 3 opções aguardando escolha\nPainel
+ : https://importfacil.github.io/Export-F-cil-PROTOTIPE/social/painel/#cr
+ onograma
+CATEGORIES:Perimetral Segurança,Instagram,proposto
+STATUS:TENTATIVE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Publicar: Checklist de segurança para condomínio nas féria
+ s
+TRIGGER:-PT1440M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Publicar: Checklist de segurança para condomínio nas féria
+ s
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:perimetral-2027-01-22@radar-social
+DTSTAMP:20261210T120000Z
+DTSTART;TZID=America/Sao_Paulo:20270122T080000
+DTEND;TZID=America/Sao_Paulo:20270122T083000
+SUMMARY:[Perimetral] Carrossel: Equipe\, normas e certificações
+DESCRIPTION:Conta: @perimetralseguranca\nStatus: proposto\nPilar: Equipe\
+ , normas e certificações\n\nSalva esse post 📌: Equipe\, normas e ce
+ rtificações. Fale com a Perimetral e proteja o que é seu.\n\n#seguran
+ caperimetral #concertina #cercaeletrica #segurancapatrimonial #condomini
+ oseguro #perimetralseguranca\n\nArtes: 3 opções aguardando escolha\nPa
+ inel: https://importfacil.github.io/Export-F-cil-PROTOTIPE/social/painel
+ /#cronograma
+CATEGORIES:Perimetral Segurança,Instagram,proposto
+STATUS:TENTATIVE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Publicar: Equipe\, normas e certificações
+TRIGGER:-PT1440M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Publicar: Equipe\, normas e certificações
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:perimetral-2027-01-27@radar-social
+DTSTAMP:20261210T120000Z
+DTSTART;TZID=America/Sao_Paulo:20270127T180000
+DTEND;TZID=America/Sao_Paulo:20270127T183000
+SUMMARY:[Perimetral] Carrossel: Antes e depois (instalação)
+DESCRIPTION:Conta: @perimetralseguranca\nStatus: proposto\nPilar: Antes e
+  depois (instalação)\n\nSalva esse post 📌: Antes e depois (instala
+ ção). Fale com a Perimetral e proteja o que é seu.\n\n#segurancaperim
+ etral #concertina #cercaeletrica #segurancapatrimonial #condominioseguro
+  #perimetralseguranca\n\nArtes: 3 opções aguardando escolha\nPainel: h
+ ttps://importfacil.github.io/Export-F-cil-PROTOTIPE/social/painel/#crono
+ grama
+CATEGORIES:Perimetral Segurança,Instagram,proposto
+STATUS:TENTATIVE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Publicar: Antes e depois (instalação)
+TRIGGER:-PT1440M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Publicar: Antes e depois (instalação)
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:perimetral-2027-01-28@radar-social
+DTSTAMP:20261210T120000Z
+DTSTART;TZID=America/Sao_Paulo:20270128T080000
+DTEND;TZID=America/Sao_Paulo:20270128T083000
+SUMMARY:[Perimetral] Carrossel: Norma e segurança: o que o síndico prec
+ isa saber
+DESCRIPTION:Conta: @perimetralseguranca\nStatus: proposto\nPilar: Tendên
+ cia\n\nSalva esse post 📌: Norma e segurança: o que o síndico precis
+ a saber. Fale com a Perimetral e proteja o que é seu.\n\n#segurancaperi
+ metral #concertina #cercaeletrica #segurancapatrimonial #condominiosegur
+ o #perimetralseguranca\n\nArtes: 3 opções aguardando escolha\nPainel: 
+ https://importfacil.github.io/Export-F-cil-PROTOTIPE/social/painel/#cron
+ ograma
+CATEGORIES:Perimetral Segurança,Instagram,proposto
+STATUS:TENTATIVE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Publicar: Norma e segurança: o que o síndico precisa saber
+TRIGGER:-PT1440M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Publicar: Norma e segurança: o que o síndico precisa saber
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:perimetral-2027-01-29@radar-social
+DTSTAMP:20261210T120000Z
+DTSTART;TZID=America/Sao_Paulo:20270129T180000
+DTEND;TZID=America/Sao_Paulo:20270129T183000
+SUMMARY:[Perimetral] Reels: Tecnologia explicada
+DESCRIPTION:Conta: @perimetralseguranca\nStatus: proposto\nPilar: Tecnolo
+ gia explicada\n\nOlha isso 👀: Tecnologia explicada. Fale com a Perime
+ tral e proteja o que é seu.\n\n#segurancaperimetral #concertina #cercae
+ letrica #segurancapatrimonial #condominioseguro #perimetralseguranca\n\n
+ Artes: 3 opções aguardando escolha\nPainel: https://importfacil.github
+ .io/Export-F-cil-PROTOTIPE/social/painel/#cronograma
+CATEGORIES:Perimetral Segurança,Instagram,proposto
+STATUS:TENTATIVE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Publicar: Tecnologia explicada
+TRIGGER:-PT1440M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Publicar: Tecnologia explicada
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

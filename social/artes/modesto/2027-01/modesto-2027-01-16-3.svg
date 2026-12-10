@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" role="img" aria-label="Treinamento e certificação"><defs><linearGradient id="foto" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#64748b"/><stop offset="1" stop-color="#1e293b"/></linearGradient>
+    <linearGradient id="faixa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e0a0c" stop-opacity="0"/><stop offset="1" stop-color="#2e0a0c" stop-opacity="0.95"/></linearGradient></defs>
+    <rect width="1080" height="1350" fill="url(#foto)"/>
+    <text x="540" y="405" font-size="32" fill="#e2e8f0" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif">[ foto real: equipe, filial ou obra ]</text>
+    <rect x="0" y="607.5" width="1080" height="742.5000000000001" fill="url(#faixa)"/>
+    <rect x="60" y="940" width="16" height="210" fill="#f5a623"/>
+    <text x="100" y="1080" font-size="86" font-weight="800" fill="#fff" font-family="Inter, Helvetica, Arial, sans-serif">Treinamento e</text><text x="100" y="1178.9" font-size="86" font-weight="800" fill="#fff" font-family="Inter, Helvetica, Arial, sans-serif">certificação</text>
+    <rect x="60" y="86" rx="22" width="201" height="58" fill="#f5a623"/><text x="84" y="130" font-size="28" font-weight="600" fill="#2e0a0c" font-family="Inter, Helvetica, Arial, sans-serif">Carrossel</text><rect x="0" y="1240" width="1080" height="110" fill="#2e0a0c"/>
+  <text x="60" y="1305" font-size="34" font-weight="700" fill="#fff" font-family="Inter, Helvetica, Arial, sans-serif">@modestodistribuidora</text>
+  <text x="1020" y="1305" font-size="30" fill="#f5a623" text-anchor="end" font-family="Inter, Helvetica, Arial, sans-serif">Garanta o seu kit</text></svg>
