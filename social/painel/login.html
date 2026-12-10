@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Entrar — Radar Social</title>
+<title>Entrar — Insta Painel</title>
 <meta name="robots" content="noindex">
-<link rel="icon" type="image/png" href="assets/img/modesto-icone.png">
+<link rel="icon" type="image/svg+xml" href="assets/img/instagram-logo.svg">
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/main.min.css">
 <script>
@@ -20,8 +20,8 @@
 <!-- ========== CABEÇALHO ========== -->
 <header class="flex flex-wrap md:justify-start md:flex-nowrap z-50 bg-navbar border-b border-navbar-line">
   <div class="max-w-340 flex justify-center basis-full items-center w-full mx-auto py-3 px-4 sm:px-6 lg:px-8">
-    <a class="flex-none rounded-md text-xl inline-flex items-center gap-x-2 font-semibold text-foreground focus:outline-hidden focus:opacity-80" href="login.html" aria-label="Radar Social">
-      <img src="assets/img/modesto-icone.png" alt="" class="size-8 rounded-lg"><img src="assets/img/perimetral-icone.png" alt="" class="size-8 rounded-lg -ms-3 ring-2 ring-navbar">Radar Social
+    <a class="flex-none rounded-md text-xl inline-flex items-center gap-x-2 font-semibold text-foreground focus:outline-hidden focus:opacity-80" href="login.html" aria-label="Insta Painel">
+      <img src="assets/img/instagram-logo.svg" alt="" class="size-8 rounded-lg">Insta Painel
     </a>
   </div>
 </header>
@@ -84,7 +84,7 @@
           <div class="space-y-4">
             <button type="submit" id="entrar" class="py-3 px-4 w-full inline-flex justify-center items-center gap-x-2 sm:text-sm font-medium rounded-lg bg-primary border border-primary-line text-primary-foreground hover:bg-primary-hover disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden focus:bg-primary-focus">Entrar</button>
             <div class="text-center">
-              <p class="text-xs text-muted-foreground-1">Acesso individual por conta ou por pessoa. Para criar ou trocar uma senha, gere o código em <a class="underline underline-offset-4 hover:text-foreground" href="definir-senha.html">definir senha</a> e envie ao responsável pelo Radar Social.</p>
+              <p class="text-xs text-muted-foreground-1">Acesso individual por conta ou por pessoa. Para criar ou trocar uma senha, gere o código em <a class="underline underline-offset-4 hover:text-foreground" href="definir-senha.html">definir senha</a> e envie ao responsável pelo Insta Painel.</p>
             </div>
           </div>
         </form>
@@ -112,7 +112,7 @@
 <footer class="mt-auto h-23 sm:h-16 absolute bottom-0 inset-x-0 bg-footer border-t border-footer-line">
   <div class="w-full max-w-5xl py-6 mx-auto px-4 sm:px-6 lg:px-8">
     <ul class="flex flex-wrap justify-center items-center whitespace-nowrap gap-3">
-      <li class="inline-flex items-center relative text-xs text-muted-foreground-1 pe-3.5 last:pe-0 last:after:hidden after:absolute after:top-1/2 after:inset-e-0 after:inline-block after:size-1 after:bg-surface-3 after:rounded-full after:-translate-y-1/2">© 2026 Grupo Modesto · Radar Social</li>
+      <li class="inline-flex items-center relative text-xs text-muted-foreground-1 pe-3.5 last:pe-0 last:after:hidden after:absolute after:top-1/2 after:inset-e-0 after:inline-block after:size-1 after:bg-surface-3 after:rounded-full after:-translate-y-1/2">© 2026 Grupo Modesto · Insta Painel</li>
       <li class="inline-flex items-center relative text-xs text-muted-foreground-1 pe-3.5 last:pe-0 last:after:hidden after:absolute after:top-1/2 after:inset-e-0 after:inline-block after:size-1 after:bg-surface-3 after:rounded-full after:-translate-y-1/2"><a class="text-xs text-muted-foreground-1 underline-offset-4 hover:underline hover:text-foreground" href="https://modestodistribuidora.com.br/" target="_blank" rel="noopener">modestodistribuidora.com.br</a></li>
       <li class="inline-flex items-center relative text-xs text-muted-foreground-1 pe-3.5 last:pe-0 last:after:hidden after:absolute after:top-1/2 after:inset-e-0 after:inline-block after:size-1 after:bg-surface-3 after:rounded-full after:-translate-y-1/2">
         <button type="button" id="tema-escuro" class="flex items-center gap-x-1.5 text-sm text-muted-foreground-1 hover:text-foreground focus:outline-hidden focus:text-foreground" aria-label="Alternar modo claro e escuro">
@@ -181,7 +181,7 @@ $('#form').onsubmit = async (e) => {
   if (!conta && !usuario) { mostrarErro('E-mail ou senha incorretos.'); $('#senha').value = ''; $('#senha').focus(); return; }
   if (conta) { entrar({ contaId: conta.id, email, nome: conta.nome, lembrar }); return; }
   const contas = (usuario.contas ?? []).filter((id) => acessos.contas.some((c) => c.id === id));
-  if (!contas.length) { mostrarErro('Este acesso não está ligado a nenhuma conta. Peça ao responsável pelo Radar Social.'); return; }
+  if (!contas.length) { mostrarErro('Este acesso não está ligado a nenhuma conta. Peça ao responsável pelo Insta Painel.'); return; }
   if (contas.length === 1) { entrar({ contaId: contas[0], email, nome: usuario.nome, contas, lembrar }); return; }
   escolherPainel({ email, nome: usuario.nome, contas }, lembrar);
 };
