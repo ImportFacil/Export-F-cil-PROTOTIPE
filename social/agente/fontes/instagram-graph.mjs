@@ -60,7 +60,7 @@ export async function coletarConta(conta, { diasHistorico = 90, avisar = console
   // Um só mapa por data para as três janelas: a Meta devolve o dia da borda nas duas chamadas vizinhas, e ele não pode contar em dobro.
   const porData = {};
   let visitasTotal = 0, cliquesTotal = 0, viewsTotal = 0;
-  for (let fim = ate, primeira = true; fim > desde; fim = Math.max(desde, fim - 30 * 86400) - 86400, primeira = false) {
+  for (let fim = ate, primeira = true; fim > desde; fim -= 30 * 86400, primeira = false) {
     const ini = Math.max(desde, fim - 30 * 86400);
     // follower_count (novos seguidores por dia) só existe para os últimos 30 dias; nas janelas mais antigas pedimos só o alcance.
     let serie;
