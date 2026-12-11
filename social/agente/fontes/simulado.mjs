@@ -52,7 +52,7 @@ function ilustrar(posts, referencias) {
     const lista = candidatos.length ? candidatos : referencias;
     const chave = candidatos.length ? cat : 'todos';
     const r = lista[(usados[chave] = (usados[chave] ?? -1) + 1) % lista.length];
-    p.imagem = r.imagem; p.imagemLimpa = r.imagemLimpa ?? null; p.url = r.url; p.referencia = r.titulo ?? r.nome; p.referenciaFonte = r.fonte; p.referenciaTipo = r.tipo;
+    p.imagem = r.imagem; p.imagemLimpa = r.imagemLimpa ?? null; p.referenciaUrl = r.url; p.referencia = r.titulo ?? r.nome; p.referenciaFonte = r.fonte; p.referenciaTipo = r.tipo;
   }
   return posts;
 }

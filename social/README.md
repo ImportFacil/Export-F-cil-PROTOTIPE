@@ -77,10 +77,13 @@ que não exista lá não terá efeito: nesses casos o painel usa estilo inline (
    e atualiza os eventos sozinho (um evento por post, lembretes 1 dia e 1 hora antes).
 
 Fluxo de status de cada post: `proposto → aprovado → arte escolhida → agendado → publicado`. O status só avança (uma aprovação
-antiga nunca rebaixa um post, e um post publicado não muda). Nada é publicado sem passar por `agendado`, ter uma arte escolhida
-com URL pública em JPEG/PNG (MP4 para Reels; a Meta não aceita SVG), estar dentro da janela de 90 minutos do horário marcado e
-ainda não ter sido publicado. Carrossel usa a arte escolhida mais as outras opções que tiverem URL; o limite da Meta
-(50 publicações por dia) é consultado antes de cada lote. Antes de publicar, o agente procura na conta um post com a mesma
+antiga nunca rebaixa um post, e um post publicado não muda; no painel, "agendado" só pode ser escolhido depois da arte). Nada é
+publicado sem passar por `agendado`, ter uma arte escolhida com URL pública em JPEG/PNG (MP4 para Reels; a Meta não aceita SVG),
+estar dentro da janela de 90 minutos do horário marcado e ainda não ter sido publicado. Carrossel usa a arte escolhida mais os
+`slides` dela (lista de URLs JPEG/PNG na própria arte escolhida, em `planejamento-*.json`); as outras opções de arte são
+alternativas rejeitadas e não entram. O painel mostra, no detalhe do post agendado, o motivo pelo qual ele ainda não vai publicar.
+O limite da Meta (50 publicações por dia, `limiteDiarioMeta` no config) é consultado antes de cada lote; depois de publicar, o painel
+é regravado na hora. Antes de publicar, o agente procura na conta um post com a mesma
 legenda perto do horário marcado: se a rodada anterior publicou mas não conseguiu gravar o status, ele só registra, sem publicar
 de novo.
 
@@ -92,12 +95,16 @@ cabeçalho do celular.
 
 O painel abre em `login.html`. Cada conta tem e-mail e senha próprios (`config.json` → `acesso`); depois de entrar, o painel carrega
 só `dados/painel-<conta>.json` e `relatorios/ultimo-*-<conta>.md`, o menu mostra apenas a própria conta e há o botão **Sair**.
-A senha é conferida no navegador por SHA-256 de `e-mail|senha` contra `dados/acessos.json`; "Lembrar de mim" guarda a sessão no
-aparelho. Para trocar uma senha:
+A senha é conferida no navegador contra `dados/acessos.json`: o código é PBKDF2-SHA-256 de `e-mail|senha` com 600 mil iterações e
+sal aleatório (`pbkdf2:<iterações>:<sal>:<hash>`); os códigos antigos em SHA-256 simples continuam aceitos até cada senha ser
+redefinida (recomendado, porque são muito mais fáceis de adivinhar). "Lembrar de mim" guarda a sessão no aparelho (vem desmarcado).
+Para trocar uma senha, rode sem a senha no comando e digite quando pedir (assim ela não fica no histórico do terminal):
 
 ```bash
-node social/agente/cli.mjs senha modesto "nova senha"
+node social/agente/cli.mjs senha modesto
 ```
+
+Mínimo de 12 caracteres, na página e na linha de comando.
 
 E-mails de acesso: `modesto@radarsocial.app` e `perimetral@radarsocial.app` (trocáveis no `config.json`). As senhas iniciais
 foram passadas à equipe em 10/12/2026 e não ficam no repositório.
@@ -133,7 +140,13 @@ atrás de uma autenticação de hospedagem (por exemplo Cloudflare Access ou um 
 | A cada push de `dados/aprovacoes-*.json` | `tudo`: aplica as decisões da equipe e atualiza a agenda |
 
 O workflow grava a saída no próprio repositório, como o `ncm.yml` faz com a tabela NCM. Também roda à mão em Actions
-(escolhendo a tarefa) e a cada push que mude o agente.
+(escolhendo a tarefa) e a cada push que mude o agente. Cada segredo entra só no passo que precisa dele (os testes e a action de
+e-mail não veem o token da Meta nem o do Google) e as actions são fixadas pelo hash do commit.
+
+**Proteção da branch `main`.** Hoje qualquer push direto em `main` roda a rotina com os segredos. O ideal é exigir pull request
+com revisão em `main` e guardar os segredos num *Environment* do GitHub com aprovador. Atenção: a rotina grava em `main` com o
+token padrão do Actions; com a branch protegida, esse push passa a ser recusado, então a proteção precisa vir junto com uma
+exceção para o bot (ruleset com *bypass* para um app/PAT próprio) ou com a rotina gravando numa branch de dados separada.
 
 ## Fontes de dados e seus limites
 

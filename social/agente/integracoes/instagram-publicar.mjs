@@ -9,6 +9,9 @@ export const publicacaoDisponivel = (conta, env = process.env) => Boolean(env.ME
 const URL_IMAGEM = /^https:\/\/.+\.(jpe?g|png)(\?.*)?$/i;
 const URL_VIDEO = /^https:\/\/.+\.(mp4|mov)(\?.*)?$/i;
 export const arteDoPost = (p) => p.artes?.find((a) => a.opcao === p.arteEscolhida);
+// Carrossel: a arte escolhida abre e "slides" (URLs públicas das demais imagens, na própria arte escolhida) completam.
+// As outras opções de arte são alternativas que a equipe rejeitou, por isso nunca entram como slide.
+export const imagensDoCarrossel = (p) => { const arte = arteDoPost(p); return arte ? [arte.url, ...(arte.slides ?? [])].filter((u) => typeof u === 'string' && URL_IMAGEM.test(u)).slice(0, 10) : []; };
 export function motivoInelegivel(p, { agora = new Date(), janelaMin = 90 } = {}) {
   if (p.status === 'publicado' || p.publicacao?.publicadoEm) return 'já publicado';
   if (p.status !== 'agendado') return `status "${p.status}" (precisa estar agendado)`;
@@ -16,6 +19,7 @@ export function motivoInelegivel(p, { agora = new Date(), janelaMin = 90 } = {})
   if (!arte) return 'sem arte escolhida';
   if (!arte.url) return 'arte sem URL pública (a Meta baixa o arquivo de uma URL)';
   if (p.formato === 'reels' ? !URL_VIDEO.test(arte.url) : !URL_IMAGEM.test(arte.url)) return `URL da arte precisa ser ${p.formato === 'reels' ? 'MP4/MOV' : 'JPEG/PNG'} (SVG não é aceito)`;
+  if (p.formato === 'carrossel' && imagensDoCarrossel(p).length < 2) return 'carrossel precisa de pelo menos 2 imagens: preencha "slides" (URLs JPEG/PNG) na arte escolhida';
   const quando = new Date(p.publicacao.agendarPara);
   if (Number.isNaN(quando.getTime())) return 'horário de publicação inválido';
   const atraso = (agora - quando) / 60000;
@@ -72,11 +76,11 @@ export async function publicarPost(conta, post, { env = process.env } = {}) {
     ({ id: criacao } = await graph(`${igId}/media`, { media_type: 'REELS', video_url: arte.url, caption: legenda, share_to_feed: 'true' }, { token, metodo: 'POST' }));
     await aguardarContainer(criacao, token);
   } else if (post.formato === 'carrossel') {
-    // Carrossel: cada imagem vira um container filho; a arte escolhida abre e as demais opções (se tiverem URL) completam.
-    const imagens = [arte, ...post.artes.filter((a) => a !== arte && a.url && URL_IMAGEM.test(a.url))].slice(0, 10);
+    // Carrossel: cada imagem vira um container filho (arte escolhida + "slides" dela).
+    const imagens = imagensDoCarrossel(post);
     if (imagens.length < 2) throw new Error('carrossel precisa de pelo menos 2 imagens com URL pública');
     const filhos = [];
-    for (const img of imagens) { const { id } = await graph(`${igId}/media`, { image_url: img.url, is_carousel_item: 'true' }, { token, metodo: 'POST' }); filhos.push(id); }
+    for (const url of imagens) { const { id } = await graph(`${igId}/media`, { image_url: url, is_carousel_item: 'true' }, { token, metodo: 'POST' }); filhos.push(id); }
     ({ id: criacao } = await graph(`${igId}/media`, { media_type: 'CAROUSEL', children: filhos.join(','), caption: legenda }, { token, metodo: 'POST' }));
     await aguardarContainer(criacao, token, { tentativas: 6, intervaloMs: 10000 });
   } else if (post.formato === 'stories') {

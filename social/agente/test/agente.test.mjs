@@ -8,7 +8,7 @@ import { radarTendencias } from '../analise/tendencias.mjs';
 import { planejarMes, aplicarAprovacoes, mesclarPlanoAnterior } from '../analise/planejamento.mjs';
 import { svgDaArte } from '../analise/artes.mjs';
 import { gerarIcs } from '../integracoes/agenda.mjs';
-import { elegiveis, jaPublicado, legendaCompleta } from '../integracoes/instagram-publicar.mjs';
+import { elegiveis, jaPublicado, legendaCompleta, motivoInelegivel, imagensDoCarrossel } from '../integracoes/instagram-publicar.mjs';
 import { relatorioSemanal, relatorioMensal } from '../relatorios.mjs';
 
 const config = JSON.parse(await readFile(new URL('../config.json', import.meta.url), 'utf8'));
@@ -122,6 +122,19 @@ test('regenerar o plano preserva decisões, URLs de arte e publicações do plan
   assert.ok(!mesclado.posts.some((p) => p.id === proposto.id));
   assert.equal(mesclado.totalPosts, mesclado.posts.length);
   assert.deepEqual(mesclado.posts.map((p) => p.data), [...mesclado.posts.map((p) => p.data)].sort());
+});
+
+test('carrossel usa a arte escolhida e os slides dela, nunca as opções rejeitadas', () => {
+  const k = calcularKpis(dados, conta, { hoje });
+  const p = planejarMes(conta, k, radarTendencias(conta, { hoje }), { mes: 1, ano: 2027 });
+  const post = { ...p.posts[0], formato: 'carrossel', status: 'agendado', arteEscolhida: 1 };
+  post.artes = post.artes.map((a) => ({ ...a, url: `https://exemplo.com/opcao-${a.opcao}.jpg` }));
+  const agora = new Date(post.publicacao.agendarPara); agora.setMinutes(agora.getMinutes() + 5);
+  assert.deepEqual(imagensDoCarrossel(post), ['https://exemplo.com/opcao-1.jpg'], 'as outras opções não entram');
+  assert.match(motivoInelegivel(post, { agora }), /slides/);
+  post.artes[0].slides = ['https://exemplo.com/slide-2.png', 'https://exemplo.com/nao.svg', 'https://exemplo.com/slide-3.jpg'];
+  assert.deepEqual(imagensDoCarrossel(post), ['https://exemplo.com/opcao-1.jpg', 'https://exemplo.com/slide-2.png', 'https://exemplo.com/slide-3.jpg']);
+  assert.equal(motivoInelegivel(post, { agora }), null);
 });
 
 test('antes de publicar, um post com a mesma legenda já na conta é reconhecido como publicado', async () => {

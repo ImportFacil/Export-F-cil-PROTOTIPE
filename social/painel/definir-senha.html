@@ -35,7 +35,7 @@
         <form id="form" class="space-y-8" novalidate>
           <div class="text-center">
             <h2 class="font-medium text-xl text-foreground">Definir a sua senha</h2>
-            <p class="mt-1 text-sm text-muted-foreground-1">Digite o e-mail de acesso e a senha que você quer usar. Esta página gera só um código (SHA-256 de <code class="text-xs">e-mail|senha</code>) no seu navegador: a senha não sai do aparelho e nada é enviado a lugar nenhum.</p>
+            <p class="mt-1 text-sm text-muted-foreground-1">Digite o e-mail de acesso e a senha que você quer usar. Esta página gera só um código (PBKDF2 de <code class="text-xs">e-mail|senha</code>, com sal aleatório) no seu navegador: a senha não sai do aparelho e nada é enviado a lugar nenhum.</p>
           </div>
 
           <div class="space-y-3">
@@ -121,9 +121,16 @@ $('#tema-escuro').onclick = () => { const dark = !modo(); localStorage.setItem('
 rotuloTema();
 
 const mostrarErro = (t) => { const e = $('#erro'); e.textContent = t; e.classList.remove('hidden'); };
-async function hash(texto) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto)); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join(''); }
+const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+// Mesma regra do login.html e do cli.mjs: PBKDF2-SHA-256 de "e-mail em minúsculas|senha", 600 mil iterações, sal aleatório.
+const ITERACOES = 600000;
+async function codigoDeSenha(texto) {
+  const sal = crypto.getRandomValues(new Uint8Array(16));
+  const chave = await crypto.subtle.importKey('raw', new TextEncoder().encode(texto), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: sal, iterations: ITERACOES }, chave, 256);
+  return `pbkdf2:${ITERACOES}:${hex(sal)}:${hex(bits)}`;
+}
 
-// Mesma regra do login.html e do cli.mjs: SHA-256 de "e-mail em minúsculas|senha".
 $('#form').onsubmit = async (e) => {
   e.preventDefault(); $('#erro').classList.add('hidden'); $('#resultado').classList.add('hidden');
   const email = $('#email').value.trim().toLowerCase(), senha = $('#senha').value, confirmar = $('#confirmar').value;
@@ -131,7 +138,7 @@ $('#form').onsubmit = async (e) => {
   if (senha.length < 12) { mostrarErro('Use uma senha com 12 ou mais caracteres.'); return; }
   if (senha !== confirmar) { mostrarErro('As duas senhas não são iguais.'); return; }
   if (!crypto.subtle) { mostrarErro('Esta página precisa de um endereço seguro (https) para gerar o código.'); return; }
-  const codigo = await hash(`${email}|${senha}`);
+  const codigo = await codigoDeSenha(`${email}|${senha}`);
   $('#codigo').textContent = codigo;
   $('#comando').textContent = `node social/agente/cli.mjs senha ${email} --hash=${codigo}`;
   $('#resultado').classList.remove('hidden');

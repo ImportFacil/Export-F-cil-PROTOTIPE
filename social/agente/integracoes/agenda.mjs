@@ -83,7 +83,10 @@ export async function sincronizarGoogleAgenda(itens, { agenda = {}, urlPainel = 
         extendedProperties: { private: { radarId: post.id, conta: conta.id, status: post.status } },
       };
       try {
-        const busca = await (await fetchFn(`${base}?privateExtendedProperty=${encodeURIComponent('radarId=' + post.id)}&maxResults=1`, { headers: cab })).json();
+        // Se a busca falhar (Google indisponível, token recusado), não dá para saber se o evento existe: pula, em vez de criar um duplicado.
+        const rb = await fetchFn(`${base}?privateExtendedProperty=${encodeURIComponent('radarId=' + post.id)}&maxResults=1`, { headers: cab });
+        const busca = await rb.json();
+        if (!rb.ok) throw new Error(`busca do evento: ${busca.error?.message ?? rb.status}`);
         const existente = busca.items?.[0];
         const r = await fetchFn(existente ? `${base}/${existente.id}` : base, { method: existente ? 'PATCH' : 'POST', headers: cab, body: JSON.stringify(corpo) });
         const j = await r.json();

@@ -36,71 +36,100 @@ jobs:
   rodar:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Segredos só entram no passo que precisa deles (os testes e a action de e-mail não veem o token da Meta nem o do Google).
     env:
       TZ: America/Sao_Paulo
-      META_TOKEN: ${{ secrets.META_TOKEN }}
-      IG_USER_ID_MODESTO: ${{ secrets.IG_USER_ID_MODESTO }}
-      IG_USER_ID_PERIMETRAL: ${{ secrets.IG_USER_ID_PERIMETRAL }}
-      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
-      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
-      GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
-      GOOGLE_AGENDA_ID: ${{ secrets.GOOGLE_AGENDA_ID }}
-      SMTP_SERVIDOR: ${{ secrets.SMTP_SERVIDOR }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      # Actions fixadas pelo commit (a tag pode ser movida; o hash não).
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
       - name: Escolher a tarefa pelo horário
         id: tarefa
+        env:
+          EVENTO: ${{ github.event_name }}
+          ENTRADA: ${{ inputs.tarefa }}
+          AGENDA: ${{ github.event.schedule }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then t="${{ inputs.tarefa }}";
-          elif [ "${{ github.event_name }}" = "push" ]; then t="tudo";
-          else case "${{ github.event.schedule }}" in
+          if [ "$EVENTO" = "workflow_dispatch" ]; then t="$ENTRADA";
+          elif [ "$EVENTO" = "push" ]; then t="tudo";
+          else case "$AGENDA" in
             "41 11 * * 1") t="relatorio semanal";;
             "37 12 25 * *") t="planejar";;
             "19 12 1 * *") t="relatorio mensal";;
             "13 * * * *") t="publicar";;
             *) t="coletar";; esac; fi
+          case "$t" in tudo|coletar|planejar|agenda|publicar|"relatorio semanal"|"relatorio mensal") ;; *) echo "tarefa inválida: $t"; exit 1;; esac
           echo "tarefa=$t" >> "$GITHUB_OUTPUT"
       - name: Publicar os posts aprovados (só quando há token; senão termina em segundos)
         if: steps.tarefa.outputs.tarefa == 'publicar'
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          IG_USER_ID_MODESTO: ${{ secrets.IG_USER_ID_MODESTO }}
+          IG_USER_ID_PERIMETRAL: ${{ secrets.IG_USER_ID_PERIMETRAL }}
         run: node social/agente/cli.mjs publicar
       - name: Testes do agente
         if: steps.tarefa.outputs.tarefa != 'publicar'
         run: node --test social/agente/test/*.test.mjs
       - name: Coletar (sempre, para o painel ficar atual)
         if: steps.tarefa.outputs.tarefa != 'publicar'
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          IG_USER_ID_MODESTO: ${{ secrets.IG_USER_ID_MODESTO }}
+          IG_USER_ID_PERIMETRAL: ${{ secrets.IG_USER_ID_PERIMETRAL }}
         run: node social/agente/cli.mjs coletar
       - name: Rodar a tarefa do dia
         if: steps.tarefa.outputs.tarefa != 'coletar' && steps.tarefa.outputs.tarefa != 'publicar'
-        run: node social/agente/cli.mjs ${{ steps.tarefa.outputs.tarefa }}
+        env:
+          TAREFA: ${{ steps.tarefa.outputs.tarefa }}
+          # "tudo" coleta de novo e sincroniza a agenda, por isso leva os dois grupos de segredos.
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          IG_USER_ID_MODESTO: ${{ secrets.IG_USER_ID_MODESTO }}
+          IG_USER_ID_PERIMETRAL: ${{ secrets.IG_USER_ID_PERIMETRAL }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          GOOGLE_AGENDA_ID: ${{ secrets.GOOGLE_AGENDA_ID }}
+        run: node social/agente/cli.mjs $TAREFA
       - name: Atualizar a agenda depois de planejar
         if: steps.tarefa.outputs.tarefa == 'planejar'
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          GOOGLE_AGENDA_ID: ${{ secrets.GOOGLE_AGENDA_ID }}
         run: node social/agente/cli.mjs agenda
+      - name: Ler o e-mail de destino do config.json
+        if: contains(steps.tarefa.outputs.tarefa, 'relatorio')
+        id: destino
+        run: echo "email=$(node -p "JSON.parse(require('fs').readFileSync('social/agente/config.json','utf8')).emailRelatorios ?? ''")" >> "$GITHUB_OUTPUT"
       - name: Enviar o relatório por e-mail
         # Precisa dos segredos SMTP_SERVIDOR, SMTP_USUARIO e SMTP_SENHA. O destino é EMAIL_RELATORIOS ou, sem ele,
-        # o e-mail do config.json (novosnegocios@distribuidoramodesto.com.br). Sem SMTP, o relatório fica no repositório e no painel.
-        if: contains(steps.tarefa.outputs.tarefa, 'relatorio') && env.SMTP_SERVIDOR != ''
+        # o e-mail do config.json. Sem SMTP, o relatório fica no repositório e no painel.
+        if: contains(steps.tarefa.outputs.tarefa, 'relatorio') && secrets.SMTP_SERVIDOR != ''
         continue-on-error: true   # um e-mail que falha não impede de gravar o relatório
-        uses: dawidd6/action-send-mail@v4
+        uses: dawidd6/action-send-mail@611879133a9569642c41be66f4a323286e9b8a3b # v4
         with:
           server_address: ${{ secrets.SMTP_SERVIDOR }}
           server_port: 465
           username: ${{ secrets.SMTP_USUARIO }}
           password: ${{ secrets.SMTP_SENHA }}
           subject: "Radar Social — ${{ steps.tarefa.outputs.tarefa }}"
-          to: ${{ secrets.EMAIL_RELATORIOS || 'novosnegocios@distribuidoramodesto.com.br' }}
+          to: ${{ secrets.EMAIL_RELATORIOS || steps.destino.outputs.email }}
           from: Radar Social <${{ secrets.SMTP_USUARIO }}>
           convert_markdown: true
           html_body: file://social/relatorios/ultimo-${{ contains(steps.tarefa.outputs.tarefa, 'mensal') && 'mensal' || 'semanal' }}.md
       - name: Gravar no repositório, se mudou
+        env:
+          TAREFA: ${{ steps.tarefa.outputs.tarefa }}
+          BRANCH: ${{ github.ref_name }}
         run: |
           git add social/dados social/relatorios social/artes
           if git diff --cached --quiet; then echo "Sem mudanças."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Radar Social: ${{ steps.tarefa.outputs.tarefa }} ($(date -u +%Y-%m-%d))"
+          git commit -m "Radar Social: $TAREFA ($(date -u +%Y-%m-%d))"
           # Se outra execução (ou a equipe, com aprovacoes-*.json) gravou nesse meio-tempo, os arquivos gerados agora prevalecem.
-          git pull --rebase -X theirs origin ${{ github.ref_name }}
-          git push origin HEAD:${{ github.ref_name }}
+          git pull --rebase -X theirs origin "$BRANCH"
+          git push origin "HEAD:$BRANCH"
