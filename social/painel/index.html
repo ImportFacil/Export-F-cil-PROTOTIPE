@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Insta Painel — Instagram</title>
 <meta name="robots" content="noindex">
-<meta name="claude:search" content="Painel de acompanhamento de contas de Instagram (Modesto Distribuidora e Perimetral Segurança, cada uma com login e ambiente próprios) gerado por um agente automático, no visual Preline/Tailwind. Mostra KPIs de alcance, seguidores e engajamento, ranking de posts, comparação com concorrentes, radar de tendências, galeria dos posts com mais e menos engajamento no formato de vitrine, cronograma editorial mensal com aprovação, escolha entre 3 artes por post, exportação para o Google Agenda e relatórios semanal e mensal. Barra lateral com as contas e seções, coluna de insights à direita. Também chamado de dashboard de redes sociais.">
+<meta name="claude:search" content="Painel de acompanhamento de contas de Instagram (Modesto Distribuidora e Perimetral Segurança, cada uma com login e ambiente próprios) gerado por um agente automático, no visual Preline/Tailwind. Mostra KPIs de alcance, seguidores e engajamento, ranking de posts, comparação com concorrentes, radar de tendências, galeria dos posts com mais e menos engajamento no formato de vitrine, cronograma editorial mensal com aprovação, escolha entre 3 artes por post, exportação para o Google Agenda e relatórios semanal e mensal. Visão geral no modelo CMS Admin do Preline Pro (cartão com comparativo de 30 dias, melhores posts e coluna lateral de perfil, metas e insights); nas demais seções, barra lateral com as contas e seções e coluna de insights à direita. Também chamado de dashboard de redes sociais.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="assets/img/instagram-logo.svg">
 <link rel="stylesheet" href="assets/css/main.min.css">
@@ -25,6 +25,7 @@
 @media (max-width:767px){.so-md{display:none!important}}
 @media (min-width:768px){.so-cel{display:none!important}}
 .transition-\[height\]{transition-property:height}
+@media (max-width:1023px){.visao-lateral{border-top:1px solid var(--layer-line)}}
 .col-sec{display:none}@media (min-width:1600px){.col-sec{display:table-cell}}
 .grade-conc{display:grid;align-items:center;gap:0 1rem;grid-template-columns:minmax(0,15rem) minmax(0,1fr) 5rem 5rem 9rem}
 #insights-corpo{scrollbar-width:thin}
@@ -42,7 +43,7 @@
   </div>
   <div class="flex items-center gap-x-1">
     <button type="button" id="tema-cabecalho" class="inline-flex justify-center items-center size-10 text-navbar-nav-foreground rounded-lg hover:bg-navbar-nav-hover" aria-label="Alternar modo claro e escuro" title="Modo claro / escuro">◐</button>
-    <button type="button" class="py-2 px-3 text-xs font-medium text-foreground rounded-lg border border-transparent hover:bg-muted-hover" aria-controls="insights" data-hs-overlay="#insights">Insights</button>
+    <button type="button" id="btn-insights-cel" class="py-2 px-3 text-xs font-medium text-foreground rounded-lg border border-transparent hover:bg-muted-hover" aria-controls="insights" data-hs-overlay="#insights">Insights</button>
   </div>
 </header>
 
@@ -81,7 +82,7 @@
 <!-- Fim da barra lateral -->
 
 <main id="content" class="lg:ps-64 xl:pe-88 pt-14 lg:pt-0">
-  <div class="min-h-dvh pb-16">
+  <div id="main-wrap" class="min-h-dvh pb-16">
     <div id="main" class="max-w-6xl mx-auto px-4 py-6 sm:px-6 lg:px-8 space-y-6"><p class="text-sm text-muted-foreground-1">Carregando dados…</p></div>
   </div>
 
@@ -175,7 +176,7 @@ function corDaConta(cor) {
   const r = document.documentElement.style;
   r.setProperty('--primary-600', cor); r.setProperty('--primary-500', misturar(cor, 'white', 0.12));
   r.setProperty('--primary-700', misturar(cor, 'black', 0.2)); r.setProperty('--primary-800', misturar(cor, 'black', 0.35));
-  r.setProperty('--primary-400', misturar(cor, 'white', 0.35)); r.setProperty('--primary-300', misturar(cor, 'white', 0.55)); r.setProperty('--primary-100', misturar(cor, 'white', 0.86));
+  r.setProperty('--primary-400', misturar(cor, 'white', 0.35)); r.setProperty('--primary-300', misturar(cor, 'white', 0.55)); r.setProperty('--primary-200', misturar(cor, 'white', 0.72)); r.setProperty('--primary-100', misturar(cor, 'white', 0.86)); r.setProperty('--primary-50', misturar(cor, 'white', 0.94));
 }
 
 function fecharMenuNoCelular() { if (!matchMedia('(min-width: 1024px)').matches) window.HSOverlay?.close?.($('#hs-sidebar-offcanvas')); }
@@ -214,8 +215,13 @@ function render() {
   for (const g of ESTADO.graficos) { try { g.destroy(); } catch {} } ESTADO.graficos = [];
   for (const a of document.querySelectorAll('#nav-contas a[data-secao]')) { const ativo = a.dataset.conta === c.id && a.dataset.secao === secao(); a.classList.toggle('bg-sidebar-nav-active', ativo); a.classList.toggle('font-medium', ativo); if (ativo) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
   for (const li of $('#nav-contas').children) li.querySelector('.hs-accordion-toggle')?.classList.toggle('bg-sidebar-nav-active', li.id === `conta-${c.id}`);
-  const main = $('#main'); main.replaceChildren();
+  const main = $('#main');
+  for (const i of [...(window.$hsSelectCollection ?? [])]) if (main.contains(i.element?.el)) { try { i.element.destroy(); } catch {} } // selects do Preline da tela anterior
+  main.replaceChildren();
   const vis = { visao, posts, galeria, concorrentes, tendencias, cronograma, relatorios }[secao()] ?? visao;
+  const ehVisao = vis === visao;
+  layoutVisao(ehVisao);
+  if (ehVisao) { visao(main, c); window.HSStaticMethods?.autoInit?.(); return; }
   const r = c.kpis.resumo;
   const seguidoresTxt = c.perfilPublico?.aConfirmar ? ` · ${fmt(r.seguidores.valor)} seguidores (número a confirmar)` : ` · ${fmt(r.seguidores.valor)} seguidores`;
   main.append(h('div', { class: 'flex items-start justify-between gap-3 pb-5 border-b border-line-2' },
@@ -233,14 +239,20 @@ function insightsColuna(c) {
   const corpo = $('#insights-corpo'); corpo.replaceChildren();
   const itens = [...c.kpis.vitorias.map((t) => ({ nivel: 'good', texto: t })), ...c.kpis.alertas, ...c.concorrentes.alertas.slice(0, 2).map((a) => ({ ...a, nivel: 'info' }))];
   corpo.append(secaoLateral('O que mudou', listaInsights(itens.slice(0, 6))));
+  corpo.append(secaoLateral('Alcance por dia da semana', barrasPorDia(c), `alcance médio por post · ${c.kpis.ranking.length} posts em 90 dias`));
+  corpo.append(secaoLateral('Melhores horários', chipsHorarios(c), 'alcance médio, horários com 3+ posts'));
+  corpo.append(secaoLateral('Próximas datas', listaDatas(c)));
+}
+// Peças da coluna de insights, usadas também na Visão geral.
+function barrasPorDia(c) {
   const max = Math.max(...c.kpis.porDia.map((d) => d.valor)) || 1, melhor = c.kpis.porDia[0]?.chave;
-  corpo.append(secaoLateral('Alcance por dia da semana', h('dl', { class: 'mt-4 space-y-2.5' }, ORDEM_DIAS.map((d) => { const x = c.kpis.porDia.find((y) => y.chave === d); const forte = d === melhor; return h('div', { class: 'grid items-center gap-x-3', style: 'grid-template-columns:2rem minmax(0,1fr) 3.5rem', title: x ? `${x.n} post(s)` : 'sem posts' },
+  return h('dl', { class: 'mt-4 space-y-2.5' }, ORDEM_DIAS.map((d) => { const x = c.kpis.porDia.find((y) => y.chave === d); const forte = d === melhor; return h('div', { class: 'grid items-center gap-x-3', style: 'grid-template-columns:2rem minmax(0,1fr) 3.5rem', title: x ? `${x.n} post(s)` : 'sem posts' },
     h('dt', { class: 'text-xs ' + (forte ? 'font-medium text-foreground' : 'text-muted-foreground-1') }, DIAS[d]),
     h('dd', { class: 'relative h-2 bg-surface rounded-full' }, h('span', { class: `block h-full rounded-full ${forte ? 'bg-primary' : 'bg-primary/40'}`, style: `width:${x ? (x.valor / max) * 100 : 0}%` })),
-    h('dd', { class: 'text-end text-xs tabular-nums ' + (forte ? 'font-medium text-foreground' : 'text-foreground') }, x ? fmtK(x.valor) : '—')); })), `alcance médio por post · ${c.kpis.ranking.length} posts em 90 dias`));
-  corpo.append(secaoLateral('Melhores horários', c.kpis.porHora.length ? h('div', { class: 'mt-3 flex flex-wrap gap-2' }, c.kpis.porHora.slice(0, 4).map((x, i) => h('span', { class: `py-1 px-2.5 text-xs rounded-lg border ${i === 0 ? 'bg-primary text-white border-transparent' : 'bg-surface border-surface-line text-foreground'}`, title: `${x.n} posts` }, `${x.chave}h · ${fmtK(x.valor)}`))) : h('p', { class: 'mt-3 text-sm text-muted-foreground-1' }, 'Ainda sem base suficiente (3 posts por horário).'), 'alcance médio, horários com 3+ posts'));
-  corpo.append(secaoLateral('Próximas datas', h('ul', { class: 'mt-3 space-y-2' }, c.tendencias.datas.slice(0, 4).map((d) => h('li', { class: 'flex items-center justify-between gap-x-3 text-sm' }, h('span', { class: 'min-w-0 truncate text-foreground', title: d.nome }, d.nome), h('span', { class: 'shrink-0 text-xs text-muted-foreground-1 tabular-nums' }, `${dataCurta(d.data)} · ${emDias(d.emDias)}`))))));
+    h('dd', { class: 'text-end text-xs tabular-nums ' + (forte ? 'font-medium text-foreground' : 'text-foreground') }, x ? fmtK(x.valor) : '—')); }));
 }
+const chipsHorarios = (c) => c.kpis.porHora.length ? h('div', { class: 'mt-3 flex flex-wrap gap-2' }, c.kpis.porHora.slice(0, 4).map((x, i) => h('span', { class: `py-1 px-2.5 text-xs rounded-lg border ${i === 0 ? 'bg-primary text-white border-transparent' : 'bg-surface border-surface-line text-foreground'}`, title: `${x.n} posts` }, `${x.chave}h · ${fmtK(x.valor)}`))) : h('p', { class: 'mt-3 text-sm text-muted-foreground-1' }, 'Ainda sem base suficiente (3 posts por horário).');
+const listaDatas = (c) => h('ul', { class: 'mt-3 space-y-2' }, c.tendencias.datas.slice(0, 4).map((d) => h('li', { class: 'flex items-center justify-between gap-x-3 text-sm' }, h('span', { class: 'min-w-0 truncate text-foreground', title: d.nome }, d.nome), h('span', { class: 'shrink-0 text-xs text-muted-foreground-1 tabular-nums' }, `${dataCurta(d.data)} · ${emDias(d.emDias)}`))));
 const secaoLateral = (titulo, corpo, sub) => h('section', { class: 'px-5 py-5 border-b border-sidebar-divider' }, h('h2', { class: 'font-medium text-foreground' }, titulo), sub ? h('p', { class: 'mt-0.5 text-xs text-muted-foreground-1' }, sub) : null, corpo);
 const ICONE = { good: ['✓', 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-400'], atencao: ['!', 'bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-400'], serio: ['!!', 'bg-red-100 text-red-800 dark:bg-red-500/10 dark:text-red-400'], info: ['i', 'bg-sky-100 text-sky-800 dark:bg-sky-500/10 dark:text-sky-500'], dica: ['★', 'bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-400'] };
 function listaInsights(itens) {
@@ -248,49 +260,227 @@ function listaInsights(itens) {
   return h('ul', { class: 'mt-3 space-y-2' }, itens.map((a) => { const [ic, cls] = ICONE[a.nivel] ?? ICONE.info; return h('li', { class: 'p-3 flex gap-x-3 bg-layer border border-layer-line rounded-xl' }, h('span', { class: `shrink-0 size-8 flex justify-center items-center text-xs font-semibold rounded-lg ${cls}`, 'aria-hidden': 'true' }, ic), h('span', { class: 'min-w-0 text-sm text-foreground' }, a.url ? h('a', { href: a.url, target: '_blank', class: 'hover:underline' }, a.texto) : a.texto)); }));
 }
 
-// ---------- Visão geral ----------
+// ---------- Visão geral (modelo CMS Admin) ----------
 const card = (...filhos) => h('div', { class: 'p-5 bg-layer border border-layer-line rounded-xl min-w-0' }, ...filhos);
 const titulo = (t, sub) => h('div', {}, h('h2', { class: 'font-medium text-base text-foreground' }, t), sub ? h('p', { class: 'mt-0.5 text-xs text-muted-foreground-1' }, sub) : null);
 const variacao = (v, sufixo = 'vs 30 dias antes', pp = false) => h('span', { class: `mt-1 block min-h-4 text-xs tabular-nums ${v == null ? 'text-muted-foreground-1' : v > 0 ? 'text-emerald-600 dark:text-emerald-400' : v < 0 ? 'text-red-600 dark:text-red-400' : 'text-muted-foreground-1'}` }, v == null ? '' : `${v > 0 ? '↑' : v < 0 ? '↓' : '='} ${pp ? dec1(Math.abs(v)) + ' p.p.' : pc(Math.abs(v))} ${sufixo}`);
 
+// Visão geral no modelo CMS Admin (Preline Pro): um cartão que ocupa a tela, cabeçalho fixo, corpo com rolagem própria,
+// coluna principal (comparativo de 30 dias, melhores posts, formato e mapa de calor) e coluna lateral de 320px
+// (perfil, seguidores, metas do mês, o que mudou, melhores dias e horários, próximas datas). A coluna de insights
+// fixa das outras seções fica escondida aqui: o conteúdo dela mora na coluna lateral do cartão.
+const SVG = (d, cls = 'shrink-0 size-4') => `<svg class="${cls}" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const ICN = {
+  seta: '<path d="m9 18 6-6-6-6"/>', sobe: '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>', desce: '<path d="m19 12-7 7-7-7"/><path d="M12 5v14"/>',
+  trofeu: '<path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978"/><path d="M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978"/><path d="M18 9h1.5a1 1 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6 9H4.5a1 1 0 0 1 0-5H6"/>',
+  calendario: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
+  relogio: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+  formato: '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+  olho: '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
+  coracao: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+  grafico: '<path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/>',
+  galeria: '<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
+  impressoes: '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/>',
+  clique: '<path d="M9 9l5 12 1.8-5.2L21 14Z"/><path d="M7.2 2.2 8 5.1"/><path d="m5.1 8-2.9-.8"/><path d="M14 4.1 12 6"/><path d="m6 12-1.9 2"/>',
+  salvo: '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',
+  compartilhar: '<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/>',
+  instagram: '<rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>',
+  email: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+};
+// Variação em relação aos 30 dias anteriores, no padrão do template (seta + percentual, verde ou vermelho).
+const tendencia = (v, pp = false, cls = 'text-sm') => v == null ? null : h('span', { class: `flex justify-center items-center gap-x-1 ${cls} ${v > 0 ? 'text-green-600 dark:text-green-500' : v < 0 ? 'text-red-600 dark:text-red-500' : 'text-muted-foreground-1'}`, title: 'em relação aos 30 dias anteriores', html: (v === 0 ? '' : SVG(v > 0 ? ICN.sobe : ICN.desce)) + `<span>${pp ? dec1(Math.abs(v)) + ' p.p.' : pc(Math.abs(v))}</span>` });
+const variacaoDe = (x) => x?.variacaoPct ?? (x?.anterior ? Math.round(((x.valor - x.anterior) / x.anterior) * 1000) / 10 : null);
+const linkPrimario = (texto, href, extra = {}) => h('a', { class: 'inline-flex items-center gap-x-0.5 text-[13px] text-primary underline underline-offset-2 hover:decoration-2 focus:outline-hidden focus:decoration-2', href, ...extra, html: `${texto}${SVG(ICN.seta)}` });
+const botaoContorno = (texto, href, icone, extra = {}) => h('a', { class: 'py-1.5 px-2.5 flex items-center justify-center gap-x-1.5 border border-layer-line text-layer-foreground text-[13px] rounded-lg hover:bg-primary-50 hover:border-primary-100 hover:text-primary-700 focus:outline-none focus:bg-primary-50 focus:border-primary-100 focus:text-primary-700 dark:hover:bg-primary-500/20 dark:hover:border-primary-500/20 dark:hover:text-primary-400', href, ...extra, html: SVG(icone, 'shrink-0 size-3.5') + texto });
+const cabecalhoBloco = (titulo, direita, cls = 'font-medium text-foreground') => h('div', { class: 'pb-2 flex flex-wrap justify-between items-center gap-2 border-b border-dashed border-line-2' }, h('h2', { class: cls }, titulo), direita);
+// Item "rótulo / ícone + valor" das grades do template.
+const detalhe = (rotulo, icone, valor, extra) => h('div', { class: 'flex flex-col gap-y-1' }, h('span', { class: 'text-[13px] text-muted-foreground-1' }, rotulo), h('div', { class: 'flex items-center gap-x-1.5' }, h('span', { html: SVG(icone, 'shrink-0 size-4 text-foreground') }), h('div', { class: 'flex items-center gap-2' }, h('span', { class: 'font-medium text-sm text-foreground' }, valor), extra)));
+const estiloRotulo = (mode, eixo, tamanho) => ({ colors: varToColor(mode === 'dark' ? `--chart-colors-${eixo}axis-labels-inverse` : `--chart-colors-${eixo}axis-labels`), fontSize: tamanho, fontFamily: cssVarToValue('--font-sans'), fontWeight: 400 });
+
+// Métricas diárias que o comparativo de 30 dias sabe mostrar.
+const METRICAS = [
+  { id: 'alcance', nome: 'Alcance', de: (d) => d.alcance },
+  { id: 'impressoes', nome: 'Impressões', de: (d) => d.impressoes },
+  { id: 'visitasPerfil', nome: 'Visitas ao perfil', de: (d) => d.visitasPerfil },
+  { id: 'cliquesSite', nome: 'Cliques no site', de: (d) => d.cliquesSite },
+  { id: 'novosSeguidores', nome: 'Novos seguidores', de: (d, i, s) => (i ? d.seguidores - s[i - 1].seguidores : 0) },
+];
+
+// Alterna o esqueleto da página: na Visão geral o conteúdo é o cartão do CMS Admin (sem a coluna de insights fixa).
+function layoutVisao(ativo) {
+  $('#content').className = ativo ? 'lg:ps-64 pt-14 lg:pt-0 lg:fixed lg:inset-0 min-h-dvh bg-background-2' : 'lg:ps-64 xl:pe-88 pt-14 lg:pt-0';
+  $('#main-wrap').className = ativo ? 'lg:h-full p-3' : 'min-h-dvh pb-16';
+  $('#main').className = ativo ? 'lg:h-full' : 'max-w-6xl mx-auto px-4 py-6 sm:px-6 lg:px-8 space-y-6';
+  const ins = $('#insights'); ins.classList.toggle('xl:block', !ativo); ins.classList.toggle('xl:translate-x-0', !ativo);
+  if (ativo) window.HSOverlay?.close?.(ins);
+  $('#btn-insights-cel').classList.toggle('hidden', ativo);
+}
+
 function visao(main, c) {
-  const r = c.kpis.resumo;
-  const tile = (rotulo, valor, v, meta, pp) => {
-    const t = h('div', { class: 'px-4 py-3 sm:px-5' }, h('dt', { class: 'text-xs text-muted-foreground-1 whitespace-nowrap' }, rotulo), h('dd', { class: 'mt-1 font-medium text-xl text-foreground tabular-nums' }, valor), variacao(v, undefined, pp));
-    t.append(meta ? h('div', { class: 'mt-2 h-1.5 bg-surface rounded-full' }, h('span', { class: 'block h-full bg-primary rounded-full', style: `width:${Math.min(100, (meta.valor / meta.alvo) * 100)}%` })) : h('div', { class: 'mt-2 h-1.5' }), h('p', { class: 'mt-1 min-h-4 text-xs text-muted-foreground-1 tabular-nums' }, meta ? `meta ${meta.texto}` : ''));
-    return t;
+  const r = c.kpis.resumo, serie = c.kpis.serieDiaria, hoje = painel.geradoEm.slice(0, 10);
+  const seguidoresTxt = `${fmt(r.seguidores.valor)} seguidores${c.perfilPublico?.aConfirmar ? ' (a confirmar)' : ''}`;
+  const cartaoPagina = h('div', { class: 'lg:h-full overflow-hidden flex flex-col bg-layer border border-layer-line shadow-xs rounded-lg' });
+
+  // Cabeçalho do cartão: título, conta e atalho para o Instagram.
+  cartaoPagina.append(h('div', { class: 'py-3 px-4 flex flex-wrap justify-between items-center gap-2 border-b border-card-line' },
+    h('div', { class: 'min-w-0 flex items-center gap-x-3' }, c.logo?.icone ? h('img', { src: c.logo.icone, alt: `Logo ${c.nome}`, class: 'shrink-0 size-10 rounded-lg object-cover' }) : null,
+      h('div', { class: 'min-w-0' }, h('h1', { class: 'font-medium text-lg text-foreground truncate' }, 'Visão geral'), h('p', { class: 'text-sm text-muted-foreground-1 truncate' }, `${c.nome} · @${c.handle}`))),
+    h('div', { class: 'flex items-center gap-x-5' }, h('span', { class: 'hidden sm:block text-sm text-muted-foreground-1' }, seguidoresTxt),
+      h('a', { class: 'py-1.5 px-2 flex items-center justify-center gap-x-1 bg-primary-500/10 border border-primary-200 text-primary-700 text-xs rounded-full hover:bg-primary-500/20 focus:outline-hidden focus:bg-primary-500/20 dark:text-primary-400 dark:border-primary-500/20', href: `https://www.instagram.com/${c.handle}/`, target: '_blank', rel: 'noopener', html: `Ver no Instagram${SVG(ICN.seta)}` }))));
+
+  const corpo = h('div', { class: 'flex-1 flex flex-col overflow-hidden overflow-y-auto [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-none [&::-webkit-scrollbar-track]:bg-scrollbar-track [&::-webkit-scrollbar-thumb]:bg-scrollbar-thumb' });
+  const linhas = h('div', { class: 'flex-1 flex flex-col lg:flex-row' });
+  const principal = h('div', { class: 'flex-1 min-w-0 flex flex-col border-e border-layer-line' });
+  const lateral = h('div', { class: 'shrink-0 visao-lateral' });
+  linhas.append(principal, lateral); corpo.append(linhas); cartaoPagina.append(corpo); main.append(cartaoPagina);
+
+  // ----- Coluna principal -----
+  // 1) Os seis números do mês.
+  const kpi = (rotulo, valor, v, pp) => h('div', { class: 'flex flex-col gap-y-1' }, h('span', { class: 'text-[13px] text-muted-foreground-1' }, rotulo), h('div', { class: 'flex flex-wrap items-center gap-x-2' }, h('span', { class: 'block font-medium text-xl text-foreground tabular-nums' }, valor), tendencia(v, pp)));
+  principal.append(h('div', { class: 'p-4 border-b border-line-2' }, h('div', { class: 'grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-y-4 gap-x-2' },
+    kpi('Seguidores', fmt(r.seguidores.valor), r.seguidores.variacaoPct),
+    kpi('Novos seguidores (30d)', '+' + fmt(r.novosSeguidores.valor), variacaoDe(r.novosSeguidores)),
+    kpi('Alcance (30d)', fmt(r.alcance.valor), r.alcance.variacaoPct),
+    kpi('Engajamento (30d)', pc(r.engajamentoPct.valor), r.engajamentoPct.variacaoPp, true),
+    kpi('Visitas ao perfil (30d)', fmt(r.visitasPerfil.valor), r.visitasPerfil.variacaoPct),
+    kpi('Posts (30d)', fmt(r.postsPublicados.valor), variacaoDe(r.postsPublicados))),
+    h('p', { class: 'mt-3 text-xs text-muted-foreground-1' }, 'Setas: comparação com os 30 dias anteriores. Engajamento = (curtidas + comentários + salvos + compartilhamentos) ÷ alcance, média dos posts dos últimos 30 dias; a comparação com concorrentes usa outra régua, explicada na seção Concorrentes.')));
+
+  // 2) Comparativo: últimos 30 dias (barras para cima) contra os 30 anteriores (barras espelhadas, listradas), métrica à escolha.
+  const metricaInicial = METRICAS.find((m) => m.id === ls.get('radar.metricaVisao', 'alcance')) ?? METRICAS[0];
+  const seletor = h('select', { id: 'seletor-metrica', class: 'hidden', 'data-hs-select': JSON.stringify({
+    placeholder: 'Escolher…', toggleTag: '<button type="button" aria-expanded="false"></button>',
+    toggleClasses: 'hs-select-disabled:pointer-events-none hs-select-disabled:opacity-50 relative -ms-2.5 py-1.5 ps-2.5 pe-6 inline-flex shrink-0 justify-center items-center gap-x-1.5 text-sm text-foreground rounded-lg hover:bg-muted-hover focus:outline-hidden focus:bg-muted-focus before:absolute before:inset-0 before:z-1',
+    dropdownClasses: 'mt-2 z-50 w-48 p-1 space-y-0.5 overflow-hidden overflow-y-auto bg-select border border-select-line rounded-xl shadow-xl focus:outline-hidden [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-none [&::-webkit-scrollbar-track]:bg-scrollbar-track [&::-webkit-scrollbar-thumb]:bg-scrollbar-thumb',
+    optionClasses: 'hs-selected:bg-select-item-active py-1.5 px-2 w-full text-[13px] text-select-item-foreground rounded-lg cursor-pointer hover:bg-select-item-hover rounded-lg focus:outline-hidden focus:bg-select-item-focus',
+    optionTemplate: '<div class="flex justify-between items-center w-full"><span data-title></span><span class="hidden hs-selected:block"><svg class="shrink-0 size-3.5 text-foreground" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></div>',
+    extraMarkup: '<div class="absolute top-1/2 inset-e-2 cursor-pointer -translate-y-1/2"><svg class="shrink-0 size-3.5 text-foreground" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>',
+  }) }, h('option', { value: '' }, 'Escolher…'), METRICAS.map((m) => h('option', { value: m.id, selected: m.id === metricaInicial.id }, m.nome)));
+  const numeros = h('div', { class: 'mt-2 grid grid-cols-2 gap-2' });
+  const blocoComparativo = h('div', { class: 'p-4 flex flex-col border-b border-line-2' }, h('div', {}, h('div', { class: 'relative inline-block' }, seletor)), numeros, h('div', { id: 'grafico-comparativo', class: 'min-h-81' }));
+  principal.append(blocoComparativo);
+  let grafComp = null;
+  const periodo = (lista) => `${dataCurta(lista[0].data)} a ${dataCurta(lista[lista.length - 1].data)}`;
+  const montarComparativo = (m) => {
+    const valores = serie.map((d, i) => m.de(d, i, serie));
+    const atual = valores.slice(-30), anterior = valores.slice(-60, -30), diasAtual = serie.slice(-30), diasAnterior = serie.slice(-60, -30);
+    const somaAtual = atual.reduce((a, b) => a + b, 0), somaAnterior = anterior.reduce((a, b) => a + b, 0);
+    const v = somaAnterior ? Math.round(((somaAtual - somaAnterior) / somaAnterior) * 1000) / 10 : null;
+    numeros.replaceChildren(
+      h('div', { class: 'flex flex-col' }, h('div', { class: 'flex items-center gap-2' }, h('span', { class: 'block font-medium text-xl text-foreground tabular-nums' }, fmt(somaAtual)), tendencia(v)),
+        h('div', { class: 'flex items-center gap-1.5' }, h('span', { class: 'shrink-0 w-3 h-1.5 inline-block bg-chart-primary rounded-xs' }), h('div', { class: 'grow' }, h('span', { class: 'block text-sm text-muted-foreground-1' }, `Últimos 30 dias · ${periodo(diasAtual)}`)))),
+      h('div', { class: 'flex flex-col items-end' }, h('div', { class: 'flex items-center gap-2' }, h('span', { class: 'block font-medium text-xl text-foreground tabular-nums' }, fmt(somaAnterior))),
+        h('div', { class: 'flex items-center gap-1.5' }, h('span', { class: 'shrink-0 w-3 h-1.5 inline-block bg-[linear-gradient(135deg,var(--color-chart-3)_25%,transparent_25%,transparent_50%,var(--color-chart-3)_50%,var(--color-chart-3)_75%,transparent_75%,transparent)] bg-size-[4px_4px] rounded-xs' }), h('div', { class: 'grow' }, h('span', { class: 'block text-end text-sm text-muted-foreground-1' }, `30 dias anteriores · ${periodo(diasAnterior)}`)))));
+    if (grafComp) { try { grafComp.destroy(); } catch {} ESTADO.graficos = ESTADO.graficos.filter((g) => g !== grafComp); grafComp = null; }
+    const rotulos = diasAtual.map((d) => dataCurta(d.data)), nomes = ['Últimos 30 dias', '30 dias anteriores'];
+    // O helper do template compara as duas séries pelo índice; recebe os valores absolutos (as barras espelhadas são negativas) já formatados.
+    const paraTooltip = (p) => ({ ...p, series: [atual.map(fmt), anterior.map(fmt)], ctx: { opts: { series: [{ name: nomes[0], data: atual }, { name: nomes[1], data: anterior }], xaxis: { categories: rotulos } } } });
+    grafComp = buildChart('#grafico-comparativo', (mode) => ({
+      chart: { height: 300, type: 'bar', stacked: true, fontFamily: cssVarToValue('--font-sans'), toolbar: { show: false }, zoom: { enabled: false } },
+      series: [{ name: nomes[0], data: atual }, { name: nomes[1], data: anterior.map((x) => -x) }],
+      fill: { type: ['solid', 'pattern'], pattern: { style: ['none', 'slantedLines'], width: 6, height: 6, strokeWidth: 2 } },
+      plotOptions: { bar: { horizontal: false, columnWidth: '70%' } },
+      legend: { show: false }, dataLabels: { enabled: false },
+      xaxis: { type: 'category', categories: rotulos, tickAmount: 10, labels: { rotate: -45, hideOverlappingLabels: true, style: estiloRotulo(mode, 'x', '13px') }, axisTicks: { show: false }, axisBorder: { show: false }, tooltip: { enabled: false } },
+      yaxis: { labels: { minWidth: 44, style: estiloRotulo(mode, 'y', '12px'), formatter: (x) => fmtK(Math.round(Math.abs(x))) } },
+      tooltip: { custom: (p) => buildTooltipCompareTwo(paraTooltip(p), { title: `${m.nome}<br><span class="text-xs font-normal">${dataBR(diasAtual[p.dataPointIndex].data)} · antes: ${dataBR(diasAnterior[p.dataPointIndex].data)}</span>`, mode, hasCategory: false, hasTextLabel: true, wrapperExtClasses: 'min-w-44', isValueDivided: false, valuePrefix: '', labelDivider: '', labelExtClasses: 'ms-2' }) },
+      grid: { strokeDashArray: 2, borderColor: mode === 'dark' ? varToColor('--chart-colors-grid-border-inverse') : varToColor('--chart-colors-grid-border') },
+      responsive: [{ breakpoint: 568, options: { chart: { height: 280 }, xaxis: { labels: { show: false } }, yaxis: { labels: { style: estiloRotulo(mode, 'y', '11px'), formatter: (x) => fmtK(Math.round(Math.abs(x))) } } } }],
+    }), () => ({ colors: [varToColor('--chart-colors-primary'), varToColor('--chart-colors-chart-3')] }), () => ({ colors: [varToColor('--chart-colors-primary-inverse'), varToColor('--chart-colors-chart-3-inverse')] }));
+    ESTADO.graficos.push(grafComp);
   };
-  main.append(h('dl', { class: 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 bg-layer border border-layer-line rounded-xl divide-y sm:divide-y-0 divide-line-2 sm:divide-x' },
-    tile('Seguidores', fmt(r.seguidores.valor), r.seguidores.variacaoPct, null),
-    tile('Novos (30d)', '+' + fmt(r.novosSeguidores.valor), null, { valor: r.novosSeguidores.valor, alvo: r.novosSeguidores.meta, texto: '+' + fmt(r.novosSeguidores.meta) }),
-    tile('Alcance (30d)', fmt(r.alcance.valor), r.alcance.variacaoPct, { valor: r.alcance.valor, alvo: r.alcance.meta, texto: fmt(r.alcance.meta) }),
-    tile('Engajamento', pc(r.engajamentoPct.valor), r.engajamentoPct.variacaoPp, { valor: r.engajamentoPct.valor, alvo: r.engajamentoPct.meta, texto: pc(r.engajamentoPct.meta) }, true),
-    tile('Visitas (30d)', fmt(r.visitasPerfil.valor), r.visitasPerfil.variacaoPct, null),
-    tile('Posts (30d)', fmt(r.postsPublicados.valor), null, { valor: r.postsPublicados.valor, alvo: r.postsPublicados.meta, texto: r.postsPublicados.metaSemana + '/semana' })));
-  main.append(h('p', { class: 'text-xs text-muted-foreground-1' }, 'Engajamento = (curtidas + comentários + salvos + compartilhamentos) ÷ alcance, média dos posts dos últimos 30 dias. A comparação com concorrentes usa outra régua, explicada na seção Concorrentes.'));
+  seletor.addEventListener('change', () => { const m = METRICAS.find((x) => x.id === seletor.value); if (!m) return; ls.set('radar.metricaVisao', m.id); montarComparativo(m); });
 
-  const sec = h('section', {}, titulo('Alcance diário', 'últimos 90 dias, com média de 7 dias'),
-    h('div', { class: 'mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground-1' }, h('span', { class: 'shrink-0 w-1 h-3 bg-primary rounded-sm' }), 'média de 7 dias', h('span', { class: 'ms-2 shrink-0 w-1 h-3 rounded-sm', style: 'background:var(--color-primary-400)' }), 'alcance do dia'),
-    h('div', { class: 'relative mt-1 -mx-2' }, h('div', { id: 'grafico-alcance', class: 'hs-chart-bare-tooltip min-h-72', role: 'img', 'aria-label': 'Alcance diário dos últimos 90 dias' })));
-  main.append(sec);
-  const g = h('div', { class: 'grid lg:grid-cols-2 gap-4' });
-  g.append(card(titulo('Engajamento por formato', 'taxa média dos últimos 90 dias · linha tracejada = meta'), h('div', { class: 'relative mt-2 -mx-2' }, h('div', { id: 'grafico-formato', class: 'hs-chart-bare-tooltip min-h-56', role: 'img', 'aria-label': 'Engajamento por formato' }))));
-  g.append(card(titulo('Alcance por dia e faixa de horário', 'média por post · últimos 90 dias'), mapaCalor(c.kpis.mapaDiaHora)));
-  main.append(g);
+  // 3) Os três posts com mais engajamento, no formato "post em destaque" do template.
+  const ranking = c.kpis.ranking, melhores = ranking.slice(0, 3);
+  const destaque = (p) => {
+    const src = p.imagem ? (p.imagem.startsWith('http') ? p.imagem : `${baseDados}/${p.imagem}`) : miniatura(p, c);
+    const link = linkDoPost(p);
+    return h('div', { class: 'flex flex-col pb-4 border-b border-line-2 last:pb-0 last:border-b-0' }, h('div', { class: 'pt-4 flex flex-col md:flex-row gap-5' },
+      h('div', { class: 'relative aspect-4/2 md:aspect-4/3 w-full md:max-w-80 bg-surface rounded-lg' }, h('img', { class: 'absolute inset-0 size-full object-contain p-2 rounded-lg', src, alt: p.tema, loading: 'lazy', onerror: (e) => { e.target.onerror = null; e.target.src = miniatura(p, c); } })),
+      h('div', { class: 'grow min-w-0' }, h('div', { class: 'h-full flex flex-col' },
+        h('p', { class: 'text-sm text-muted-foreground-1' }, 'Tema do post:'), h('p', { class: 'font-medium text-foreground' }, p.tema),
+        h('p', { class: 'mt-1 text-[13px] text-muted-foreground-1 truncate', title: `Motivo: ${p.motivo}${p.referencia ? ` · Referência: ${p.referencia}` : ''}` }, `Motivo: ${p.motivo}`, p.referencia ? ` · Referência: ${p.referencia}` : ''),
+        h('div', { class: 'mt-4 grid grid-cols-2 xl:grid-cols-3 gap-y-4 gap-x-2' },
+          detalhe('Posição:', ICN.trofeu, `#${p.posicao} de ${ranking.length}`, h('span', { class: 'flex justify-center items-center gap-x-1 text-sm text-green-600 dark:text-green-500', title: 'taxa de engajamento', html: SVG(ICN.sobe) + `<span>${pc(p.taxaPct)}</span>` })),
+          detalhe('Publicado em:', ICN.calendario, dataBR(p.data)),
+          detalhe('Formato:', ICN.formato, p.nomeFormato ?? nomeFormato(p.formato)),
+          detalhe('Dia e horário:', ICN.relogio, `${DIAS[p.diaSemana]} · ${p.hora}h`),
+          detalhe('Alcance:', ICN.olho, fmt(p.alcance)),
+          detalhe('Interações:', ICN.coracao, fmt(p.engajamento), h('span', { class: 'text-sm text-muted-foreground-1' }, `${fmt(p.salvos)} salvos`))),
+        h('div', { class: 'mt-4 xl:mt-auto pt-4 border-t border-line-2' }, h('div', { class: 'flex flex-wrap justify-between items-center gap-1.5' },
+          h('div', {}, link ? linkPrimario(p.url ? 'Ver post' : 'Ver referência', link, { target: '_blank', rel: 'noopener' }) : linkPrimario('Ver na galeria', '#galeria')),
+          h('a', { class: 'py-1.5 px-2.5 flex items-center justify-center gap-x-1.5 border border-transparent text-muted-foreground-1 text-[13px] rounded-lg hover:bg-muted-hover hover:text-foreground focus:outline-none focus:bg-muted-focus focus:text-foreground', href: '#posts', html: SVG(ICN.grafico) + 'Ranking completo' })))))));
+  };
+  principal.append(h('div', { class: 'p-4 flex flex-col border-b border-line-2' }, cabecalhoBloco(`Posts com mais engajamento · ${ranking.length} posts em 90 dias`, botaoContorno('Ver galeria', '#galeria', ICN.galeria)),
+    melhores.length ? melhores.map(destaque) : h('p', { class: 'pt-4 text-sm text-muted-foreground-1' }, 'Ainda sem posts no período.')));
 
+  // 4) Engajamento por formato e mapa de calor, lado a lado.
+  const pf = c.kpis.porFormato;
+  principal.append(h('div', { class: 'grid lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-line-2' },
+    h('div', { class: 'p-4 flex flex-col min-w-0' }, cabecalhoBloco('Engajamento por formato', h('span', { class: 'text-[13px] text-muted-foreground-1' }, 'taxa média · 90 dias · tracejado = meta')), h('div', { class: 'relative mt-2 -mx-2' }, h('div', { id: 'grafico-formato', class: 'hs-chart-bare-tooltip min-h-56', role: 'img', 'aria-label': 'Engajamento por formato' }))),
+    h('div', { class: 'p-4 flex flex-col min-w-0' }, cabecalhoBloco('Alcance por dia e faixa de horário', h('span', { class: 'text-[13px] text-muted-foreground-1' }, 'média por post · 90 dias')), mapaCalor(c.kpis.mapaDiaHora))));
+
+  // ----- Coluna lateral (320px no desktop) -----
+  const col = h('div', { class: 'lg:w-80' }), grupo = h('div', { class: 'relative z-1' }); col.append(grupo); lateral.append(col);
+  const todosPlanejados = (c.planejamentos?.length ? c.planejamentos : [c.planejamento]).flatMap((p) => p?.posts ?? []).filter((p) => p.data >= hoje).sort((a, b) => a.data.localeCompare(b.data));
+  const proximo = todosPlanejados[0];
+  grupo.append(h('div', { class: 'p-4 pb-0' }, cabecalhoBloco('Perfil da conta', proximo ? h('a', { class: 'group inline-flex items-center text-[13px] text-start text-muted-foreground-1', href: '#cronograma', title: `${proximo.tema} · ${STATUS[proximo.status]?.rotulo ?? proximo.status}` }, h('span', { class: 'block me-1' }, 'Próximo post:'), h('span', { class: 'inline-flex items-center text-primary underline-offset-2 decoration-2 hover:underline', html: `${dataCurta(proximo.data)} · ${proximo.nomeFormato ?? nomeFormato(proximo.formato)}${SVG(ICN.seta, 'shrink-0 size-4 ms-0.5')}` })) : null, 'font-medium text-sm text-foreground')));
+  const corpoLateral = h('div', { class: 'p-4' }); grupo.append(corpoLateral);
+  corpoLateral.append(h('div', { class: 'flex items-center gap-x-3' }, h('span', { class: 'relative size-14 shrink-0 bg-surface rounded-full' }, c.logo?.icone ? h('img', { class: 'absolute inset-0 size-full object-cover rounded-full', src: c.logo.icone, alt: '' }) : h('span', { class: 'absolute inset-0 grid place-items-center text-white font-semibold rounded-full', style: `background:${c.cor}` }, c.nome.split(' ').map((p) => p[0]).slice(0, 2).join(''))),
+    h('div', { class: 'grow min-w-0' }, h('p', { class: 'font-medium text-lg text-foreground truncate' }, c.nome), h('a', { class: 'text-sm text-muted-foreground-1 hover:underline', href: `https://www.instagram.com/${c.handle}/`, target: '_blank', rel: 'noopener' }, `@${c.handle}`))),
+    h('p', { class: 'mt-3 text-sm text-muted-foreground-1' }, c.descricaoSegmento),
+    h('div', { class: 'mt-5 grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-2' },
+      detalhe('Impressões (30d):', ICN.impressoes, fmt(r.impressoes.valor), tendencia(variacaoDe(r.impressoes))),
+      detalhe('Cliques no site (30d):', ICN.clique, fmt(r.cliquesSite.valor), tendencia(variacaoDe(r.cliquesSite))),
+      detalhe('Salvamentos (30d):', ICN.salvo, fmt(r.salvos.valor), tendencia(variacaoDe(r.salvos))),
+      detalhe('Compartilhamentos (30d):', ICN.compartilhar, fmt(r.compartilhamentos.valor), tendencia(variacaoDe(r.compartilhamentos)))));
+
+  // Seguidores nos 90 dias, com a linha de área do template.
+  corpoLateral.append(h('div', { class: 'pt-5 mt-5 border-t border-line-2' }, h('div', { class: 'grid grid-cols-2 gap-2' },
+    h('div', { class: 'flex flex-col' }, h('h3', { class: 'text-sm text-muted-foreground-1' }, 'Seguidores · 90 dias'), h('p', { class: 'text-xl text-foreground tabular-nums' }, fmt(r.seguidores.valor)), h('div', { class: 'flex' }, tendencia(r.seguidores.variacaoPct)), c.perfilPublico?.aConfirmar ? h('p', { class: 'text-xs text-muted-foreground-1' }, 'número a confirmar') : null),
+    h('div', { id: 'grafico-seguidores', class: 'min-h-22.5' })),
+    h('div', { class: 'mt-3' }, linkPrimario('Ver relatórios', '#relatorios'))));
+
+  // Metas do mês: anel de progresso e uma linha por meta.
+  const metas = [
+    { nome: 'Novos seguidores', valor: '+' + fmt(r.novosSeguidores.valor), alvo: '+' + fmt(r.novosSeguidores.meta), razao: r.novosSeguidores.valor / r.novosSeguidores.meta },
+    { nome: 'Alcance em 30 dias', valor: fmt(r.alcance.valor), alvo: fmt(r.alcance.meta), razao: r.alcance.valor / r.alcance.meta },
+    { nome: 'Taxa de engajamento', valor: pc(r.engajamentoPct.valor), alvo: pc(r.engajamentoPct.meta), razao: r.engajamentoPct.valor / r.engajamentoPct.meta },
+    { nome: 'Posts publicados', valor: `${fmt(r.postsPublicados.valor)} em 30 dias`, alvo: `${r.postsPublicados.metaSemana}/semana`, razao: r.postsPublicados.valor / r.postsPublicados.meta },
+  ].map((m) => ({ ...m, razao: Number.isFinite(m.razao) ? m.razao : 0 }));
+  const batidas = metas.filter((m) => m.razao >= 1).length, nota = Math.round((metas.reduce((a, m) => a + Math.min(1, m.razao), 0) / metas.length) * 100), fatias = Math.round((nota / 100) * 12);
+  const anel = `<svg class="shrink-0 size-12" width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${nota}% das metas"><g transform="translate(32,32)"><g>${[...Array(12)].map((_, i) => `<rect x="-3" y="-28" width="6" height="14" rx="3" fill="currentColor" transform="rotate(${i * 30})" class="${i < fatias ? 'text-primary' : ''}"${i < fatias ? '' : ' style="color:var(--surface-2)"'}></rect>`).join('')}</g></g></svg>`;
+  const barras = (m) => { const n = m.razao >= 1 ? 3 : m.razao >= 0.7 ? 2 : 1, cor = m.razao >= 1 ? 'bg-primary' : 'bg-orange-500 dark:bg-orange-400'; return h('div', { class: 'flex flex-col justify-end items-end gap-1' }, h('div', { class: 'flex justify-end items-center gap-1' }, [0, 1, 2].map((i) => h('span', { class: `shrink-0 w-1 h-3.5 inline-block rounded-full ${i < n ? cor : 'bg-surface-2'}` }))), h('p', { class: `text-[13px] ${m.razao >= 1 ? 'text-primary' : 'text-orange-500 dark:text-orange-400'}` }, m.razao >= 1 ? 'Na meta' : m.razao >= 0.7 ? 'Quase lá' : 'Abaixo')); };
+  corpoLateral.append(h('div', { class: 'pt-5 mt-5 border-t border-line-2' },
+    h('div', { class: 'relative flex items-center gap-1' }, h('span', { html: anel }),
+      h('div', { class: 'grow pe-20' }, h('div', { class: 'flex flex-col' }, h('span', { class: 'block text-[13px] text-muted-foreground-1' }, 'Metas do mês'), h('div', { class: 'flex items-center gap-2' }, h('span', { class: 'block font-medium text-sm text-foreground' }, `${nota}%`), h('span', { class: `text-sm ${batidas === metas.length ? 'text-green-600 dark:text-green-500' : 'text-muted-foreground-1'}` }, `${batidas} de ${metas.length} na meta`)))),
+      h('div', { class: 'absolute top-1/2 inset-e-0 -translate-y-1/2' }, h('a', { class: 'size-7 flex items-center justify-center border border-layer-line text-layer-foreground rounded-full hover:bg-primary-50 hover:border-primary-100 hover:text-primary-700 focus:outline-none focus:bg-primary-50 focus:border-primary-100 focus:text-primary-700 dark:hover:bg-primary-500/20 dark:hover:border-primary-500/20 dark:hover:text-primary-400', href: '#cronograma', title: 'Abrir o cronograma do mês', 'aria-label': 'Abrir o cronograma do mês', html: SVG(ICN.calendario, 'shrink-0 size-3.5') }))),
+    h('ul', { class: 'mt-5 flex flex-col gap-y-3' }, metas.map((m) => h('li', { class: 'flex justify-between items-center gap-x-2' }, h('div', { class: 'flex flex-col gap-y-1 min-w-0' }, h('span', { class: 'block text-[13px] text-muted-foreground-1' }, m.nome), h('span', { class: 'block font-medium text-sm text-foreground tabular-nums' }, `${m.valor} · meta ${m.alvo}`)), barras(m))))));
+
+  // O que mudou, melhores dias e horários, próximas datas (o conteúdo da coluna de insights das outras seções).
+  const mudancas = [...c.kpis.vitorias.map((t) => ({ nivel: 'good', texto: t })), ...c.kpis.alertas, ...c.concorrentes.alertas.slice(0, 2).map((a) => ({ ...a, nivel: 'info' }))].slice(0, 6);
+  corpoLateral.append(h('div', { class: 'pt-5 mt-5 border-t border-line-2' }, h('h3', { class: 'font-medium text-sm text-foreground' }, 'O que mudou'),
+    mudancas.length ? h('ul', { class: 'mt-3 flex flex-col gap-y-3' }, mudancas.map((a) => { const [ic, cls] = ICONE[a.nivel] ?? ICONE.info; return h('li', { class: 'flex gap-x-3' }, h('span', { class: `shrink-0 size-7 flex justify-center items-center text-xs font-semibold rounded-lg ${cls}`, 'aria-hidden': 'true' }, ic), h('span', { class: 'min-w-0 text-sm text-foreground' }, a.url ? h('a', { href: a.url, target: '_blank', rel: 'noopener', class: 'hover:underline' }, a.texto) : a.texto)); })) : h('p', { class: 'mt-3 text-sm text-muted-foreground-1' }, 'Nada a destacar.')));
+  corpoLateral.append(h('div', { class: 'pt-5 mt-5 border-t border-line-2' }, h('h3', { class: 'font-medium text-sm text-foreground' }, 'Alcance por dia da semana'), h('p', { class: 'mt-0.5 text-xs text-muted-foreground-1' }, `alcance médio por post · ${ranking.length} posts em 90 dias`), barrasPorDia(c),
+    h('h3', { class: 'mt-5 font-medium text-sm text-foreground' }, 'Melhores horários'), h('p', { class: 'mt-0.5 text-xs text-muted-foreground-1' }, 'alcance médio, horários com 3+ posts'), chipsHorarios(c)));
+  corpoLateral.append(h('div', { class: 'pt-5 mt-5 border-t border-line-2' }, h('h3', { class: 'font-medium text-sm text-foreground' }, 'Próximas datas'), listaDatas(c), h('div', { class: 'mt-3' }, linkPrimario('Ver tendências', '#tendencias'))));
+  corpoLateral.append(h('div', { class: 'mt-5 p-4 flex flex-col bg-surface rounded-lg' }, h('h3', { class: 'font-semibold text-sm text-surface-foreground' }, 'Relatórios semanal e mensal'),
+    h('div', { class: 'mt-3' }, h('p', { class: 'text-sm text-muted-foreground-1' }, 'Toda semana, 3 vitórias, 3 alertas e 3 ações; no mês, KPIs contra a meta, formatos e concorrência.')),
+    h('div', { class: 'mt-3 flex flex-wrap justify-between items-center gap-2' }, linkPrimario('Abrir relatórios', '#relatorios'), h('div', { class: 'flex gap-x-2' }, h('span', { class: 'size-7 flex justify-center items-center bg-layer shadow-xs rounded-md text-foreground', title: painel.relatoriosPorEmail || painel.emailRelatorios ? 'Relatórios também por e-mail' : 'Relatórios no painel', html: SVG(ICN.email) })))));
+
+  // Gráficos: comparativo, seguidores e formato.
   requestAnimationFrame(() => {
-    const serie = c.kpis.serieDiaria, ys = serie.map((d) => d.alcance), curta = !matchMedia('(min-width: 640px)').matches;
-    const media7 = ys.map((_, i) => { const j = ys.slice(Math.max(0, i - 6), i + 1); return Math.round(j.reduce((a, b) => a + b, 0) / j.length); });
-    ESTADO.graficos.push(buildChart('#grafico-alcance', (mode) => ({
-      chart: { type: 'line', height: 288, fontFamily: cssVarToValue('--font-sans'), toolbar: { show: false }, zoom: { enabled: false } },
-      series: [{ name: 'Média 7 dias', data: media7 }, ...(curta ? [] : [{ name: 'Alcance do dia', data: ys }])],
-      colors: [varToColor(mode === 'dark' ? '--chart-colors-primary-inverse' : '--chart-colors-primary'), varToColor('--color-primary-400')],
-      stroke: { curve: 'smooth', width: [2.5, 1.25] }, dataLabels: { enabled: false }, legend: { show: false }, grid: grade(mode),
-      xaxis: { categories: serie.map((d) => d.data), tickAmount: curta ? 4 : 6, axisBorder: { show: false }, axisTicks: { show: false }, tooltip: { enabled: false }, labels: { rotate: 0, rotateAlways: false, hideOverlappingLabels: true, style: rotulos(mode, 'x'), formatter: (v) => (typeof v === 'string' ? v.slice(5).split('-').reverse().join('/') : v) } },
-      yaxis: { min: 0, tickAmount: 4, labels: { minWidth: 36, style: rotulos(mode, 'y'), formatter: (v) => fmtK(Math.round(v)) } },
-      tooltip: { shared: true, intersect: false, custom: ({ dataPointIndex, w }) => cartao(mode, ancora(w, dataPointIndex, serie.length, false), `<p class="text-xs text-gray-500 dark:text-neutral-400">${dataBR(serie[dataPointIndex].data)}</p><dl class="mt-1.5 space-y-1 text-xs tabular-nums"><div class="flex justify-between gap-x-6"><dt>Alcance</dt><dd class="font-medium">${fmt(ys[dataPointIndex])}</dd></div><div class="flex justify-between gap-x-6"><dt>Média 7 dias</dt><dd class="font-medium">${fmt(media7[dataPointIndex])}</dd></div><div class="flex justify-between gap-x-6"><dt>Seguidores</dt><dd class="font-medium">${fmt(serie[dataPointIndex].seguidores)}</dd></div></dl>`) },
-    }), () => ({}), () => ({})));
-    const pf = c.kpis.porFormato;
+    montarComparativo(metricaInicial);
+    const seguidores = serie.map((d) => d.seguidores), datas = serie.map((d) => dataBR(d.data));
+    ESTADO.graficos.push(buildChart('#grafico-seguidores', (mode) => ({
+      chart: { height: 90, type: 'area', fontFamily: cssVarToValue('--font-sans'), toolbar: { show: false }, sparkline: { enabled: true }, zoom: { enabled: false } },
+      series: [{ name: 'Seguidores', data: seguidores }],
+      legend: { show: false }, dataLabels: { enabled: false }, stroke: { curve: 'straight', width: 2 },
+      fill: { type: 'gradient', gradient: { type: 'vertical', shadeIntensity: 1, opacityFrom: 0.2, opacityTo: 0.8 } },
+      xaxis: { type: 'category', categories: datas, crosshairs: { show: false } },
+      tooltip: { custom: (p) => buildTooltip({ ...p, series: [seguidores.map(fmt)] }, { title: datas[p.dataPointIndex], mode, hasTextLabel: true, isValueDivided: false, valuePrefix: '', labelDivider: '', wrapperExtClasses: 'min-w-36' }) },
+    }), () => ({ colors: [varToColor('--chart-colors-primary-hex')], fill: { gradient: { stops: [0, 90, 100] } } }), () => ({ colors: [varToColor('--chart-colors-primary-hex-inverse')], fill: { gradient: { stops: [100, 90, 0] } } })));
     const teto = Math.ceil(Math.max(c.metas.engajamentoPct, ...pf.map((f) => f.valor)) * 1.3 / 2.5) * 2.5;
     ESTADO.graficos.push(buildChart('#grafico-formato', (mode) => ({
       chart: { type: 'bar', height: 224, fontFamily: cssVarToValue('--font-sans'), toolbar: { show: false } },
