@@ -20,7 +20,7 @@ Tudo em rotinas automáticas, com um painel próprio.
 | `dados/` | Saída do agente: `painel.json` (tudo), `painel-<conta>.json` (um ambiente por conta), `acessos.json` (e-mail e hash de senha de cada conta), `planejamento-<conta>-AAAA-MM.json`, `agenda-*.ics` e, vindos do painel, `aprovacoes-<conta>-AAAA-MM.json` |
 | `artes/<conta>/AAAA-MM/` | Prévias das artes (`<post>-1.svg`, `-2`, `-3`), uma por opção |
 | `relatorios/` | Relatórios em Markdown, um por data, e `ultimo-semanal.md` / `ultimo-mensal.md` |
-| `painel/` | Painel estático (`login.html` + `index.html` + `assets/`), publicado no GitHub Pages. Visual do template **Finance Tracker** (Preline Pro, Tailwind CSS), barra lateral no modelo offcanvas com acordeão (uma sanfona por conta, seções como subitens), a **Visão geral** no modelo **CMS Admin** (cartão de tela inteira com comparativo de 30 dias, melhores posts e coluna lateral de perfil, metas e insights) e o mês do **Calendar App** no cronograma |
+| `painel/` | Painel estático (`login.html` + `index.html` + `assets/`), publicado no GitHub Pages. Visual do template **Finance Tracker** (Preline Pro, Tailwind CSS), barra lateral no modelo offcanvas com acordeão (uma sanfona por conta, seções como subitens) e o mês do **Calendar App** no cronograma |
 | `../.github/workflows/social.yml` | As rotinas agendadas |
 
 ## Rodar
